@@ -4,17 +4,18 @@ import { changeDisplayText } from "./UI/changeDisplayText"
 import { setHeaderActive, setInventoryUIActive, setDossierUIActive, setPhoneUIActive, setToolsUIActive, setInteractionUIActive, setChoiceUIActive } from "./UI/setUIActive"
 
 export function triggerFlag(cat, item, flag, bool) {
-  window.setGame(prev=>({...prev,
-  [cat]:{
-    ...prev[cat],
-    [item]: {
-      ...prev[cat][item],
-      flags: {
-        ...prev[cat][item].flags,
-        [flag]: bool
+  window.setGame(prev => ({
+    ...prev,
+    [cat]: {
+      ...prev[cat],
+      [item]: {
+        ...prev[cat][item],
+        flags: {
+          ...prev[cat][item].flags,
+          [flag]: bool
+        }
       }
     }
-  }
   }))
   
 }
@@ -193,8 +194,8 @@ export function passTime(sec) {
   
 }
 
-export function meetNpc(npc){
-  triggerFlag("npcs",npc,"have_met", true)
+export function meetNpc(npc) {
+  triggerFlag("npcs", npc, "have_met", true)
 }
 
 export function setObjFlag(obj, flag, bool) {
@@ -233,7 +234,7 @@ export function handleInteraction(obj) {
       prev => (
       {
         ...prev,
-        displayText: obj.type != "location" ? obj.interactText: obj.interactText[window.getGame().player.location],
+        displayText: obj.type != "location" ? obj.interactText : obj.interactText[window.getGame().player.location],
         currentObj: obj,
         interaction: Object.values(obj.interactions),
         choiceUIActive: true,
@@ -300,46 +301,51 @@ export function startNewGame() {
     },
     {
       text: "Miraculously, you aren't harmed, but your car has been wrapped around a tree.",
-      func: () => { 
+      func: () => {
         setNpcImg("player")
         setSpeaker("player")
-      }},
-      { text: "\"I can't believe I survived that! I shall take it as a cosmic mandate that I must solve this case!\"" },
-      { text: "\"But it looks like we're on foot from here...\"",
-        func: ()=>{
-          setNpcImg("")
-          setSpeaker("")}
-      },
-      {
-        text: "You light up a cigarette.",
-        func: () => {
-          setBackgroundImg("outskirts")
-          setHeaderActive(true)
-        }
       }
-    ])
-  }
-  
-  export function loadGame(setGame) {
-    const savedGame = localStorage.getItem("savedGame_1");
-    
-    if (savedGame) {
-      window.setGame(JSON.parse(savedGame));
-      setMessage([{ text: "*Game Loaded*" }, {
-        text: `It is ${Object.values(window.getGame().weekDays).find(d=>d.day == window.getGame().day % 7).name}${window.getGame().dayTime == "pm" ? " evening": ""}, day ${window.getGame().day} of your investigation.`,
-        func: ()=>{setChoiceUIActive(false)
-          setInteractionUIActive(true)
-setToolsUIActive(true)
-        }
-      }])
-      setChoiceUIActive(false)
-      setMessageActive(true)
-      
+    },
+    { text: "\"I can't believe I survived that! I shall take it as a cosmic mandate that I must solve this case!\"" },
+    {
+      text: "\"But it looks like we're on foot from here...\"",
+      func: () => {
+        setNpcImg("")
+        setSpeaker("")
+      }
+    },
+    {
+      text: "You light up a cigarette.",
+      func: () => {
+        setBackgroundImg("outskirts")
+        setHeaderActive(true)
+      }
     }
-  }
+  ])
+}
 
-export function setNpcLocation(npc, location){
-  window.setGame(prev=>({...prev,
+export function loadGame(setGame) {
+  const savedGame = localStorage.getItem("savedGame_1");
+  
+  if (savedGame) {
+    window.setGame(JSON.parse(savedGame));
+    setMessage([{ text: "*Game Loaded*" }, {
+      text: `It is ${Object.values(window.getGame().weekDays).find(d=>d.day == window.getGame().day % 7).name}${window.getGame().dayTime == "pm" ? " evening": ""}, day ${window.getGame().day} of your investigation.`,
+      func: () => {
+        setChoiceUIActive(false)
+        setInteractionUIActive(true)
+        setToolsUIActive(true)
+      }
+    }])
+    setChoiceUIActive(false)
+    setMessageActive(true)
+    
+  }
+}
+
+export function setNpcLocation(npc, location) {
+  window.setGame(prev => ({
+    ...prev,
     npcs: {
       ...prev.npcs,
       [npc]: {
@@ -350,8 +356,9 @@ export function setNpcLocation(npc, location){
   }))
 }
 
-export function completeQuest(quest){
-  window.setGame(prev=>({...prev,
+export function completeQuest(quest) {
+  window.setGame(prev => ({
+    ...prev,
     quests: {
       ...prev.quests,
       [quest]: {
@@ -363,8 +370,9 @@ export function completeQuest(quest){
   }))
 }
 
-export function addQuest(quest){
-  window.setGame(prev=>({...prev,
+export function addQuest(quest) {
+  window.setGame(prev => ({
+    ...prev,
     quests: {
       ...prev.quests,
       [quest]: {
@@ -373,4 +381,134 @@ export function addQuest(quest){
       }
     }
   }))
+}
+
+export function examineBody(arr) {
+  function continueExamination() {
+  if (!["face", "body", "hands"].every(i => arr.includes(i))) {
+    examineBody(arr)
+  } else {
+    
+    setChoiceUIActive(false)
+    setMessageActive(true)
+    setBackgroundImg("corpse")
+    setMessage([{
+      text: "You are about to conclude."
+    }])
+    // All three examined. Continue the scene here.
+  }
+}
+  
+  window.setGame(prev => ({
+    ...prev,
+    interaction: [
+      {
+        text: "Examine Face",
+        actions: [
+        {
+          message: [{ text: "" }],
+          func: () => {
+            setMessage([
+              {
+                text: "You reveal the face of Grace Orlean.",
+func: () => {
+  
+setNpcImg("player")
+setSpeaker("player")
+}
+              },
+              {
+              text: "\"A damn shame...\"",
+              func: () => {
+                setSpeaker("")
+                setNpcImg("")
+                continueExamination()
+          }  }])
+            
+            setBackgroundImg("grace_face")
+            setMessageActive(true)
+            setChoiceUIActive(false)
+            if (!arr.includes("face")) { arr.push("face") }
+            
+          },
+          condition: () => true
+        }]
+      },
+      {
+  text: "Examine Body",
+  actions: [
+  {
+    message: [{ text: "" }],
+    func: () => {
+      setMessage([
+        
+        {
+          text:"You examine the body for signs of injury.",
+          func:()=>{
+            setSpeaker("player")
+setNpcImg("player")
+          }
+          
+        },
+        {
+        text: "\"She really took a beating... but nothing looks immediately life-threatening...\"",
+        func: () => {
+          setSpeaker("")
+          setNpcImg("")
+          continueExamination()
+        }
+      }])
+      
+      setBackgroundImg("grace_body")
+      setMessageActive(true)
+      setChoiceUIActive(false)
+      if (!arr.includes("body")) { arr.push("body") }
+      
+    },
+    condition: () => true
+  }]
+},
+{
+  text: "Examine Extremities",
+  actions: [
+  {
+    message: [{ text: "" }],
+    func: () => {
+      setMessage([
+        {
+          text: "You check her arms and legs.",
+          func: ()=>{
+            setNpcImg("player")
+            setSpeaker("player")
+          }
+        },
+        {
+        text: "\"Looks like she ran barefoot and even crawled away from her attacker...\"",
+        func: () => {
+          setSpeaker("")
+          setNpcImg("")
+continueExamination()
+        }
+      }])
+      
+      setBackgroundImg("grace_face")
+      setMessageActive(true)
+      setChoiceUIActive(false)
+      if (!arr.includes("hands")) { arr.push("hands") }
+      
+    },
+    condition: () => true
+  }]
+}
+      
+    ]
+  }))
+  setBackgroundImg("corpse")
+  setSpeaker("")
+  setNpcImg("")
+  setChoiceUIActive(true)
+  setMessageActive(false)
+  resetMessageIndex()
+  setMessage([{ text: "You grasp the edge of the sheet covering the body." }])
+  
 }

@@ -63,6 +63,29 @@ export function questDataInit(){
             false
           )
         }
+      ),
+      
+      town_hall_meeting: createQuest(
+        "GoodWood's New Resident",
+        false,
+        false,
+        false,
+        {
+          go_to_town_hall: createSubquest(
+            "Speak at the Town Hall Meeting",
+            "\"It will take some time for the word to spread. I'll have to kill some time until everyone arrives in the evening.\"",
+            true,
+            false,
+            false
+          ),
+          hotel_checkin: createSubquest(
+            "Find a Place to Stay",
+            "\"Looks like we're in this for the long haul. The Sheriff said that we could find clean, reasonably priced accommodations at the Cascadian Grande.\"",
+            true,
+            false,
+            false
+          )
+        }
       )
       
 /*
