@@ -1,5 +1,5 @@
 import { createLocation, handleMsgUI } from "../../locations"
-import { createInteraction, createAction, passTime, setBackgroundImg, handleChangeLocation, setMessageActive, setInteractionUIActive, setToolsUIActive, setNpcImg, setSpeaker } from "../../../functions/game"
+import { createInteraction, createAction, passTime, setBackgroundImg, setPlayerLocation, setMessageActive, setInteractionUIActive, setToolsUIActive, setNpcImg, setSpeaker } from "../../../functions/game"
 
 export const industrial_district = createLocation(
   "industrial_district",
@@ -50,7 +50,7 @@ export const industrial_district = createLocation(
           }],
           () => {
             handleMsgUI("locations", "industrial_district", "go", 1)
-            handleChangeLocation("industrial_district")
+            setPlayerLocation("industrial_district")
             setBackgroundImg("industrial_district")
             passTime(300)
           },

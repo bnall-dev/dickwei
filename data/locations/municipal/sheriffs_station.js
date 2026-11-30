@@ -1,5 +1,5 @@
 import { createLocation, handleMsgUI } from "../../locations"
-import { meetNpc, triggerFlag, createInteraction, createAction, passTime, setBackgroundImg, handleChangeLocation, setInteractionUIActive, setToolsUIActive, setMessageActive, setNpcImg, setSpeaker } from "../../../functions/game"
+import { meetNpc, triggerFlag, createInteraction, createAction, passTime, setBackgroundImg, setPlayerLocation, setInteractionUIActive, setToolsUIActive, setMessageActive, setNpcImg, setSpeaker } from "../../../functions/game"
 
 import {scenes} from "../../scenes"
 
@@ -24,7 +24,7 @@ export const sheriffs_station = createLocation(
               () => {
                 
                 handleMsgUI("locations", "sheriffs_station", "go", 0)
-                handleChangeLocation("sheriffs_station")
+                setPlayerLocation("sheriffs_station")
                 setBackgroundImg("sheriffs_station")
                 setInteractionUIActive(false)
                 setToolsUIActive(false)
@@ -42,7 +42,7 @@ export const sheriffs_station = createLocation(
               () => {
                 
                 handleMsgUI("locations", "sheriffs_station", "go", 1)
-                handleChangeLocation("sheriffs_station")
+                setPlayerLocation("sheriffs_station")
                 setBackgroundImg("sheriffs_station")
                 passTime(180)
                 

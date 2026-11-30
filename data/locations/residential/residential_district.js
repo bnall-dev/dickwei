@@ -1,5 +1,5 @@
 import { createLocation, handleMsgUI } from "../../locations"
-import { createInteraction, createAction, passTime, setBackgroundImg, handleChangeLocation, setMessageActive, setInteractionUIActive, setToolsUIActive } from "../../../functions/game"
+import { createInteraction, createAction, passTime, setBackgroundImg, setPlayerLocation, setMessageActive, setInteractionUIActive, setToolsUIActive } from "../../../functions/game"
 
 
 export const residential_district = createLocation(
@@ -46,7 +46,7 @@ export const residential_district = createLocation(
               ],
               ()=>{
                 handleMsgUI("locations", "residential_district", "go", 1)
-                handleChangeLocation("residential_district")
+                setPlayerLocation("residential_district")
                 setBackgroundImg("residential_district")
                 passTime(300)
               },

@@ -1,5 +1,5 @@
 import { createLocation, handleMsgUI } from "../../locations"
-import { createInteraction, createAction, passTime, setBackgroundImg, handleChangeLocation, setNpcImg, setSpeaker, setMessageActive, setInteractionUIActive, setToolsUIActive, setMessage, setChoiceUIActive, triggerFlag } from "../../../functions/game"
+import { createInteraction, createAction, passTime, setBackgroundImg, setPlayerLocation, setNpcImg, setSpeaker, setMessageActive, setInteractionUIActive, setToolsUIActive, setMessage, setChoiceUIActive, triggerFlag } from "../../../functions/game"
 
 import {scenes} from "../../scenes"
 
@@ -45,7 +45,7 @@ export const jail = createLocation(
           () => {
             handleMsgUI("locations", "jail", "go", 1)
             setBackgroundImg("jail")
-            handleChangeLocation("jail")
+            setPlayerLocation("jail")
             passTime(180)
           },
           () => true

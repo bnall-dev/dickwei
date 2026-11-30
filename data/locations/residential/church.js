@@ -1,5 +1,5 @@
 import { createLocation, handleMsgUI } from "../../locations"
-import { createInteraction, createAction, passTime, setBackgroundImg, handleChangeLocation, setMessageActive, setInteractionUIActive, setToolsUIActive } from "../../../functions/game"
+import { createInteraction, createAction, passTime, setBackgroundImg, setPlayerLocation, setMessageActive, setInteractionUIActive, setToolsUIActive } from "../../../functions/game"
 
 export const church = createLocation(
   "church",
@@ -21,7 +21,7 @@ export const church = createLocation(
           }],
           () => {
             handleMsgUI("locations", "church", "go", 0)
-            handleChangeLocation("church")
+            setPlayerLocation("church")
             setBackgroundImg("church")
             passTime(180)
           },

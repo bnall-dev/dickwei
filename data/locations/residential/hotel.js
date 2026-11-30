@@ -1,6 +1,6 @@
 import { createLocation, handleMsgUI } from "../../locations"
 
-import { createInteraction, createAction, passTime, setBackgroundImg, handleChangeLocation, setMessageActive,  
+import { createInteraction, createAction, passTime, setBackgroundImg, setPlayerLocation, setMessageActive,  
   setSpeaker,  setToolsUIActive,  setNpcImg,setInteractionUIActive , setMessage, setChoiceUIActive 
 } from "../../../functions/game"
 
@@ -49,7 +49,7 @@ export const hotel = createLocation(
                  setInteractionUIActive(false)
  setToolsUIActive(false)
  setMessageActive(true)
-handleChangeLocation("hotel")
+setPlayerLocation("hotel")
 setBackgroundImg("hotel")
 passTime(180)
               },
@@ -64,7 +64,7 @@ passTime(180)
               ],
               ()=>{
                 handleMsgUI("locations", "hotel", "go", 1)
-                handleChangeLocation("hotel")
+                setPlayerLocation("hotel")
                 setBackgroundImg("hotel")
                 passTime(180)
               },

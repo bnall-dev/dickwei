@@ -1,5 +1,5 @@
 import { createLocation, handleMsgUI } from "../../locations"
-import { createInteraction, createAction, passTime, setBackgroundImg, handleChangeLocation } from "../../../functions/game"
+import { createInteraction, createAction, passTime, setBackgroundImg, setPlayerLocation } from "../../../functions/game"
 
 export const outskirts = createLocation(
   "outskirts",
@@ -25,7 +25,7 @@ export const outskirts = createLocation(
           () => {
             
             handleMsgUI("locations", "outskirts", "go", 0)
-            handleChangeLocation("outskirts")
+            setPlayerLocation("outskirts")
             setBackgroundImg("outskirts")
             passTime(300)
             

@@ -1,5 +1,5 @@
 import { createLocation, handleMsgUI } from "../../locations"
-import { createInteraction, createAction, passTime, setBackgroundImg, handleChangeLocation, setMessageActive, setInteractionUIActive, setToolsUIActive } from "../../../functions/game"
+import { createInteraction, createAction, passTime, setBackgroundImg, setPlayerLocation, setMessageActive, setInteractionUIActive, setToolsUIActive } from "../../../functions/game"
 
 export const gas_station = createLocation(
   "gas_station",
@@ -19,7 +19,7 @@ export const gas_station = createLocation(
           }],
           () => {
             handleMsgUI("locations", "gas_station", "go", 0)
-            handleChangeLocation("gas_station")
+            setPlayerLocation("gas_station")
             setBackgroundImg("gas_station")
             passTime(180)
           },

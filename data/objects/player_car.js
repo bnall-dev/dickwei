@@ -1,5 +1,5 @@
 import { createObject } from "../objects"
-import { triggerFlag, createInteraction, createAction, handleMsgUI, passTime, setObjFlag, playerGetItem, setSpeaker, setNpcImg} from "../../functions/game"
+import { triggerFlag, createInteraction, createAction, handleMsgUI, passTime, playerGetItem, setSpeaker, setNpcImg} from "../../functions/game"
 
 export const player_car = createObject(
   "player_car",

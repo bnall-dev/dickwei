@@ -1,5 +1,5 @@
 import { createLocation, handleMsgUI } from "../../locations"
-import { createInteraction, createAction, passTime, setBackgroundImg, handleChangeLocation, setInteractionUIActive, setToolsUIActive, setMessageActive } from "../../../functions/game"
+import { createInteraction, createAction, passTime, setBackgroundImg, setPlayerLocation, setInteractionUIActive, setToolsUIActive, setMessageActive } from "../../../functions/game"
 import {scenes} from "../../scenes"
 
 export const hospital = createLocation(
@@ -22,7 +22,7 @@ export const hospital = createLocation(
         ()=>{
           handleMsgUI("locations", "hospital", "go", 0)
           setInteractionUIActive(false)
-          handleChangeLocation ("morgue")
+          setPlayerLocation ("morgue")
           setToolsUIActive(false)
           setMessageActive(true)
 setBackgroundImg("hospital")
@@ -38,7 +38,7 @@ passTime(180)
           () => {
             handleMsgUI("locations", "hospital", "go", 1)
             
-            handleChangeLocation("hospital")
+            setPlayerLocation("hospital")
             setBackgroundImg("hospital")
             passTime(180)
           },

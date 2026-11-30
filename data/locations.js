@@ -1,4 +1,4 @@
-import { handleChangeLocation, createAction, createInteraction, passTime, setMessageActive, setInteractionUIActive, setBackgroundImg, setToolsUIActive } from "../../functions/game"
+import { setPlayerLocation, createAction, createInteraction, passTime, setMessageActive, setInteractionUIActive, setBackgroundImg, setToolsUIActive } from "../../functions/game"
 import { outskirts } from "./locations/municipal/outskirts"
 import { municipal_district } from "./locations/municipal/municipal_district"
 import { town_hall } from "./locations/municipal/town_hall"
@@ -103,7 +103,7 @@ export function locationDataInit() {
               }],
               () => {
                 handleMsgUI("locations", "pier", "go", 0)
-                handleChangeLocation("pier")
+                setPlayerLocation("pier")
                 passTime(180)
               },
               () => true
@@ -130,7 +130,7 @@ export function locationDataInit() {
               }],
               () => {
                 handleMsgUI("locations", "beach", "go", 0)
-                handleChangeLocation("beach")
+                setPlayerLocation("beach")
                 passTime(180)
               },
               () => true
@@ -157,7 +157,7 @@ export function locationDataInit() {
               }],
               () => {
                 handleMsgUI("locations", "lighthouse", "go", 0)
-                handleChangeLocation("lighthouse")
+                setPlayerLocation("lighthouse")
                 passTime(180)
               },
               () => true
@@ -190,7 +190,7 @@ export function locationDataInit() {
               }],
               () => {
                 handleMsgUI("locations", "trailer_park", "go", 0)
-                handleChangeLocation("trailer_park")
+                setPlayerLocation("trailer_park")
                 setBackgroundImg("trailer_park")
                 passTime(180)
               },
@@ -217,7 +217,7 @@ export function locationDataInit() {
               }],
               () => {
                 handleMsgUI("locations", "factory", "go", 0)
-                handleChangeLocation("factory")
+                setPlayerLocation("factory")
                 setBackgroundImg("factory")
                 passTime(180)
               },
@@ -244,7 +244,7 @@ export function locationDataInit() {
               }],
               () => {
                 handleMsgUI("locations", "mill", "go", 0)
-                handleChangeLocation("mill")
+                setPlayerLocation("mill")
                 passTime(180)
               },
               () => true
@@ -279,7 +279,7 @@ export function locationDataInit() {
                 ],
                 ()=>{
                   handleMsgUI(window.getGame().locations..interactions.go.actions[0].message)
-                  handleChangeLocation()
+                  setPlayerLocation()
                   passTime()
                 },
                 ()=>true

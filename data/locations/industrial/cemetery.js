@@ -1,5 +1,5 @@
 import { createLocation, handleMsgUI } from "../../locations"
-import { createInteraction, createAction, passTime, setBackgroundImg, handleChangeLocation, setMessageActive, setInteractionUIActive, setToolsUIActive } from "../../../functions/game"
+import { createInteraction, createAction, passTime, setBackgroundImg, setPlayerLocation, setMessageActive, setInteractionUIActive, setToolsUIActive } from "../../../functions/game"
 
 export const cemetery = createLocation(
   "cemetery",
@@ -21,7 +21,7 @@ export const cemetery = createLocation(
           }],
           () => {
             handleMsgUI("locations", "cemetery", "go", 0)
-            handleChangeLocation("cemetery")
+            setPlayerLocation("cemetery")
             setBackgroundImg("cemetery")
             passTime(180)
           },

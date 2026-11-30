@@ -1,4 +1,4 @@
-import { triggerFlag, handleScene, changeDisplayText, createAction, createInteraction, handleMsgUI, passTime, setObjFlag, playerGetItem } from "../functions/game"
+import { triggerFlag, handleScene, changeDisplayText, createAction, createInteraction, handleMsgUI, passTime, playerGetItem } from "../functions/game"
 import {player_car} from "./objects/player_car"
 import {town_sign} from "./objects/town_sign"
 import {fountain} from "./objects/fountain"
@@ -8,6 +8,8 @@ import {jukebox} from "./objects/jukebox"
 import {booth} from "./objects/booth"
 import {brochure_stand} from "./objects/brochure_stand"
 import {hotel_elevator} from "./objects/hotel_elevator"
+
+import {_newObject} from "./objects/_newObject"
 
 
 
@@ -40,57 +42,4 @@ export function objectDataInit() {
     brochure_stand: brochure_stand,
     hotel_elevator: hotel_elevator,
     
-    
-    
-    
-    
-      /*
-  
-    : createObject(
-      "",
-      "",
-      {},
-      "",
-      {
-        examine: createInteraction(
-          "Examine",
-          [
-            createAction(
-              [
-                {
-                  text: ""
-                }
-              ],
-              ()=>{
-                handleMsgUI(window.getGame().objects..interactions.examine.actions[0].message)
-                passTime()
-              },
-              ()=>true
-            )
-          ]
-        ),
-        use: createInteraction(
-          "Use",
-          [
-            createAction(
-              [
-                {
-                  text: ""
-                }
-              ],
-              ()=>{
-                handleMsgUI(window.getGame().objects..interactions.use.actions[0].message)
-                passTime()
-              },
-              ()=>true
-            )
-          ]
-        )
-      }
-    )
-  
-  */
-    
-    
-  }
-}
+  }}

@@ -1,5 +1,5 @@
 import { createLocation, handleMsgUI } from "../../locations"
-import { createInteraction, createAction, passTime, setBackgroundImg, handleChangeLocation, setMessageActive, setInteractionUIActive, setToolsUIActive } from "../../../functions/game"
+import { createInteraction, createAction, passTime, setBackgroundImg, setPlayerLocation, setMessageActive, setInteractionUIActive, setToolsUIActive } from "../../../functions/game"
 
 
 export const town_hall = createLocation(
@@ -49,7 +49,7 @@ export const town_hall = createLocation(
             
             handleMsgUI("locations", "town_hall", "go", 1)
             
-            handleChangeLocation("town_hall")
+            setPlayerLocation("town_hall")
             setBackgroundImg("town_hall")
             passTime(180)
           },
