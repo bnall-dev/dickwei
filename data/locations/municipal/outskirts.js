@@ -23,7 +23,7 @@ export const outskirts = createLocation(
         setPlayerLocation("outskirts")
         setBackgroundImg("outskirts")
         setChoiceUIActive(false)
-        handleMessageUI()
+        handleMessage(false)
         passTime(300)
         
       },
