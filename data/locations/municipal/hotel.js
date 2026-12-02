@@ -67,7 +67,10 @@ export const hotel = createLocation(
     ),
        createAction(
       [
-        createMessage("As you enter the lobby, you are swiftly approached by an old man, the concierge.")
+        createMessage("As you enter the lobby, you are swiftly approached by an old man, the concierge."),
+        createMessage(
+          "\"Welcome to the Cascadian Grande!\""
+        )
       ],
       () => window.getGame().quests.town_hall_meeting.subquests.hotel_checkin.active,
       () => {
