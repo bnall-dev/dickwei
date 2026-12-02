@@ -7,26 +7,21 @@ export const jukebox = createObject(
       "diner",
       {},
       "The jukebox stands silent.",
-      {
-        examine: createInteraction(
-          "Examine",
-          [
+      [
             createAction(
               [
                 {
                   text: "The buttons are dusty and none of the lights are on."
                 }
               ],
+              ()=>true,
               ()=>{
                 handleMsgUI("objects", "jukebox", "examine", 0)
                 passTime(30)
               },
-              ()=>true
+             
             )
-          ]
-        ),
-        use: createInteraction(
-          "Use",
+          ],
           [
             createAction(
               [
@@ -34,13 +29,13 @@ export const jukebox = createObject(
                   text: "It doesn't seem to be operational. What a shame."
                 }
               ],
+              ()=>true,
               ()=>{
                 handleMsgUI("objects", "jukebox", "use", 0)
                 passTime(30)
               },
-              ()=>true
+             
             )
           ]
-        )
-      }
+      
     )

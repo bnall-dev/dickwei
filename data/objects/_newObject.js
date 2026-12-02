@@ -7,9 +7,7 @@ export const _newObject = createObject({
       location: "",
       flags: {},
       interactText: "",
-      interactions: {
-        examine: createInteraction(
-          "Examine",
+      examineActions:
           [
             createAction(
               [
@@ -17,30 +15,31 @@ export const _newObject = createObject({
                   text: ""
                 }
               ],
+              ()=>true,
               ()=>{
                 handleMsgUI("objects", "_newObject", "examine", 0)
                 passTime(0)
               },
-              ()=>true
+             
             )
-          ]
-        ),
-        use: createInteraction(
-          "Use",
-          [
+          ],
+          useActions: [
+          
+     
             createAction(
               [
                 {
                   text: ""
                 }
               ],
+              ()=>true,
               ()=>{
                 handleMsgUI("objects", "_newObject", "use", 0)
                 passTime(0)
               },
-              ()=>true
+             
             )
           ]
-        )
-      }
+        
+      
     })

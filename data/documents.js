@@ -45,6 +45,17 @@ export function documentsDataInit() {
           window.getGame().documents.handbook.func()
         }
       }],
+      [{
+        text: "The 5 AgenC's\n\nAgency Operatives have many characteristicss that set them apart, but there are 5 qualities that they truly exemplify. An Operative is:\n\n- COURAGEOUS\n- CLEVER\n- CLASSY\n- CHARMING\n- COOL\n\nImproving these qualities can yield many opportunities for success in the field.",
+        func: ()=>{setChoiceUIActive(false)
+          setDossierUIActive(true)
+          
+          window.setGame(prev=>({...prev,
+            dossModules: "handbook"
+          }))
+          window.getGame().documents.handbook.func()
+        }
+      }],
       [
         {
           text: "Mastering the Craft\n\nAgency Operatives have been trained as an expert in acquistion and application of information in the field. There are many ways an Operative can interact with their environment to progress with their Mission Objectives.\n\nOperatives are equipped with an array of standard equipment (See Ch. 3). In addition, many items may be acquired through interaction with people and objects and can be used in a variety of ways."
@@ -92,7 +103,7 @@ export function documentsDataInit() {
         window.setGame(prev => ({
           ...prev,
           dossModule: "handbook",
-          message: [{text:"The Agency Handbook\nOperative Field Guide & Reference\n\nTable of Contents\n\nCh. 1: Introduction\nCh. 2: Mastering the Craft\nCh. 3: Tools of the Trade\nCh. 4: Professionalism in the Line of Duty"}]
+          message: [{text:"The Agency Handbook\nOperative Field Guide & Reference\n\nTable of Contents\n\nCh. 1: Introduction\nCh. 2: The 5 AgenC's\nCh. 3: Mastering the Craft\nCh. 4: Tools of the Trade\nCh. 5: Professionalism in the Line of Duty"}]
         }))
         
       }

@@ -7,26 +7,21 @@ export const hotel_elevator = createObject(
       "hotel",
       {},
       "The doors are closed.",
-      {
-        examine: createInteraction(
-          "Examine",
-          [
+      [
             createAction(
               [
                 {
                   text: "There is an electronic scanner near the button that calls the carriage down."
                 }
               ],
+              ()=>true,
               ()=>{
                 handleMsgUI("objects", "hotel_elevator", "examine", 0)
                 passTime(30)
               },
-              ()=>true
+             
             )
-          ]
-        ),
-        use: createInteraction(
-          "Use",
+          ],
           [
              createAction(
               [
@@ -34,11 +29,12 @@ export const hotel_elevator = createObject(
                   text: "Pressing the button doesn't seem to do anything. It's probably restricted to guests."
                 }
               ],
+              ()=>!window.getGame().player.inventory.includes("player_room_key"),
               ()=>{
                 handleMsgUI("objects", "hotel_elevator", "use", 0)
                 passTime(30)
               },
-              ()=>window.getGame().player.inventory.includes("player_room_key")
+             
             ),
             createAction(
               [
@@ -46,13 +42,13 @@ export const hotel_elevator = createObject(
                   text: "Pressing the button doesn't seem to do anything. It's probably restricted to guests."
                 }
               ],
+              ()=>true,
               ()=>{
                 handleMsgUI("objects", "hotel_elevator", "use", 1)
                 passTime(30)
               },
-              ()=>true
+             
             )
           ]
-        )
-      }
+      
     )

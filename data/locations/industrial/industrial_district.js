@@ -11,10 +11,7 @@ export const industrial_district = createLocation(
     municipal_district: "A sturdy bridge crosses the river into the Industrial District."
   },
   "You are in the Industrial District.",
-  {
-    go: createInteraction(
-      "Go",
-      [
+  [
         createAction(
           [
           {
@@ -32,15 +29,16 @@ export const industrial_district = createLocation(
               }
             }
           ],
+          () => window.getGame().locations.industrial_district.flags.road_blocked,
           () => {
-            handleMsgUI("locations", "industrial_district", "go", 0)
+     
             passTime(60)
             setMessageActive(true)
             setInteractionUIActive(false)
             setToolsUIActive(false)
             
           },
-          () => window.getGame().locations.industrial_district.flags.road_blocked
+         
           
         ),
         createAction(
@@ -48,15 +46,14 @@ export const industrial_district = createLocation(
           {
             text: "You enter the Industrial District."
           }],
+          () => true,
           () => {
-            handleMsgUI("locations", "industrial_district", "go", 1)
+            handleMsgUI()
             setPlayerLocation("industrial_district")
             setBackgroundImg("industrial_district")
             passTime(300)
           },
-          () => true
+         
         )
       ]
-    )
-  }
 )

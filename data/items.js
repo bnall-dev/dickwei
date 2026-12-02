@@ -1,4 +1,4 @@
-import {triggerFlag, createInteraction, createAction, handleMsgUI, passTime, openDossier, openPhone} from "../functions/game"
+import {triggerFlag, createInteraction, createAction, handleMsgUI, passTime, openDossier, openPhone, createMessage} from "../functions/game"
 
 export function itemDataInit(){
   
@@ -132,6 +132,144 @@ export function itemDataInit(){
                 passTime(300)
               },
               ()=>true
+            )
+          ]
+        )
+      }
+    ),
+    bone_ring: createItem(
+        "bone_ring",
+      "White Ring",
+      {isWorn: true},
+      "A memento.",
+      {
+        examine: createInteraction(
+          "Examine",
+          [
+            createAction(
+              [
+                {
+                  text: "A simple band the color of bone. The inscription inside reads, 'O N E \u00A0F L E S H'."
+                }
+              ],
+              ()=>!window.getGame().items.bone_ring.flags.isWorn,
+              ()=>{
+                
+                passTime(30)
+              },
+              
+            ),
+             createAction(
+              [
+                {
+                  text: "A simple band the color of bone. It's on your left pinky finger."
+                }
+              ],
+              ()=>window.getGame().items.bone_ring.flags.isWorn,
+              ()=>{
+                
+                passTime(30)
+              },
+              
+            )
+          ]
+        ),
+        use: createInteraction(
+          "Use",
+          [
+            createAction(
+              [
+                {
+                  text: "You slide the ring onto your left pinky finger."
+                }
+              ],
+              ()=>!window.getGame().items.bone_ring.flags.isWorn,
+              ()=>{
+                triggerFlag("items", "bone_ring", "isWorn", true)
+                passTime(10)
+              },
+              
+            ),
+            createAction (
+              [
+                createMessage(
+                  "You take the ring off."
+                )
+              ],
+              ()=>window.getGame().items.bone_ring.flags.isWorn,
+               () => {
+   triggerFlag("items", "bone_ring", "isWorn", false)
+   passTime(10)
+ },
+            )
+          ]
+        )
+      }
+    ),
+    purity_ring: createItem(
+        "purity_ring",
+      "Purity Ring",
+      {isWorn: false},
+      "Grace Orlean wore this ring as a symbol of her commitment to waiting for true love.",
+      {
+        examine: createInteraction(
+          "Examine",
+          [
+            createAction(
+              [
+                {
+                  text: "A simple gold band. The inscription inside reads, 'O N E \u00A0F L E S H'."
+                }
+              ],
+              ()=>!window.getGame().items.purity_ring.flags.isWorn,
+              ()=>{
+                
+                passTime(30)
+              },
+              
+            ),
+             createAction(
+              [
+                {
+                  text: "A simple gold band. It's on your right pinky finger."
+                }
+              ],
+              ()=>window.getGame().items.purity_ring.flags.isWorn,
+              ()=>{
+                
+                passTime(30)
+              },
+              
+            )
+          ]
+        ),
+        use: createInteraction(
+          "Use",
+          [
+            createAction(
+              [
+                {
+                  text: "You slide the ring onto your right pinky finger."
+                }
+              ],
+              ()=>!window.getGame().items.purity_ring.flags.isWorn,
+              ()=>{
+                triggerFlag("items", "purity_ring", "isWorn", true)
+                passTime(10)
+              },
+              
+            ),
+            createAction (
+              [
+                createMessage(
+                  "You take the ring off."
+                )
+              ],
+              ()=>window.getGame().items.purity_ring.flags.isWorn,
+               () => {
+   triggerFlag("items", "purity_ring", "isWorn", true)
+   passTime(10)
+ },
             )
           ]
         )

@@ -1,5 +1,5 @@
 import { createLocation, handleMsgUI } from "../../locations"
-import { createInteraction, createAction, passTime, setBackgroundImg, setPlayerLocation, setInteractionUIActive, setToolsUIActive, setMessageActive } from "../../../functions/game"
+import { createInteraction, createAction, passTime, setBackgroundImg, setPlayerLocation, setInteractionUIActive, setToolsUIActive, setMessageActive, createMessage } from "../../../functions/game"
 import {scenes} from "../../scenes"
 
 export const hospital = createLocation(
@@ -9,44 +9,41 @@ export const hospital = createLocation(
     "morgue",
     "municipal_district"
   ], {},
-  {municipal_district: "Automatic sliding doors enter into the hotel lobby.",
+  {municipal_district: "Automatic sliding doors enter into the hospital lobby.",
     morgue: "The stairs lead up to the door back into the hospital."
   },
   "You stand in the lobby of the Old Growth Memorial Hospital.",
-  
-  {
-    go: createInteraction(
-      "Go",
-      [ createAction(
-        scenes.autopsy,
-        ()=>{
-          handleMsgUI("locations", "hospital", "go", 0)
-          setInteractionUIActive(false)
-          setPlayerLocation ("morgue")
-          setToolsUIActive(false)
-          setMessageActive(true)
-setBackgroundImg("hospital")
-passTime(180)
-        },
-        ()=> window.getGame().quests.autopsy.active
-      ),
-        createAction(
-          [
-          {
-            text: "You enter the hospital lobby."
-          }],
-          () => {
-            handleMsgUI("locations", "hospital", "go", 1)
-            
-            setPlayerLocation("hospital")
-            setBackgroundImg("hospital")
-            passTime(180)
-          },
-          () => true
-        )
-      ]
+  [createAction(
+    scenes.autopsy,
+    () => window.getGame().quests.autopsy.active,
+    () => {
+     
+      setInteractionUIActive(false)
+      setPlayerLocation("morgue")
+      setToolsUIActive(false)
+      setMessageActive(true)
+      setBackgroundImg("hospital")
+      passTime(180)
+    },
+    
+  ),
+  createAction(
+    [
+      createMessage(
+        "You enter the hospital lobby."
+      )
+    ],
+    () => true,
+    () => {
+      handleMsgUI()
       
-    )
-  }
+      setPlayerLocation("hospital")
+      setBackgroundImg("hospital")
+      passTime(180)
+    },
+    
+  )
+]
+  
   
 )

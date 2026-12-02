@@ -19,13 +19,14 @@ export const cemetery = createLocation(
           {
             text: "The Cemetery is eerily silent aside from the crunch of leaves as you enter."
           }],
+          () => true,
           () => {
             handleMsgUI("locations", "cemetery", "go", 0)
             setPlayerLocation("cemetery")
             setBackgroundImg("cemetery")
             passTime(180)
           },
-          () => true
+         
         )
       ]
     )

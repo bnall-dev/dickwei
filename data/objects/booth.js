@@ -7,60 +7,56 @@ export const booth = createObject(
       "diner",
       {},
       "There is a free booth if you want something to eat.",
-      {
-        examine: createInteraction(
-          "Examine",
-          [
+      [
             createAction(
               [
                 {
                   text: "The table and seats are immaculately clean and all the condiments have been freshly stocked."
                 }
               ],
+              ()=>true,
               ()=>{
                 handleMsgUI("objects", "booth", "examine", 0)
                 passTime(30)
               },
-              ()=>true
+              
             )
-          ]
-        ),
-        use: createInteraction(
-          "Use",
+          ],
           [
-            createAction(
-              [
-                {
-                  text: "You take a seat.",
-                  func:()=>{
-                    setMessage([
-                      {text: "\"What can we get ya, hon'?\"",
-                        func: ()=>{
-                         
-                          setSpeaker("")
-                        
-                          setMessageActive(false)
-                          setChoiceUIActive(true)
-                       
-                        },
-                      },
-                      {text:"You take a look at the menu."
-                                         }
-                    ])
-                    setNpcImg("waitress")
-                    setSpeaker("waitress")
-                    setMessageActive(true)
-                    setChoiceUIActive(false)
-                  }
-                }
-              ],
-              ()=>{
-                handleMsgUI("objects", "booth", "use", 0)
-                passTime(30)
-              },
-              ()=>true
-            )
-          ]
-        )
+  createAction(
+    [
+    {
+      text: "You take a seat.",
+      func: () => {
+        setMessage([
+        {
+          text: "\"What can we get ya, hon'?\"",
+          func: () => {
+            
+            setSpeaker("")
+            
+            setMessageActive(false)
+            setChoiceUIActive(true)
+            
+          },
+        },
+        {
+          text: "You take a look at the menu."
+        }])
+        setNpcImg("waitress")
+        setSpeaker("waitress")
+        setMessageActive(true)
+        setChoiceUIActive(false)
       }
+    }],
+    () => true,
+    () => {
+      handleMsgUI("objects", "booth", "use", 0)
+      passTime(30)
+    },
+    
+  )
+]
+      
+      
     )

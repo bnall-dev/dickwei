@@ -1,5 +1,7 @@
 import {setChoiceUIActive,  setMessageActive,  setBackgroundImg,  setMessage, setNpcImg,  setSpeaker, resetMessageIndex} from "../game"
 
+import {scenes} from "../../data/scenes"
+
 export function examineBody(arr) {
   function continueExamination() {
   if (!["face", "body", "legs"].every(i => arr.includes(i))) {
@@ -9,9 +11,7 @@ export function examineBody(arr) {
     setChoiceUIActive(false)
     setMessageActive(true)
     setBackgroundImg("corpse")
-    setMessage([{
-      text: "You are about to conclude."
-    }])
+    setMessage(scenes.autopsy2)
     // All three examined. Continue the scene here.
   }
 }

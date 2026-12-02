@@ -18,25 +18,23 @@ export const residential_district = createLocation(
         gas_station: "The front door leads back outside into the Residential District.",
       },
       "You are in the Residential District.",
-      {
-        go: createInteraction(
-          "Go",
-          [
+      [
              createAction(
               [
                 {
                   text: ""
                 }
               ],
+              ()=>window.getGame().locations.residential_district.flags.road_blocked,
               ()=>{
-                handleMsgUI("locations", "residential_district", "go", 0)
+               
                 passTime(60)
                 setMessageActive(true)
                 setInteractionUIActive(false)
                 setToolsUIActive(false)
                 
               },
-              ()=>window.getGame().locations.residential_district.flags.road_blocked
+              
             ),
             createAction(
               [
@@ -44,15 +42,14 @@ export const residential_district = createLocation(
                   text: "You enter the Residential District."
                 }
               ],
+              ()=>true,
               ()=>{
-                handleMsgUI("locations", "residential_district", "go", 1)
+                handleMsgUI()
                 setPlayerLocation("residential_district")
                 setBackgroundImg("residential_district")
                 passTime(300)
               },
-              ()=>true
+             
             )
           ]
-        )
-      }
     )

@@ -22,6 +22,15 @@ export function setInventoryUIActive(bool) {
   
 }
 
+
+export function setCancelUI(bool) {
+  window.setGame(prev => ({
+    ...prev,
+    cancelUIActive: bool
+  }))
+  
+}
+
 export function setPhoneUIActive(bool) {
   window.setGame(prev => ({
     ...prev,

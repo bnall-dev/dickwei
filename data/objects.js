@@ -14,7 +14,7 @@ import {_newObject} from "./objects/_newObject"
 
 
 
-export function createObject(id, name, location, flags, interactText, interactions) {
+export function createObject(id, name, location, flags, interactText, examineActions, useActions) {
   return {
     type: "object",
     id: id,
@@ -22,7 +22,14 @@ export function createObject(id, name, location, flags, interactText, interactio
     location: location,
     flags: flags,
     interactText: interactText,
-    interactions: interactions
+    interactions: {
+      examine: createInteraction("Examine", examineActions
+      ),
+      use: createInteraction(
+        "Use",
+        useActions
+      )
+    }
   }
 }
 

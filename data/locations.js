@@ -23,7 +23,7 @@ import {church} from "./locations/residential/church"
 import {cemetery} from "./locations/industrial/cemetery"
 
 
-export function createLocation(id, name, subLocations, flags, interactText, displayText, interactions) {
+export function createLocation(id, name, subLocations, flags, interactText, displayText, goActions) {
   return {
     type: "location",
     id: id,
@@ -32,11 +32,17 @@ export function createLocation(id, name, subLocations, flags, interactText, disp
     flags: flags,
     interactText: interactText,
     displayText: displayText,
-    interactions: interactions
+    interactions: {
+      
+      go: createInteraction("Go", goActions
+      ),
+      
+    
+    }
   }
 }
 
-export function handleMsgUI(cat, obj, act, i) {
+export function handleMsgUI() {
   window.setGame(
     prev => ({
       ...prev,
@@ -44,7 +50,7 @@ export function handleMsgUI(cat, obj, act, i) {
       choiceUIActive: false,
       interactionUIActive: true,
       toolsUIActive: true,
-      message: window.getGame()[cat][obj].interactions[act].actions[i].message
+      messageActive: false
       
       
       

@@ -7,70 +7,67 @@ export const brochure_stand = createObject(
       "hotel",
       {},
       "The stand holds a variety of paper pamphlets.",
-      {
-        examine: createInteraction(
-          "Examine",
-          [
+      [
             createAction(
               [
                 {
                   text: "Most of the brochures advertise local businesses and natural attractions... but one catches your eye."
                 }
               ],
+              ()=> !window.getGame().documents.brochure.active,
               ()=>{
-                handleMsgUI("objects", "brochure_stand", "examine", 0)
+                
                 passTime(30)
               },
-              ()=> !window.getGame().documents.brochure.active
+              
             ),
             createAction(
               [
                 {text: "Most of the brochures advertise local businesses and natural attractions."}
               ],
+            ()=> window.getGame().documents.brochure.active,
                () => {
-   handleMsgUI("objects", "brochure_stand", "examine", 1)
+   
    passTime(30)
  },
- ()=>true
+ 
             )
-          ]
-        ),
-        use: createInteraction(
-          "Use",
+          ],
           [
-            createAction(
-              [
-                {text:"You take a brochure that says 'Tourist Guide'."},
-                {text: "*Document Obtained*"}
-              ],
-              () => {
-  handleMsgUI("objects", "brochure_stand", "use", 0)
-  window.setGame(prev=>({...prev,
-    documents: {
-      ...prev.documents,
-      brochure: {
-        ...prev.documents.brochure,
-        active: true
-      }
-    }
-  }))
-  passTime(30)
-},
-()=> !window.getGame().documents.brochure.active
-            ),
-            createAction(
-              [
-                {
-                  text: "None of these seem useful."
-                }
-              ],
-              ()=>{
-                handleMsgUI("objects", "brochure_stand", "use", 1)
-                passTime(30)
-              },
-              ()=>true
-            )
-          ]
-        )
-      }
+  createAction(
+    [
+      { text: "You take a brochure that says 'Tourist Guide'." },
+      { text: "*Document Obtained*" }
+    ],
+    () => !window.getGame().documents.brochure.active,
+    () => {
+      
+      window.setGame(prev => ({
+        ...prev,
+        documents: {
+          ...prev.documents,
+          brochure: {
+            ...prev.documents.brochure,
+            active: true
+          }
+        }
+      }))
+      passTime(30)
+    },
+    
+  ),
+  createAction(
+    [
+    {
+      text: "None of these seem useful."
+    }],
+    () => window.getGame().documents.brochure.active,
+    () => {
+      
+      passTime(30)
+    },
+    
+  )
+]
+      
     )

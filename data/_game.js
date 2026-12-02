@@ -18,7 +18,8 @@ function playerDataInit() {
       "dossier",
       "player_phone",
       "player_gun",
-      "cigarettes_open"
+      "cigarettes_open",
+      "bone_ring"
     ],
     cigs: 19,
     currentCig: 1440,
@@ -44,6 +45,7 @@ export function initGame() {
     messageIndex: 0,
     messageActive: false,
     sceneActive: true,
+    cancelUIActive:true,
     backgroundImage: "title",
     npcImage: "",
     speaker:"",

@@ -1,7 +1,7 @@
 import { setBackgroundImg } from "./UI/setBackgroundImg"
 import { setNpcImg } from "./UI/setNpcImg"
 import { changeDisplayText } from "./UI/changeDisplayText"
-import { setHeaderActive, setInventoryUIActive, setDossierUIActive, setPhoneUIActive, setToolsUIActive, setInteractionUIActive, setChoiceUIActive } from "./UI/setUIActive"
+import { setHeaderActive, setInventoryUIActive, setDossierUIActive, setPhoneUIActive, setToolsUIActive, setInteractionUIActive, setChoiceUIActive, setCancelUI } from "./UI/setUIActive"
 import {openInventory} from "./UI/openInventory"
 import {openDossier} from "./UI/openDossier"
 import {triggerFlag} from "./data/triggerFlag"
@@ -17,6 +17,7 @@ import {endScene} from "./actions/endScene"
 import {loadGame} from "./actions/loadGame"
 import {endDay} from "./actions/endDay"
 import {startNewGame} from "./actions/startNewGame"
+import {buyNewspaper} from "./actions/buyNewspaper"
 import {passTime} from "./actions/passTime"
 import {meetNpc} from "./actions/meetNpc"
 import {lightCig} from "./actions/lightCig"
@@ -38,6 +39,7 @@ export {
   setHeaderActive,
   openInventory,
   openDossier,
+  setCancelUI,
   
   triggerFlag,
   setPlayerLocation,
@@ -57,6 +59,7 @@ export {
   meetNpc,
   lightCig,
   playerGetItem,
+  buyNewspaper,
   
   examineBody,
   setMessageCurrentObj
@@ -72,11 +75,27 @@ export function createInteraction(text, actions) {
   }
 }
 
-export function createAction(msg, func, cond) {
+export function startAction(msg){
+  resetMessageIndex()
+  setMessageActive(true)
+  setChoiceUIActive(false)
+  setMessage(msg)
+}
+
+export function createAction(msg,cond, func = ()=>{}) {
   return {
     message: msg,
-    func: func,
+    func: ()=>{startAction(msg)
+      func()
+    },
     condition: cond
+  }
+}
+
+export function createMessage(text,func = ()=>{}){
+  return {
+    text: text,
+    func: func
   }
 }
 

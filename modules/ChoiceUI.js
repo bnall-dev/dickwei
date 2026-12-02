@@ -62,7 +62,7 @@ visibility: window.getGame().choiceUIActive == true ? "visible" : "hidden", posi
       <ul>
         {ChoiceButtons}
          <li>
-            {window.getGame().headerActive && <button onClick = {cancelChoice}>
+            {window.getGame().headerActive && window.getGame().cancelUIActive && <button onClick = {cancelChoice}>
               Cancel
             </button>}
           </li>

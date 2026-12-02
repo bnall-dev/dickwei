@@ -26,19 +26,23 @@ function TextDisplay() {
     window.getGame().message[window.getGame().messageIndex].func()
  
   }
-  
-  function handleContinueButton(){
-    if (messageLineHasFunction()) {
+  function handleContinueButton() {
+  if (messageLineHasFunction()) {
     if (messageIsContinued()) {
       handleMessageLineFunction()
-      goToNextLine()} 
-    else endScene()
+      goToNextLine()
+    } else {
+      endScene()
       handleMessageLineFunction()
     }
-    else if (messageIsContinued()) {goToNextLine()} 
-    else endScene()
-        
   }
+  else if (messageIsContinued()) {
+    goToNextLine()
+  }
+  else {
+    endScene()
+  }
+}
   
     return (
       <div>

@@ -1,5 +1,5 @@
 import { createLocation, handleMsgUI } from "../../locations"
-import { createInteraction, createAction, passTime, setBackgroundImg, setPlayerLocation, setNpcImg, setSpeaker, setMessageActive, setInteractionUIActive, setToolsUIActive, setMessage, setChoiceUIActive, triggerFlag } from "../../../functions/game"
+import { createInteraction, createAction, passTime, setBackgroundImg, setPlayerLocation, setNpcImg, setSpeaker, setMessageActive, setInteractionUIActive, setToolsUIActive, setMessage, setChoiceUIActive, triggerFlag , createMessage} from "../../../functions/game"
 
 import {scenes} from "../../scenes"
 
@@ -15,43 +15,41 @@ export const jail = createLocation(
   },
   {sheriffs_station: "A secure door leads toward the jail cells."},
   "You are in the Jail.",
+  [
   
-  {
-    go: createInteraction(
-      "Go",
-      [
-        
-        
-        createAction(
-          scenes.jail_first_go,
-          () => {
-            handleMsgUI("locations", "jail", "go", 0)
-            setMessageActive(true)
-            setInteractionUIActive(false)
-            setToolsUIActive(false)
-            setNpcImg("drew")
-            
-            triggerFlag("locations","sheriffs_station","player_needs_badge", true)
-            
-            passTime(180)
-          },
-          () => window.getGame().locations.jail.flags.first_go == false
-        ),
-        createAction(
-          [
-          {
-            text: "You enter the Jail."
-          }],
-          () => {
-            handleMsgUI("locations", "jail", "go", 1)
-            setBackgroundImg("jail")
-            setPlayerLocation("jail")
-            passTime(180)
-          },
-          () => true
-        )
-      ]
+  
+  createAction(
+    scenes.jail_first_go,
+    () => window.getGame().locations.jail.flags.first_go == false,
+    () => {
+    
+      setMessageActive(true)
+      setInteractionUIActive(false)
+      setToolsUIActive(false)
+      setNpcImg("drew")
       
+      triggerFlag("locations", "sheriffs_station", "player_needs_badge", true)
+      
+      passTime(180)
+    },
+    
+  ),
+  createAction(
+    [
+    createMessage(
+      "You enter the Jail."
     )
-  }
+      
+    ],
+    () => true,
+    () => {
+      handleMsgUI()
+      setBackgroundImg("jail")
+      setPlayerLocation("jail")
+      passTime(180)
+    },
+    
+  )
+]
+  
 )

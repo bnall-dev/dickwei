@@ -1,5 +1,5 @@
 import { createObject } from "../objects"
-import { triggerFlag, createInteraction, createAction, handleMsgUI, passTime, playerGetItem, setSpeaker, setNpcImg} from "../../functions/game"
+import { triggerFlag, createInteraction, createAction, handleMsgUI, passTime, playerGetItem, setSpeaker, setNpcImg, createMessage } from "../../functions/game"
 
 export const player_car = createObject(
   "player_car",
@@ -9,80 +9,82 @@ export const player_car = createObject(
     first_examine: false
   },
   "Your field service vehicle.",
-  {
-    examine: createInteraction(
-      "Examine",
+  [
+    createAction(
       [
-        createAction(
-          [
-            { text: "It's a reliable and impressive piece of modern engineering." },
-            {
-              text: "It is completely wrecked."
-            }
-          ],
-          () => {
-            handleMsgUI("objects", "player_car", "examine", 0)
-            passTime(60)
-            triggerFlag("objects","player_car", "first_examine", true)
-          },
-          () => window.getGame().objects.player_car.flags.first_examine == false
+        createMessage(
+          "It's a reliable and impressive piece of modern engineering."
         ),
-        createAction(
-          [
-            { text: "You give the car and the area around it a thorough search. Under the gas pedal, you discover... ",
-            func: ()=>{
-              setNpcImg("player")
-              setSpeaker("player")}},
-            {
-              text: "\"My badge!\""
-            },
-            {
-              text: "\"I certainly wouldn't get far without this...\"",
-              func: ()=>{setSpeaker("")
-                setNpcImg("")
-              }
-            },
-            {
-              text: "*Obtained Badge*"
-            }
-          ],
+        createMessage(
+          "It is completely wrecked.",
           () => {
-            handleMsgUI("objects", "player_car", "examine", 1)
+            passTime(60)
+            triggerFlag("objects", "player_car", "first_examine", true)
+          }
+        )
+        
+        
+      ],
+      
+      () => !window.getGame().objects.player_car.flags.first_examine
+    ),
+    createAction(
+      [
+        createMessage(
+          "You give the car and the area around it a thorough search. Under the gas pedal, you discover... ",
+          () => {
+            setNpcImg("player")
+            setSpeaker("player")
+          }
+        ),
+        createMessage(
+          "\"My badge!\""
+        ),
+        createMessage(
+          "\"I certainly wouldn't get far without this...\"",
+          () => {
+            setSpeaker("")
+            setNpcImg("")
+          }
+        ),
+        createMessage(
+          "*Obtained Badge*",
+          () => {
             passTime(180)
             playerGetItem("player_badge")
-          },
-          () => !window.getGame().player.inventory.includes("player_badge")
-        ),
-        createAction(
-          [
-            { text: "It's completely wrecked." }
-          ],
-          () => {
-            handleMsgUI("objects", "player_car", "examine", 2)
-            passTime(60)
-          },
-          () => true
+          }
         )
-      ]
+        
+      ],
+      
+      () => !window.getGame().player.inventory.includes("player_badge")
     ),
-    use: createInteraction(
-      "Use",
+    createAction(
       [
-        createAction(
-          [
-          {
-            text: "It is in absolutely no state to drive."
-          },
-          {
-            text: "You pat the crumpled hood empathetically."
-          }],
+        createMessage(
+          "It's completely wrecked.",
           () => {
-            handleMsgUI("objects", "player_car", "use", 0)
             passTime(60)
           },
-          () => true
         )
-      ]
+      ],
+      
+      () => true
     )
-  }
+  ],
+  [
+    createAction(
+      [
+      createMessage("It is in absolutely no state to drive."),
+      createMessage("You pat the crumpled hood empathetically.",
+        ()=>{
+          passTime(60)
+        }
+      )
+],
+
+      () => true
+    )
+  ]
+  
 )
