@@ -306,6 +306,7 @@ createMessage(
       passTime(30)
       
        playerGetItem("purity_ring")
+       
     }
   },{
   text: "*Obtained Purity Ring*",
