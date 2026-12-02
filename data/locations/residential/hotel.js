@@ -12,7 +12,8 @@ import {
   setNpcImg,
   setInteractionUIActive,
   setMessage,
-  setChoiceUIActive
+  setChoiceUIActive,
+  createMessage 
 } from "../../../functions/game"
 
 export const hotel = createLocation(
@@ -57,6 +58,20 @@ export const hotel = createLocation(
         setInteractionUIActive(false)
         setToolsUIActive(false)
         setMessageActive(true)
+        setPlayerLocation("hotel")
+        setBackgroundImg("hotel")
+        passTime(180)
+      },
+      
+      
+    ),
+       createAction(
+      [
+        createMessage("As you enter the lobby, you are swiftly approached by an old man, the concierge.")
+      ],
+      () => window.getGame().quests.town_hall_meeting.subquests.hotel_checkin.active,
+      () => {
+        setNpcImg("concierge")
         setPlayerLocation("hotel")
         setBackgroundImg("hotel")
         passTime(180)

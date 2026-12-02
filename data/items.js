@@ -366,8 +366,50 @@ export function itemDataInit(){
           ]
         )
       }
-    )
+    ),
       
+       hospital_keycard: createItem(
+        "hospital_keycard",
+      "Hospital Keycard",
+      {},
+      "This will give you access to the morgue..",
+      {
+        examine: createInteraction(
+          "Examine",
+          [
+            createAction(
+              [
+                {
+                  text: "It's a simple plastic card attached to a lanyard.."
+                }
+              ],
+              ()=>{
+                
+                passTime(30)
+              },
+              ()=> true
+            )
+          ]
+        ),
+        use: createInteraction(
+          "Use",
+          [
+            createAction(
+              [
+                {
+                  text: "It should work automatically as you move throughout the hospital."
+                }
+              ],
+              ()=>{
+                
+                passTime(30)
+              },
+              ()=>true
+            )
+          ]
+        )
+      }
+    )
       
         /*
   

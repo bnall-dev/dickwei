@@ -1,5 +1,5 @@
 import { createNpc } from "../npcs"
-import { meetNpc, createInteraction, createAction, handleMsgUI, passTime, setSpeaker } from "../../functions/game"
+import { meetNpc, createInteraction, createAction, handleMsgUI, passTime, setSpeaker, playerGetItem, createMessage, setNpcImg } from "../../functions/game"
 
 
 
@@ -19,7 +19,7 @@ import { meetNpc, createInteraction, createAction, handleMsgUI, passTime, setSpe
         createAction(
           [
           {
-            text: ""
+            text: "He is a man in his late 30's, wearing a white coat and an enormous pair of headphones."
           }],
           () => {
             handleMsgUI("npcs", "doctor", "examine", 0)
@@ -39,12 +39,52 @@ import { meetNpc, createInteraction, createAction, handleMsgUI, passTime, setSpe
             text:"\"You're the man The Agency sent? The Sheriff informed me that you would be joining us. Still, we'll want him present as well before beginning the autopsy.\"", 
             func: ()=>{setSpeaker("")}
           }],
+          () => window.getGame().quests.report_for_duty.active,
           () => {
             handleMsgUI("npcs", "doctor", "investigate", 0)
             setSpeaker("doctor")
             passTime(30)
           },
-          () => true
+          
+        ),
+        createAction(
+          [
+            createMessage(
+              "\"Ah, Operative Wei, I almost forgot...\""
+            ),
+            createMessage(
+              "\"You ought to take this. It will let you access the morgue and some other areas in the hospital.\"",
+              ()=>{
+                setSpeaker("")
+                setNpcImg ("")
+                playerGetItem("hospital_keycard")
+              }
+            ),
+            createMessage(
+              "*Obtained Hospital Keycard*"
+            )
+          ],
+          () => !window.getGame().player.inventory.includes("hospital_keycard"),
+          ()=>{
+            setSpeaker("doctor")
+            setNpcImg("doctor")
+          }
+        ),
+        createAction(
+          [
+            createMessage(
+              "\"Sorry, this has all been a lot to process...\""
+            ),
+            createMessage(
+              "\"It's going to take time to complete the full autopsy. I'll try and have my report ready tomorrow morning.\""
+            )
+          ],
+          () => window.getGame().quests.town_hall_meeting.active,
+          () => {
+            setSpeaker("doctor")
+            setNpcImg("doctor")
+          }
+          
         )
       ]
     ),
@@ -65,14 +105,16 @@ import { meetNpc, createInteraction, createAction, handleMsgUI, passTime, setSpe
             text: "*Dossier Updated*",
             func: ()=>{setSpeaker("")}
           }],
+          () => window.getGame().npcs.doctor.flags.have_met == false,
           () => {
             handleMsgUI("npcs", "doctor", "chat", 0)
             setSpeaker("doctor")
             meetNpc("doctor")
             passTime(30)
           },
-          () => window.getGame().npcs.doctor.flags.have_met == false
-        ),
+          
+        )
+        ,
         createAction(
           [
           {

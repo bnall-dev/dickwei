@@ -65,6 +65,7 @@ export function questDataInit(){
         }
       ),
       
+      
       town_hall_meeting: createQuest(
         "GoodWood's New Resident",
         false,
@@ -81,6 +82,23 @@ export function questDataInit(){
           hotel_checkin: createSubquest(
             "Find a Place to Stay",
             "\"Looks like we're in this for the long haul. The Sheriff said that we could find clean, reasonably priced accommodations at the Cascadian Grande.\"",
+            true,
+            false,
+            false
+          )
+        }
+      ),
+           old_wounds : createQuest(
+        "Old Wounds",
+        false,
+        false,
+        false,
+        
+        {
+          
+          investigate_ring: createSubquest(
+            "Investigate Grace's Ring",
+            "\"Everything about this case matches the pattern except for this ring... I need to figure out what makes it unique.\"",
             true,
             false,
             false

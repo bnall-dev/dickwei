@@ -26,12 +26,12 @@ export const hotel_elevator = createObject(
              createAction(
               [
                 {
-                  text: "Pressing the button doesn't seem to do anything. It's probably restricted to guests."
+                  text: "Pressing the button doesn't seem to do anything. It's probably restricted to guest use."
                 }
               ],
               ()=>!window.getGame().player.inventory.includes("player_room_key"),
               ()=>{
-                handleMsgUI("objects", "hotel_elevator", "use", 0)
+                
                 passTime(30)
               },
              

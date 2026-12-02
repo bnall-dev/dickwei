@@ -17,7 +17,7 @@ export const jail = createLocation(
   "You are in the Jail.",
   [
   
-  
+  //First time entering
   createAction(
     scenes.jail_first_go,
     () => window.getGame().locations.jail.flags.first_go == false,
@@ -29,24 +29,40 @@ export const jail = createLocation(
       setNpcImg("drew")
       
       triggerFlag("locations", "sheriffs_station", "player_needs_badge", true)
+      triggerFlag("locations", "jail", "first_go", true)
       
       passTime(180)
     },
     
   ),
   createAction(
-    [
+  [
     createMessage(
       "You enter the Jail."
+    )
+    
+  ],
+  () => window.getGame().player.inventory.includes("jail_key"),
+  () => {
+    handleMsgUI()
+    setBackgroundImg("jail")
+    setPlayerLocation("jail")
+    passTime(60)
+  },
+  
+),
+  //default
+  createAction(
+    [
+    createMessage(
+      "The door is locked. Only someone with a key can get in."
     )
       
     ],
     () => true,
     () => {
-      handleMsgUI()
-      setBackgroundImg("jail")
-      setPlayerLocation("jail")
-      passTime(180)
+      
+      passTime(30)
     },
     
   )

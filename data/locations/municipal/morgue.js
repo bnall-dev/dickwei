@@ -29,6 +29,23 @@ export const morgue = createLocation(
       passTime(30)
     },
     
+  ),
+  createAction(
+    [
+      createMessage(
+        "The card reader beeps and you enter the door. A set of stairs leads into the morgue"
+      )
+    ],
+    () => window.getGame().player.inventory.includes("hospital_keycard"),
+    () => {
+  
+      handleMsgUI()
+      setPlayerLocation("morgue")
+      
+      
+      passTime(30)
+    },
+    
   )
 ]
   

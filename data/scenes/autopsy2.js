@@ -306,7 +306,9 @@ createMessage(
       passTime(30)
       
        playerGetItem("purity_ring")
-       
+       setNpcLocation("sheriff", "town_hall")
+       setNpcLocation("drew", "town_hall")
+       addQuest("old_wounds")
     }
   },{
   text: "*Obtained Purity Ring*",
