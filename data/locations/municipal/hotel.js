@@ -15,7 +15,8 @@ import {
   setChoiceUIActive,
   createMessage ,
   meetNpc,
-  playerGetItem
+  playerGetItem,
+  completeSubquest
 } from "../../../functions/game"
 
 export const hotel = createLocation(
@@ -267,6 +268,7 @@ setSpeaker("player")
   playerGetItem("hotel_keycard")
   setSpeaker("")
   setNpcImg("")
+  completeSubquest("town_hall_meeting", "hotel_checkin")
 }
         ),
         createMessage(

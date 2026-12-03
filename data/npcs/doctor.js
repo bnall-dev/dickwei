@@ -56,7 +56,6 @@ import { meetNpc, createInteraction, createAction, handleMsgUI, passTime, setSpe
               "\"You ought to take this. It will let you access the morgue and some other areas in the hospital.\"",
               ()=>{
                 setSpeaker("")
-                setNpcImg ("")
                 playerGetItem("hospital_keycard")
               }
             ),

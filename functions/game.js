@@ -13,6 +13,7 @@ import {setMessageActive} from "./data/setMessageActive"
 import {resetMessageIndex} from "./data/resetMessageIndex"
 import {addQuest} from "./actions/addQuest"
 import {completeQuest} from "./actions/completeQuest"
+import {completeSubquest} from "./actions/completeSubquest"
 import {endScene} from "./actions/endScene"
 import {loadGame} from "./actions/loadGame"
 import {endDay} from "./actions/endDay"
@@ -51,6 +52,7 @@ export {
   
   addQuest,
   completeQuest,
+  completeSubquest, 
   endScene,
   loadGame,
   endDay,
