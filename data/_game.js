@@ -19,7 +19,8 @@ function playerDataInit() {
       "player_phone",
       "player_gun",
       "cigarettes_open",
-      "bone_ring"
+      "bone_ring",
+      "hotel_keycard"
     ],
     cigs: 19,
     currentCig: 1440,

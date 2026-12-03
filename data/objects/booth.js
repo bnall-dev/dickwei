@@ -35,7 +35,7 @@ export const booth = createObject(
       ),
       createMessage(
         "\"What can we get ya, hon'?\"",
-        func: () => {
+        () => {
             
             setSpeaker("")
             

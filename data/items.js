@@ -372,7 +372,7 @@ export function itemDataInit(){
         "hospital_keycard",
       "Hospital Keycard",
       {},
-      "This will give you access to the morgue..",
+      "This will give you access to the morgue.",
       {
         examine: createInteraction(
           "Examine",
@@ -380,14 +380,15 @@ export function itemDataInit(){
             createAction(
               [
                 {
-                  text: "It's a simple plastic card attached to a lanyard.."
+                  text: "It's a simple plastic card attached to a lanyard."
                 }
               ],
+              ()=> true,
               ()=>{
                 
                 passTime(30)
               },
-              ()=> true
+              
             )
           ]
         ),
@@ -400,16 +401,62 @@ export function itemDataInit(){
                   text: "It should work automatically as you move throughout the hospital."
                 }
               ],
+              ()=>true,
               ()=>{
                 
                 passTime(30)
               },
-              ()=>true
+             
+            )
+          ]
+        )
+      }
+    ),
+    hotel_keycard: createItem(
+        "hotel_keycard",
+      "Hotel Keycard",
+      {},
+      "This will give you access to the elevator at the Cascadian Grande.",
+      {
+        examine: createInteraction(
+          "Examine",
+          [
+            createAction(
+              [
+                {
+                  text: "It's a simple plastic card displaying the hotel's logo and a graphic of a waterfall."
+                }
+              ],
+              ()=> true,
+              ()=>{
+                
+                passTime(30)
+              },
+              
+            )
+          ]
+        ),
+        use: createInteraction(
+          "Use",
+          [
+            createAction(
+              [
+                {
+                  text: "It should work automatically when you use the elevator."
+                }
+              ],
+              ()=>true,
+              ()=>{
+                
+                passTime(30)
+              },
+             
             )
           ]
         )
       }
     )
+    
       
         /*
   

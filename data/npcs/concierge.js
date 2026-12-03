@@ -4,12 +4,12 @@ import { createInteraction, createAction, handleMsgUI, passTime, setSpeaker } fr
 
 export const concierge = createNpc(
       "concierge",
-      "concierge Name",
+      "Danny",
       "Concierge",
       "elsewhere",
       "elsewhere",
       {have_met: false},
-      "",
+      "You see Danny.",
       {
         examine: createInteraction(
           "Examine",
@@ -17,13 +17,14 @@ export const concierge = createNpc(
             createAction(
               [
                 {
-                  text: ""
+                  text: "He is a very old man wearing thick spectacles. He has a tired, vacant gaze and a serene smile."
                 }
               ],
+              ()=>true,
               ()=>{
-                handleMsgUI(window.getGame().npcs.concierge.interactions.examine.actions[0].message)
+                passTime(30)
               },
-              ()=>true
+              
             )
           ]
         ),
@@ -36,10 +37,11 @@ export const concierge = createNpc(
                   text: ""
                 }
               ],
+              ()=>true,
               ()=>{
                 handleMsgUI(window.getGame().npcs.concierge.interactions.investigate.actions[0].message)
               },
-              ()=>true
+             
             )
           ]
         ),
@@ -49,13 +51,14 @@ export const concierge = createNpc(
             createAction(
               [
                 {
-                  text: ""
+                  text: "\"Oh, me? I've taken care here at the Cascadian for a long time... Since before it became a 'resort.'\""
                 }
               ],
+              ()=>true,
               ()=>{
-                handleMsgUI(window.getGame().npcs.concierge.interactions.chat.actions[0].message)
+                passTime(30)
               },
-              ()=>true
+              
             )
           ]
         )

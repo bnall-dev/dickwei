@@ -144,6 +144,17 @@ export function documentsDataInit() {
           }))
           window.getGame().documents.persons_of_interest.func()
         }
+        }],
+        concierge: [{
+          text: "Name: Hallorann, Daniel\nAge: 76\nOccupation: Concierge"
+          ,
+        func: ()=>{setChoiceUIActive(false)
+          setDossierUIActive(true)
+          window.setGame(prev=>({...prev,
+            dossModules: "persons_of_interest"
+          }))
+          window.getGame().documents.persons_of_interest.func()
+        }
         }]
       },
       func: () => {
