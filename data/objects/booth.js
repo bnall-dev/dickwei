@@ -1,5 +1,5 @@
 import { createObject } from "../objects"
-import { createInteraction, createAction, handleMsgUI, passTime, setNpcImg, setChoiceUIActive, setSpeaker, setMessage, setMessageActive } from "../../functions/game"
+import { createInteraction, createAction, handleMsgUI, passTime, setNpcImg, setChoiceUIActive, setSpeaker, setMessage, setMessageActive, createMessage } from "../../functions/game"
 
 export const booth = createObject(
       "booth",
@@ -10,13 +10,12 @@ export const booth = createObject(
       [
             createAction(
               [
-                {
-                  text: "The table and seats are immaculately clean and all the condiments have been freshly stocked."
-                }
+                createMessage(
+                  "The table and seats are immaculately clean and all the condiments have been freshly stocked."
+                )
               ],
               ()=>true,
               ()=>{
-                handleMsgUI("objects", "booth", "examine", 0)
                 passTime(30)
               },
               
@@ -25,13 +24,18 @@ export const booth = createObject(
           [
   createAction(
     [
-    {
-      text: "You take a seat.",
-      func: () => {
-        setMessage([
-        {
-          text: "\"What can we get ya, hon'?\"",
-          func: () => {
+      createMessage(
+        "You take a seat.",
+        ()=>{
+          setNpcImg("waitress")
+        setSpeaker("waitress")
+        setMessageActive(true)
+        setChoiceUIActive(false)
+        }
+      ),
+      createMessage(
+        "\"What can we get ya, hon'?\"",
+        func: () => {
             
             setSpeaker("")
             
@@ -39,19 +43,15 @@ export const booth = createObject(
             setChoiceUIActive(true)
             
           },
-        },
-        {
-          text: "You take a look at the menu."
-        }])
-        setNpcImg("waitress")
-        setSpeaker("waitress")
-        setMessageActive(true)
-        setChoiceUIActive(false)
-      }
-    }],
+      ),
+      createMessage(
+        "You take a look at the menu.",
+
+      )
+   
+    ],
     () => true,
     () => {
-      handleMsgUI("objects", "booth", "use", 0)
       passTime(30)
     },
     
