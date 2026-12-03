@@ -162,18 +162,9 @@ export const hotel_elevator = createObject(
     createAction(
       [
         createMessage(
-          "The scanner beeps and you press the button. Not long after the carriage arrives and you step in.",
-          () => setBackgroundImg("hotel_elevator_int")
-        ),
-
-        {
-          text: "There is a keypad with a selection of destinations. Where do you go?"
-        }
-      ],
-
-      () => window.getGame().player.inventory.includes("hotel_keycard"),
-
-      () => {
+          "The scanner beeps and you press the button. Not long after, the carriage arrives and you step in.",
+          () => {
+              
         setCancelUI(false)
         window.setGame(prev => ({
           ...prev,
@@ -237,11 +228,18 @@ export const hotel_elevator = createObject(
               "Cancel",
               [
                 createAction(
-                  [createMessage(
-                    "You exit the elevator."
-                  )],
+                  [],
                   ()=>true,
                   ()=>{
+                    
+                    setBackgroundImg("hotel_elevator")
+  setMessage([createMessage(
+  "You exit the elevator.",  () =>{setMessageActive(false)
+setChoiceUIActive(true)} 
+), createMessage(
+    window.getGame().objects.hotel_elevator.interactText,
+   
+  )])
                     setCancelUI(true)
                     window.setGame(prev=>({...prev,
                       interaction:[
@@ -258,7 +256,18 @@ export const hotel_elevator = createObject(
 
         setChoiceUIActive(true)
         setMessageActive(false)
-      }
+      
+            setBackgroundImg("hotel_elevator_int")}
+        ),
+
+        {
+          text: "There is a keypad with a selection of destinations. Where do you go?"
+        }
+      ],
+
+      () => window.getGame().player.inventory.includes("hotel_keycard"),
+
+    
     )
   ]
 )
