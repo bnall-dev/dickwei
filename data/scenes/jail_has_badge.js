@@ -1,4 +1,4 @@
-import {setMessage, setMessageActive, setChoiceUIActive, setNpcImg, setSpeaker, setInteractionUIActive, setToolsUIActive, passTime} from "../../functions/game"
+import {setMessage, setMessageActive, setChoiceUIActive, setNpcImg, setSpeaker, setInteractionUIActive, setToolsUIActive, passTime, createMessage} from "../../functions/game"
 
 import {meeting_sheriff} from "./meeting_sheriff"
 
@@ -20,11 +20,14 @@ export const jail_has_badge = [
     }
   },
   {
-    text: "The deputy furrows his brow and snatches your badge from your hand and scrutinizes it deeply before tossing it back.",
+    text: "The deputy furrows his brow and snatches your badge from your hand and scrutinizes it deeply before laughing and tossing it back.",
     func: () => {
       setSpeaker("drew")
     }
   },
+  createMessage(
+    "Ahahaha! Says your name really is 'Dick!' Bahaha It suits you!"
+  ),
   {
     text: "\"Hmm... Nobody told me anything about any 'Special Operatives' getting involved...\""
   },

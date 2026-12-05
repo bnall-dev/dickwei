@@ -285,15 +285,18 @@ createMessage(
       setNpcImg("sheriff")
     }
   },
+  createMessage(
+    "\"Alright, I'll go on ahead of you, it's... best if I get Drew up to speed in the cruiser.\""
+  ),
   {
-    text: "\"Alright, I'll go on ahead of you, it's... best if I get Drew up to speed in the cruiser.\"",
+    text: "\"By the way, if you're going to be in town for a while, you'll want a place to stay. You'll be comfortable at the Cascadian, here in the Municipal District.\"",
     func: () => {
       setNpcImg("player")
       setSpeaker("player")
     }
   },
   {
-    text: "\"'Til this evening, Sheriff!\"",
+    text: "\"I'll be sure to stop by. 'Til this evening, Sheriff!\"",
     func: () => {
       setSpeaker("")
       setNpcImg("")

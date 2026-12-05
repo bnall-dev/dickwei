@@ -196,7 +196,7 @@ export const autopsy = [
     }
   ),
   {
-    text: "Uh, yes... Go ahead.",
+    text: "\"Uh, yes... Go ahead.\"",
     func: ()=>{
       setCancelUI(false)
       examineBody([])}

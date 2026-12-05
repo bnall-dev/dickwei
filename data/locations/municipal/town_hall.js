@@ -1,5 +1,5 @@
 import { createLocation, handleMsgUI } from "../../locations"
-import { createInteraction, createAction, passTime, setBackgroundImg, setPlayerLocation, setMessageActive, setInteractionUIActive, setToolsUIActive } from "../../../functions/game"
+import { createInteraction, createAction, passTime, setBackgroundImg, setPlayerLocation, setMessageActive, setInteractionUIActive, setToolsUIActive, createMessage, setSpeaker, setNpcImg,  } from "../../../functions/game"
 
 
 export const town_hall = createLocation(
@@ -15,6 +15,113 @@ export const town_hall = createLocation(
   },
   "You are in the Town Hall.",
   [
+  
+    createAction(
+      [
+        createMessage(
+          "As you approach the Town Hall, you observe several people filing into the building. Deputy Drew stands by the door.."
+        ),
+        createMessage(
+          "Upon seeing you he stiffens up and waits for the door to close.",
+          () =>{
+            setNpcImg("drew")
+            setSpeaker("drew")
+          } 
+        ),
+        createMessage("\"Took you long enough. Get lost, Dick?\"",
+                  () => {
+            
+            setSpeaker("")
+          }
+
+        ),
+        createMessage(
+          "You wink at him and as you reach for the door, he grabs your arm roughly.",
+                    () => {
+            setNpcImg("player")
+            setSpeaker("player")
+          }
+        ),
+        createMessage(
+          "\"Drew, we both know that's a bad idea. And please, call me Richard.\"",
+                    () => {
+            setNpcImg("")
+            setSpeaker("drew")
+          }
+        ), 
+        createMessage(
+          "Deputy drew fumes, but he immediately lets go.",
+                    () => {
+            
+            setSpeaker("drew")
+          }
+        ),
+        createMessage(
+          "\"Look you, whatever your name is! Let's get a few things straight.\""
+        ),
+        createMessage(
+          "\"The only person I take orders from is Sheriff Hayter. So don't get the wrong idea just because I do something you tell me to.\""
+        ),
+        createMessage("\"I'm following his orders, not yours.\"",
+          () =>{
+            setSpeaker("player")
+            setNpcImg("player")
+          } 
+        ),
+        createMessage("\"I can appreciate the logic there, Drew. I really can.\"",
+          () => {
+  setSpeaker("drew")
+  setNpcImg("drew")
+}
+        ),
+        createMessage(
+          "\"And you know why? Because I'm a good cop! I do things by the book! The well being of this town means something to me!\""
+        ),
+        createMessage(
+          "\"But that also means I'm willing to die putting an end to anything that threatens it!\""
+        ), 
+        createMessage("\"So go ahead on in. Do your job, if that's what you're here to do. But I've got my eyes on you.\"",
+          () => {
+  setSpeaker("player")
+  setNpcImg("player")
+}
+        ),
+        createMessage(
+          "\"...\""
+        ),
+        createMessage("\"You know what, Drew? You just might be alright.\"",
+          () => {
+  setSpeaker("")
+  setNpcImg("")
+}
+        ),
+        createMessage(
+          "Drew spits. He doesn't interfere as you enter the Town Hall, where you see a large crowd has gathered and is settling into the seats in the auditorium."
+        ),
+        
+        createMessage("An uneasy din permeates the atmosphere. Men murmur and mothers with frightened expressions hold their children tight. Several high school age girls cry quietly.",
+          () => {
+            setNpcImg("player")
+            setSpeaker("player")
+          }
+        ),
+        createMessage(
+          "\"It looks like the word is out.\"",
+          () => {
+            setNpcImg("")
+            setSpeaker("")
+          }
+        ),
+        createMessage(
+          "You spot the Sheriff near the stage, speaking with a man wearing an eyepatch. You approach them."
+        )
+      ],
+      () => window.getGame().quests.town_hall_meeting.subquests.hotel_checkin.complete,
+      ()=> {setPlayerLocation("town_hall")
+        setBackgroundImg("town_hall")
+      }
+      
+    ),
   createAction(
     [
     {

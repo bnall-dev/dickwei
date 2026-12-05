@@ -18,7 +18,7 @@ export function documentsDataInit() {
       active: true,
       func: (setDossMods) => {
         setMessage([{
-          text: "Case #D5007004 \nAssigned Operative: [SO] R. Wei\n\nOn March 1, 20XX, at 4:30AM, a resident of the remote town of GoodWood was found dead. Initial reports from local authorities indicate murder. Details suggest possible connection to [REDACTED], necessitating immediate intervention.\n\nMission Objective: Operator is to assist local authorities in investigating the murder and apprehending the culprit. Assess validity of [REDACTED] involvement and proceed accordingly.",
+          text: "Case #D5007004 \nAssigned Operative: [SO] D. Wei\n\nOn March 1, 20XX, at 4:30AM, a resident of the remote town of GoodWood was found dead. Initial reports from local authorities indicate murder. Details suggest possible connection to [REDACTED], necessitating immediate intervention.\n\nMission Objective: Operator is to assist local authorities in investigating the murder and apprehending the culprit. Assess validity of [REDACTED] involvement and proceed accordingly.",
           func: () => {
             setDossierUIActive(true)
             setChoiceUIActive(false)

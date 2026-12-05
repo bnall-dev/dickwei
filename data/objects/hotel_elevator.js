@@ -41,7 +41,7 @@ export function handleRestChoice() {
                     `the next morning. It is ${Object.values(window.getGame().weekDays)[window.getGame().day % 7].name}, day ${window.getGame().day + 1} of your investigation.`
                 ),
                 () => {
-                  setCancelUI(false)
+                  setCancelUI(true)
                   setBackgroundImg("hotel_elevator_int")
                   window.setGame(prev => ({
                     ...prev,
@@ -139,7 +139,7 @@ export const hotel_elevator = createObject(
       ],
       () => true,
       () => {
-        handleMsgUI("objects", "hotel_elevator", "examine", 0)
+        
         passTime(30)
       }
     )

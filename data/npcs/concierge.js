@@ -6,7 +6,7 @@ export const concierge = createNpc(
       "concierge",
       "Danny",
       "Concierge",
-      "elsewhere",
+      "",
       "elsewhere",
       {have_met: false},
       "You see Danny.",
@@ -34,12 +34,16 @@ export const concierge = createNpc(
             createAction(
               [
                 {
-                  text: ""
+                  text: "\"What's that, sir? You'll have to speak up.\"",
+                 func: () =>{
+                    setSpeaker("")
+                  } 
                 }
               ],
               ()=>true,
               ()=>{
-                handleMsgUI(window.getGame().npcs.concierge.interactions.investigate.actions[0].message)
+                setSpeaker("concierge")
+                passTime(30)
               },
              
             )
