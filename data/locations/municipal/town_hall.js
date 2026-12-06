@@ -19,14 +19,15 @@ export const town_hall = createLocation(
     createAction(
       [
         createMessage(
-          "As you approach the Town Hall, you observe several people filing into the building. Deputy Drew stands by the door.."
+          "As you approach the Town Hall, you observe several people filing into the building. Deputy Drew stands by the door.",
+          () => {
+  setNpcImg("drew")
+  setSpeaker("drew")
+}
         ),
         createMessage(
           "Upon seeing you he stiffens up and waits for the door to close.",
-          () =>{
-            setNpcImg("drew")
-            setSpeaker("drew")
-          } 
+          
         ),
         createMessage("\"Took you long enough. Get lost, Dick?\"",
                   () => {
@@ -38,7 +39,7 @@ export const town_hall = createLocation(
         createMessage(
           "You wink at him and as you reach for the door, he grabs your arm roughly.",
                     () => {
-            setNpcImg("player")
+            
             setSpeaker("player")
           }
         ),
@@ -68,7 +69,10 @@ export const town_hall = createLocation(
             setNpcImg("player")
           } 
         ),
-        createMessage("\"I can appreciate the logic there, Drew. I really can.\"",
+        createMessage(
+          "\"I can appreciate the logic there, Drew.\""
+        ),
+        createMessage("*I really can...*",
           () => {
   setSpeaker("drew")
   setNpcImg("drew")
@@ -92,11 +96,20 @@ export const town_hall = createLocation(
         createMessage("\"You know what, Drew? You just might be alright.\"",
           () => {
   setSpeaker("")
-  setNpcImg("")
+  setNpcImg("drew")
 }
         ),
         createMessage(
-          "Drew spits. He doesn't interfere as you enter the Town Hall, where you see a large crowd has gathered and is settling into the seats in the auditorium."
+  "Drew spits.",
+  () => {
+    setPlayerLocation("town_hall")
+    setBackgroundImg("town_hall")
+    setNpcImg("")
+  }
+),
+        createMessage(
+          "He doesn't interfere as you enter the Town Hall, where you see a large crowd has gathered and is settling into the seats in the auditorium.",
+
         ),
         
         createMessage("An uneasy din permeates the atmosphere. Men murmur and mothers with frightened expressions hold their children tight. Several high school age girls cry quietly.",
@@ -113,13 +126,24 @@ export const town_hall = createLocation(
           }
         ),
         createMessage(
-          "You spot the Sheriff near the stage, speaking with a man wearing an eyepatch. You approach them."
-        )
+          "You spot the Sheriff near the stage, speaking with a man wearing an eyepatch. You approach them.",
+          () => {
+            setSpeaker("sheriff")
+            setNpcImg("sheriff")
+          }
+        ),
+        createMessage("\"Here he is now. Mayor Hawthorne, this is Special Operative Wei.\""),
+        createMessage(
+          "You seat yourself at the table on stage and give the microphone a light tap, addressing the crowd.",
+          () => {
+  setNpcImg("player")
+  setSpeaker("player")
+}
+        ),
+        createMessage("\"People of GoodWood, my name is Richard Wei and I am a Special Operative with The Agency. I am here because, as you may already know, a homicide has occurred in your town.\""),
       ],
       () => window.getGame().quests.town_hall_meeting.subquests.hotel_checkin.complete,
-      ()=> {setPlayerLocation("town_hall")
-        setBackgroundImg("town_hall")
-      }
+
       
     ),
   createAction(
