@@ -1,10 +1,7 @@
 import {
   meetNpc,
-  setChoiceUIActive,
   setNpcImg,
   setSpeaker,
-  setInteractionUIActive,
-  setToolsUIActive,
   createMessage,
   passTime,
   playerGetItem,
