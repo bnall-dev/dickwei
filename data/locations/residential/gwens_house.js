@@ -1,30 +1,38 @@
-import { createLocation, handleMsgUI } from "../../locations"
-import { createInteraction, createAction, passTime, setBackgroundImg, setPlayerLocation, setMessageActive, setInteractionUIActive, setToolsUIActive } from "../../../functions/game"
+import { createLocation, handleMsgUI } from '../../locations';
+import {
+  createInteraction,
+  createAction,
+  passTime,
+  setBackgroundImg,
+  setPlayerLocation,
+  setMessageActive,
+  setInteractionUIActive,
+  setToolsUIActive,
+} from '../../../functions/game';
 
 export const gwens_house = createLocation(
-  "gwens_house",
+  'gwens_house',
   "Gwen's House",
-  ["suburban_neighborhood"], {},
+  ['suburban_neighborhood'],
+  {},
   "You see Gwen's house.",
   "You are in Gwen's house.",
   {
-    go: createInteraction(
-      "Go",
-      [
-        createAction(
-          [
+    go: createInteraction('Go', [
+      createAction(
+        [
           {
-            text: "You enter Gwen's house."
-          }],
-          () => {
-            handleMsgUI("locations", "gwens_house", "go", 0)
-            setPlayerLocation("gwens_house")
-            setBackgroundImg("gwens_house")
-            passTime(180)
+            text: "You enter Gwen's house.",
           },
-          () => true
-        )
-      ]
-    )
+        ],
+        () => {
+          handleMsgUI('locations', 'gwens_house', 'go', 0);
+          setPlayerLocation('gwens_house');
+          setBackgroundImg('gwens_house');
+          passTime(180);
+        },
+        () => true
+      ),
+    ]),
   }
-)
+);

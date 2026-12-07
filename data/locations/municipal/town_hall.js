@@ -31,7 +31,8 @@ export const town_hall = createLocation(
     createAction(
       [
         {
-          text: "The door is locked. The town hall doesn't appear to be open on Sundays.",
+          text:
+            "The door is locked. The town hall doesn't appear to be open on Sundays.",
         },
       ],
       () => window.getGame().day % 7 == 1,

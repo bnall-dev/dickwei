@@ -5,8 +5,8 @@ export function addQuest(quest) {
       ...prev.quests,
       [quest]: {
         ...prev.quests[quest],
-        active: true
-      }
-    }
-  }))
+        active: true,
+      },
+    },
+  }));
 }

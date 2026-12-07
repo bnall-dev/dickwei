@@ -1,6 +1,8 @@
 @import url('https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=IBM+Plex+Mono:wght@400;500;700&family=Special+Elite&display=swap');
 
-html, body, #root {
+html,
+body,
+#root {
   width: 100%;
   height: 100%;
   margin: 0;
@@ -15,28 +17,40 @@ html, body, #root {
 
 p {
   white-space: pre-line;
-  
 }
 
-ul, ol {
+ul,
+ol {
   list-style-type: none;
   padding-left: 0;
   margin-left: 0;
 }
 
-ul, ol {
+ul,
+ol {
   list-style: none;
   padding: 0;
   margin: 0;
- 
 }
-h3 {margin: 8px; font-size: 18px}
-h4 {margin: 8px;
-font-size: 16px;}
-h5 {margin: 8px;font-size: 14px;}
-h6 {margin: 8px;font-size: 12px; font-weight: normal;}
+h3 {
+  margin: 8px;
+  font-size: 18px;
+}
+h4 {
+  margin: 8px;
+  font-size: 16px;
+}
+h5 {
+  margin: 8px;
+  font-size: 14px;
+}
+h6 {
+  margin: 8px;
+  font-size: 12px;
+  font-weight: normal;
+}
 .app {
-  font-family: "Courier Prime";
+  font-family: 'Courier Prime';
   display: flex;
   flex-direction: column;
   background-color: black;
@@ -45,13 +59,11 @@ h6 {margin: 8px;font-size: 12px; font-weight: normal;}
   height: 100%;
   overflow: hidden;
   box-sizing: border-box;
- 
 }
 
 .Header {
   display: flex;
   align-items: center;
-
 }
 
 .Header > * {
@@ -67,11 +79,10 @@ h6 {margin: 8px;font-size: 12px; font-weight: normal;}
   margin: 0 16px 16px 16px;
   padding: 16px;
   border: 2px solid white;
- display: flex;
- flex-direction:column;
- justify-content: flex-start;
- align-items: center;
- 
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
 }
 
 .TextDisplay div {
@@ -81,13 +92,11 @@ h6 {margin: 8px;font-size: 12px; font-weight: normal;}
 }
 
 .TextDisplay p {
-  
   font-size: 10px;
-background-color: black;
-border: 1px solid white;
-margin: 0;
-padding: 8px;
-
+  background-color: black;
+  border: 1px solid white;
+  margin: 0;
+  padding: 8px;
 }
 
 .TextDisplay p:first-of-type {
@@ -96,15 +105,13 @@ padding: 8px;
 
   width: fit-content;
   padding: 3px 20px 2px 16px;
-  border-radius: 0 8px 0 0
+  border-radius: 0 8px 0 0;
 }
 
 .DisplayImg {
   height: 100%;
   width: 100%;
   object-fit: cover;
-  
-  
 }
 
 .NpcImg {
@@ -112,16 +119,13 @@ padding: 8px;
   height: 85%;
   object-fit: contain;
   bottom: 16px;
-
-
-  
 }
 
 .InteractionUI {
   display: flex;
-   padding: 12px;
-   margin: 0 16px 16px 16px;
-   border: 2px solid white;
+  padding: 12px;
+  margin: 0 16px 16px 16px;
+  border: 2px solid white;
 }
 
 .InteractionUI ul {
@@ -129,17 +133,14 @@ padding: 8px;
   display: flex;
   flex-direction: column;
   align-items: stretch;
-
-  
 }
 
 .ChoiceUI {
   display: flex;
   flex-direction: column;
   border: 2px solid white;
-margin: 0 100px;
-padding: 8px 
- 
+  margin: 0 100px;
+  padding: 8px;
 }
 .ChoiceUI ul {
   display: flex;
@@ -156,23 +157,18 @@ padding: 8px
   display: flex;
   flex-direction: column;
   border: 2px solid white;
-margin: 16px 100px;
-padding: 16px 
+  margin: 16px 100px;
+  padding: 16px;
 }
 
 .InteractionUI h4 {
-display: none;
-text-align: center;
-  
+  display: none;
+  text-align: center;
 }
 
-
 .InteractionUI li {
- 
- display: flex;
- flex-direction: column;
-  
-
+  display: flex;
+  flex-direction: column;
 }
 
 .InteractionUI button {
@@ -182,12 +178,12 @@ text-align: center;
   padding: 4px;
 }
 
- button {
+button {
   background-color: black;
   color: white;
   border: 1px solid white;
   padding: 8px;
-  font-family: "Courier Prime";
+  font-family: 'Courier Prime';
   font-size: 10px;
   height: 3em;
 }
@@ -195,9 +191,9 @@ text-align: center;
 .ToolsUI {
   display: flex;
   flex-direction: column;
-   padding: 8px;
-   margin: 0 16px 16px 16px;
-   border: 2px solid white;
+  padding: 8px;
+  margin: 0 16px 16px 16px;
+  border: 2px solid white;
 }
 
 .ToolsUI button {
@@ -214,18 +210,18 @@ text-align: center;
 .DossierUI h6 {
   margin-left: 48px;
 }
-.DossierUI{
+.DossierUI {
   display: flex;
   flex: 1;
 }
 .DossierUI > div {
   display: flex;
   flex-direction: column;
-   padding: 16px;
-   margin: 0 16px 16px 16px;
-   border: 2px solid white;
-   justify-content: space-between;
-   flex: 1;
+  padding: 16px;
+  margin: 0 16px 16px 16px;
+  border: 2px solid white;
+  justify-content: space-between;
+  flex: 1;
 }
 
 .DossierUI ul {
@@ -255,7 +251,6 @@ text-align: center;
   border: 2px solid white;
   flex: 1;
   justify-content: space-between;
-  
 }
 
 .InventoryUI ul {
@@ -263,14 +258,14 @@ text-align: center;
   flex-wrap: wrap;
 }
 
-.InventoryUI li{
+.InventoryUI li {
   flex: 0 0 33.33%;
   display: flex;
-flex-direction: column;
-align-items: stretch;
+  flex-direction: column;
+  align-items: stretch;
 }
 
-.InventoryUI  button{
+.InventoryUI button {
   margin: 4px;
 }
 
@@ -303,9 +298,7 @@ align-items: stretch;
 button:active {
   background-color: white;
   color: black;
-  
 }
-
 
 .NpcButton {
   border: 1px solid red;
@@ -320,7 +313,6 @@ button:active {
 }
 
 .CigFlame {
-  
   height: 5px;
   width: 2px;
   background: yellow;

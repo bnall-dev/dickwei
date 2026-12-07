@@ -1,5 +1,3 @@
-
-
 export function completeQuest(quest) {
   window.setGame(prev => ({
     ...prev,
@@ -8,8 +6,8 @@ export function completeQuest(quest) {
       [quest]: {
         ...prev.quests[quest],
         complete: true,
-        active: false
-      }
-    }
-  }))
+        active: false,
+      },
+    },
+  }));
 }

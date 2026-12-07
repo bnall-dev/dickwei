@@ -7,10 +7,9 @@ export function triggerFlag(cat, item, flag, bool) {
         ...prev[cat][item],
         flags: {
           ...prev[cat][item].flags,
-          [flag]: bool
-        }
-      }
-    }
-  }))
-  
+          [flag]: bool,
+        },
+      },
+    },
+  }));
 }

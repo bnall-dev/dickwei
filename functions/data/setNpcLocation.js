@@ -1,5 +1,3 @@
-
-
 export function setNpcLocation(npc, location) {
   window.setGame(prev => ({
     ...prev,
@@ -7,8 +5,8 @@ export function setNpcLocation(npc, location) {
       ...prev.npcs,
       [npc]: {
         ...prev.npcs[npc],
-        specialLocation: location
-      }
-    }
-  }))
+        specialLocation: location,
+      },
+    },
+  }));
 }

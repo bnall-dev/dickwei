@@ -10,10 +10,10 @@ export function completeSubquest(quest, subquest) {
           [subquest]: {
             ...prev.quests[quest].subquests[subquest],
             active: false,
-            complete: true
-          }
-        }
-      }
-    }
-  }))
+            complete: true,
+          },
+        },
+      },
+    },
+  }));
 }

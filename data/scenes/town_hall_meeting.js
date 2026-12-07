@@ -1,13 +1,6 @@
 import {
-  setMessage,
-  setMessageActive,
-  setChoiceUIActive,
   setNpcImg,
   setSpeaker,
-  setInteractionUIActive,
-  setToolsUIActive,
-  createInteraction,
-  createAction,
   createMessage,
   passTime,
 } from '../../functions/game';
@@ -124,4 +117,16 @@ export const town_hall_meeting = [
   createMessage(
     '"People of GoodWood, my name is Richard Wei and I am a Special Operative with The Agency. I am here because, as you may already know, a homicide has occurred in your town."'
   ),
+  createMessage(
+    '"Circumstances surrounding the killing suggest that the case may be connected to matters already under investigation by The Agency. Naturally, I cannot expand on the specifics, but there is a significant likelihood that this is not an isolated incident and more lives may be in danger."'
+  ),
+  createMessage(
+    '"I will be conducting an investigation in coordination with the Sheriff to put this matter to rest. I ask that you all cooperate and provide any information that may help bring justice to Grace."'
+  ),
+  createMessage(
+    '"I\'m sure you have many questions. I\'d prefer not to keep you all from your homes for too long, but we have time for a few. Please keep them relevant. Hands?"'
+  ),
+  () => {
+    townHallTakeQuestions([]);
+  },
 ];

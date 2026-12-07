@@ -1,5 +1,3 @@
-export function setNpcImg(img){
-  window.setGame(prev=>({...prev,
-    npcImage: img
-  }))
+export function setNpcImg(img) {
+  window.setGame(prev => ({ ...prev, npcImage: img }));
 }

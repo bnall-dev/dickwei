@@ -50,6 +50,7 @@ export function examineBody(arr) {
             if (!arr.includes('face')) {
               arr.push('face');
             }
+            passTime(10);
           }
         ),
       ]),
@@ -77,6 +78,7 @@ export function examineBody(arr) {
             if (!arr.includes('body')) {
               arr.push('body');
             }
+            passTime(10);
           }
         ),
       ]),
@@ -104,11 +106,13 @@ export function examineBody(arr) {
             if (!arr.includes('legs')) {
               arr.push('legs');
             }
+            passTime(10);
           }
         ),
       ]),
     ],
   }));
+  passTime(30);
   setBackgroundImg('corpse');
   setSpeaker('');
   setNpcImg('');

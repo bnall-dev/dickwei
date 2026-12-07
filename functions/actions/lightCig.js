@@ -1,20 +1,17 @@
-
-
 export function lightCig() {
-  var newText = " You light up a cigarette."
+  var newText = ' You light up a cigarette.';
   if (window.getGame().player.cigs == 1) {
-    newText += " It's your last one! You'll have to take a break and get more if you run out."
+    newText +=
+      " It's your last one! You'll have to take a break and get more if you run out.";
   }
   window.setGame(prev => ({
     ...prev,
     player: {
       ...prev.player,
       cigs: prev.player.cigs - 1,
-      currentCig: 1440
-      
+      currentCig: 1440,
     },
-    
-    displayText: prev.displayText + newText
-    
-  }))
+
+    displayText: prev.displayText + newText,
+  }));
 }

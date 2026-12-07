@@ -3,10 +3,7 @@ export function playerGetItem(item) {
     ...prev,
     player: {
       ...prev.player,
-      inventory: [
-        ...prev.player.inventory,
-        item
-      ]
-    }
-  }))
+      inventory: [...prev.player.inventory, item],
+    },
+  }));
 }

@@ -1,31 +1,40 @@
-import { setBackgroundImg } from "./UI/setBackgroundImg"
-import { setNpcImg } from "./UI/setNpcImg"
-import { changeDisplayText } from "./UI/changeDisplayText"
-import { setHeaderActive, setInventoryUIActive, setDossierUIActive, setPhoneUIActive, setToolsUIActive, setInteractionUIActive, setChoiceUIActive, setCancelUI } from "./UI/setUIActive"
-import {openInventory} from "./UI/openInventory"
-import {openDossier} from "./UI/openDossier"
-import {triggerFlag} from "./data/triggerFlag"
-import {setPlayerLocation} from "./data/setPlayerLocation"
-import {setNpcLocation} from "./data/setNpcLocation"
-import {setSceneActive} from "./data/setSceneActive"
-import {setMessage} from "./data/setMessage"
-import {setMessageActive} from "./data/setMessageActive"
-import {resetMessageIndex} from "./data/resetMessageIndex"
-import {addQuest} from "./actions/addQuest"
-import {completeQuest} from "./actions/completeQuest"
-import {completeSubquest} from "./actions/completeSubquest"
-import {endScene} from "./actions/endScene"
-import {loadGame} from "./actions/loadGame"
-import {endDay} from "./actions/endDay"
-import {startNewGame} from "./actions/startNewGame"
-import {buyNewspaper} from "./actions/buyNewspaper"
-import {passTime} from "./actions/passTime"
-import {meetNpc} from "./actions/meetNpc"
-import {lightCig} from "./actions/lightCig"
-import {playerGetItem} from "./actions/playerGetItem"
-import {setMessageCurrentObj} from "./scene/setMessageCurrentObj"
-import {examineBody} from "./scene/examineBody"
-
+import { setBackgroundImg } from './UI/setBackgroundImg';
+import { setNpcImg } from './UI/setNpcImg';
+import { changeDisplayText } from './UI/changeDisplayText';
+import {
+  setHeaderActive,
+  setInventoryUIActive,
+  setDossierUIActive,
+  setPhoneUIActive,
+  setToolsUIActive,
+  setInteractionUIActive,
+  setChoiceUIActive,
+  setCancelUI,
+} from './UI/setUIActive';
+import { openInventory } from './UI/openInventory';
+import { openDossier } from './UI/openDossier';
+import { triggerFlag } from './data/triggerFlag';
+import { setPlayerLocation } from './data/setPlayerLocation';
+import { setNpcLocation } from './data/setNpcLocation';
+import { setSceneActive } from './data/setSceneActive';
+import { setMessage } from './data/setMessage';
+import { setMessageActive } from './data/setMessageActive';
+import { resetMessageIndex } from './data/resetMessageIndex';
+import { addQuest } from './actions/addQuest';
+import { completeQuest } from './actions/completeQuest';
+import { completeSubquest } from './actions/completeSubquest';
+import { endScene } from './actions/endScene';
+import { loadGame } from './actions/loadGame';
+import { endDay } from './actions/endDay';
+import { startNewGame } from './actions/startNewGame';
+import { buyNewspaper } from './actions/buyNewspaper';
+import { passTime } from './actions/passTime';
+import { meetNpc } from './actions/meetNpc';
+import { lightCig } from './actions/lightCig';
+import { playerGetItem } from './actions/playerGetItem';
+import { setMessageCurrentObj } from './scene/setMessageCurrentObj';
+import { examineBody } from './scene/examineBody';
+import { townHallTakeQuestions } from './scene/townHallTakeQuestions';
 
 export {
   setBackgroundImg,
@@ -41,7 +50,6 @@ export {
   openInventory,
   openDossier,
   setCancelUI,
-  
   triggerFlag,
   setPlayerLocation,
   setNpcLocation,
@@ -49,10 +57,9 @@ export {
   setMessage,
   setMessageActive,
   resetMessageIndex,
-  
   addQuest,
   completeQuest,
-  completeSubquest, 
+  completeSubquest,
   endScene,
   loadGame,
   endDay,
@@ -62,97 +69,81 @@ export {
   lightCig,
   playerGetItem,
   buyNewspaper,
-  
   examineBody,
-  setMessageCurrentObj
-}
-
-
-
+  townHallTakeQuestions,
+  setMessageCurrentObj,
+};
 
 export function createInteraction(text, actions) {
   return {
     text: text,
-    actions: actions
-  }
+    actions: actions,
+  };
 }
 
-export function startAction(msg){
-  resetMessageIndex()
-  setMessageActive(true)
-  setChoiceUIActive(false)
-  setMessage(msg)
+export function startAction(msg) {
+  resetMessageIndex();
+  setMessageActive(true);
+  setChoiceUIActive(false);
+  setMessage(msg);
 }
 
-export function createAction(msg,cond, func = ()=>{}) {
+export function createAction(msg, cond, func = () => {}) {
   return {
     message: msg,
-    func: ()=>{startAction(msg)
-      func()
+    func: () => {
+      startAction(msg);
+      func();
     },
-    condition: cond
-  }
+    condition: cond,
+  };
 }
 
-export function createMessage(text,func = ()=>{}){
+export function createMessage(text, func = () => {}) {
   return {
     text: text,
-    func: func
-  }
+    func: func,
+  };
 }
 
 export function handleMsgUI(cat, obj, act, i) {
-  window.setGame(
-    prev => ({
-      ...prev,
-      messageIndex: 0,
-      messageActive: true,
-      choiceUIActive: false,
-      message: window.getGame()[cat][obj].interactions[act].actions[i].message
-      
-    })
-  )
-  
-  
+  window.setGame((prev) => ({
+    ...prev,
+    messageIndex: 0,
+    messageActive: true,
+    choiceUIActive: false,
+    message: window.getGame()[cat][obj].interactions[act].actions[i].message,
+  }));
 }
 
-
-
-
-
 export function handleInteraction(obj) {
-  if (obj.name)
-  {
-    window.setGame(
-      prev => (
-      {
-        ...prev,
-        displayText: obj.type != "location" ? obj.interactText : obj.interactText[window.getGame().player.location],
-        currentObj: obj,
-        interaction: Object.values(obj.interactions),
-        choiceUIActive: true,
-        interactionUIActive: false,
-        toolsUIActive: false,
-        inventoryUIActive: false
-        
-        
-      })
-    )
-    if (obj.type !== "location") {
-      if (obj.type == "npc") { setNpcImg(obj.id) } else setBackgroundImg(obj.id)
+  if (obj.name) {
+    window.setGame((prev) => ({
+      ...prev,
+      displayText:
+        obj.type != 'location'
+          ? obj.interactText
+          : obj.interactText[window.getGame().player.location],
+      currentObj: obj,
+      interaction: Object.values(obj.interactions),
+      choiceUIActive: true,
+      interactionUIActive: false,
+      toolsUIActive: false,
+      inventoryUIActive: false,
+    }));
+    if (obj.type !== 'location') {
+      if (obj.type == 'npc') {
+        setNpcImg(obj.id);
+      } else setBackgroundImg(obj.id);
     }
-    
-    
-    passTime(10)
+
+    passTime(10);
   }
 }
 
-
 export function setSpeaker(spk) {
-  window.setGame(prev => ({
+  window.setGame((prev) => ({
     ...prev,
-    speaker: spk
-  }))
+    speaker: spk,
+  }));
 }
-
-
