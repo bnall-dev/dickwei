@@ -1,35 +1,37 @@
-import { createLocation, handleMsgUI } from "../../locations"
-import { createInteraction, createAction, passTime, setBackgroundImg, setPlayerLocation, createMessage, setMessageActive, setChoiceUIActive} from "../../../functions/game"
+import { createLocation, handleMsgUI } from '../../locations';
+import {
+  createAction,
+  passTime,
+  setBackgroundImg,
+  setPlayerLocation,
+  createMessage,
+} from '../../../functions/game';
 
 export const outskirts = createLocation(
-  "outskirts",
-  "Outskirts",
-  [
-    "municipal_district"
-  ], {}, { municipal_district: "You see the road out of town wind West into the Outskirts." },
-  "You stand in the town Outskirts. Enormous connifer trees tower along both sides of the road.",
+  'outskirts',
+  'Outskirts',
+  ['municipal_district'],
+  {},
+  {
+    municipal_district:
+      'You see the road out of town wind West into the Outskirts.',
+  },
+  'You stand in the town Outskirts. Enormous connifer trees tower along both sides of the road.',
   [
     createAction(
       [
         //DEFAULT
         createMessage(
-          "The distant sounds of the town die away as you enter the Outskirts."
-        )
-        
+          'The distant sounds of the town die away as you enter the Outskirts.'
+        ),
       ],
       () => true,
       () => {
-        
-        setPlayerLocation("outskirts")
-        setBackgroundImg("outskirts")
-        handleMsgUI()
-        passTime(300)
-        
-      },
-      
-      
-      
-    )
+        setPlayerLocation('outskirts');
+        setBackgroundImg('outskirts');
+        handleMsgUI();
+        passTime(300);
+      }
+    ),
   ]
-  
-)
+);

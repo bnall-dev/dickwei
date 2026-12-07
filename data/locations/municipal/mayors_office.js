@@ -1,34 +1,30 @@
-import { createLocation, handleMsgUI } from "../../locations"
-import { createInteraction, createAction, passTime, setBackgroundImg, setPlayerLocation, createMessage } from "../../../functions/game"
+import { createLocation, handleMsgUI } from '../../locations';
+import {
+  createAction,
+  passTime,
+  setBackgroundImg,
+  setPlayerLocation,
+  createMessage,
+} from '../../../functions/game';
 
 export const mayors_office = createLocation(
-      "mayors_office",
-      "Mayor's Office",
-      [
-        "town_hall"
-      ],
-      {},
-      {town_hall: "A fine wooden door leads to the Mayor's office."},
-      "You are in the Mayor's Office.",
-     
-      [
-          createAction(
-            [
-              createMessage(
-                "You enter the Mayor's Office."
-              )
-            ],
-            () => true,
-            () => {
-              
+  'mayors_office',
+  "Mayor's Office",
+  ['town_hall'],
+  {},
+  { town_hall: "A fine wooden door leads to the Mayor's office." },
+  "You are in the Mayor's Office.",
 
-              
-             handleMsgUI()
-              setPlayerLocation("mayors_office")
-              setBackgroundImg("mayors_office")
-              passTime(180)
-              
-            },
-           
-          )]
-    )
+  [
+    createAction(
+      [createMessage("You enter the Mayor's Office.")],
+      () => true,
+      () => {
+        handleMsgUI();
+        setPlayerLocation('mayors_office');
+        setBackgroundImg('mayors_office');
+        passTime(180);
+      }
+    ),
+  ]
+);
