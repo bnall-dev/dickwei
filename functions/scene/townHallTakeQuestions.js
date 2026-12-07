@@ -32,8 +32,7 @@ export function townHallTakeQuestions(arr) {
   });
 
   var npcActions = npcOptionsRemaining.map((npc, i) => {
-    return;
-    createInteraction(window.getGame().npcs[npc].preName, [
+    return createInteraction(window.getGame().npcs[npc].preName, [
       createAction(
         [createMessage('')],
         () => true,
