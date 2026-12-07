@@ -8,6 +8,7 @@ import {
   resetMessageIndex,
   createInteraction,
   createAction,
+  createMessage,
 } from '../game';
 
 import { scenes } from '../../data/scenes';
