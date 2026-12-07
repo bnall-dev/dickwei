@@ -47,6 +47,7 @@ export function initGame() {
     messageActive: false,
     sceneActive: true,
     cancelUIActive: true,
+    devUIActive: false,
     backgroundImage: 'title',
     npcImage: '',
     speaker: '',

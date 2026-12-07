@@ -18,6 +18,7 @@ import ChoiceUI from './modules/ChoiceUI';
 import ToolsUI from './modules/ToolsUI';
 import DossierUI from './modules/DossierUI';
 import PhoneUI from './modules/PhoneUI';
+import DevUI from './modules/DevUI'
 
 function App() {
   const [game, setGame] = useState(initGame());
@@ -75,8 +76,15 @@ function App() {
       : npc.schedule[today][game.dayTime];
   }
 
+  function toggleDevUI(){
+    window.setGame(prev=>({...prev,
+      devUIActive: !prev.devUIActive
+    }))
+  }
+
   return (
     <div className="app">
+
       <Header />
       <TextDisplay />
       <ChoiceUI />
@@ -96,6 +104,8 @@ function App() {
             'repeating-linear-gradient(0deg, rgba(0,0,0,0.2) 0px, rgba(0,0,0,0.2) 1.5px, rgba(0,0,0,0) .51px, rgba(0,0,0,0) 3px)',
         }}
       />
+          <DevUI />
+      <button className = "DevButton" onClick = {toggleDevUI} >DEV</button>
     </div>
   );
 }

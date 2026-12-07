@@ -318,3 +318,23 @@ button:active {
   background: yellow;
   box-shadow: -1px 0 3px yellow;
 }
+
+
+.DevButton {
+  position:absolute;
+  top: 0
+}
+
+.DevUI {
+   position:absolute;
+    display: flex;
+  flex-direction: column;
+  padding: 12px;
+  margin: 16px ;
+  border: 2px solid white;
+  flex: 1;
+  justify-content: space-between;
+  left: 0;
+  top: 0;
+  background-color: black;
+}
