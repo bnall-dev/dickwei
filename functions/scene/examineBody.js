@@ -14,11 +14,10 @@ import {
 import { scenes } from '../../data/scenes';
 
 export function examineBody(arr) {
+  setMessage([{ text: 'You grasp the edge of the sheet covering the body.' }]);
+  setBackgroundImg('corpse');
   function continueExamination() {
     if (!['face', 'body', 'legs'].every((i) => arr.includes(i))) {
-      setMessage([
-        { text: 'You grasp the edge of the sheet covering the body.' },
-      ]);
       examineBody(arr);
     } else {
       setChoiceUIActive(false);
