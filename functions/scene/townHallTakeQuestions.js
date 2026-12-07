@@ -1,11 +1,13 @@
 import {
   setChoiceUIActive,
   setMessageActive,
-  setBackgroundImg,
   setMessage,
   setNpcImg,
   setSpeaker,
   resetMessageIndex,
+  createAction,
+  createInteraction,
+  createMessage,
 } from '../game';
 
 import { scenes } from '../../data/scenes';

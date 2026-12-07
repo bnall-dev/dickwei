@@ -16,6 +16,7 @@ import { scenes } from '../../data/scenes';
 
 export function examineBody(arr) {
   setMessage([{ text: 'You grasp the edge of the sheet covering the body.' }]);
+  passTime(30);
   setBackgroundImg('corpse');
   function continueExamination() {
     if (!['face', 'body', 'legs'].every((i) => arr.includes(i))) {
@@ -115,8 +116,7 @@ export function examineBody(arr) {
       ]),
     ],
   }));
-  passTime(30);
-  setBackgroundImg('corpse');
+
   setSpeaker('');
   setNpcImg('');
   setChoiceUIActive(true);
