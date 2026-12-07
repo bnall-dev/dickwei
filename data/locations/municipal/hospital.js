@@ -9,6 +9,7 @@ import {
   setMessageActive,
   createMessage,
 } from '../../../functions/game';
+import { scenes } from '../../scenes';
 
 export const hospital = createLocation(
   'hospital',
