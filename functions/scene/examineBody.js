@@ -16,6 +16,9 @@ import { scenes } from '../../data/scenes';
 export function examineBody(arr) {
   function continueExamination() {
     if (!['face', 'body', 'legs'].every((i) => arr.includes(i))) {
+      setMessage([
+        { text: 'You grasp the edge of the sheet covering the body.' },
+      ]);
       examineBody(arr);
     } else {
       setChoiceUIActive(false);
@@ -119,5 +122,4 @@ export function examineBody(arr) {
   setChoiceUIActive(true);
   setMessageActive(false);
   resetMessageIndex();
-  setMessage([{ text: 'You grasp the edge of the sheet covering the body.' }]);
 }

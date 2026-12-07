@@ -85,7 +85,7 @@ export const autopsy2 = [
   createMessage('"Operative Wei!! But you just said—"', () => {
     setSpeaker('');
     setNpcImg('');
-    PassTime(10);
+    passTime(10);
   }),
   createMessage(
     'You feel an overwhelming sense of dread as the ring seems to cling to the finger.',
