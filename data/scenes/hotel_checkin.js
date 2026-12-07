@@ -6,6 +6,13 @@ import {
   setInteractionUIActive,
   setToolsUIActive,
   createMessage,
+  passTime,
+  playerGetItem,
+  completeSubquest,
+  setPlayerLocation,
+  setInteractionUIActive,
+  setToolsUIActive,
+  setChoiceUIActive,
 } from '../../functions/game';
 
 export const hotel_checkin = [
