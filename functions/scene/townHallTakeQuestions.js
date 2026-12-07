@@ -27,20 +27,17 @@ export function townHallTakeQuestions(arr) {
     interaction: [
       createInteraction('DESCRIPTION', [
         createAction(
-          [
-            createMessage('')
-          ],
-          ()=> true,
-          ()=>{
+          [createMessage('')],
+          () => true,
+          () => {
             setMessageActive(true);
-              setChoiceUIActive(false);
-              if (!arr.includes('npc')) {
-                arr.push('npc');
+            setChoiceUIActive(false);
+            if (!arr.includes('npc')) {
+              arr.push('npc');
+            }
           }
-        )
+        ),
       ]),
-
-
     ],
   }));
   setSpeaker('');
