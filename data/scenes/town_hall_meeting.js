@@ -5,6 +5,8 @@ import {
   passTime,
   setBackgroundImg,
   setPlayerLocation,
+  setCancelUI,
+  townHallTakeQuestions,
 } from '../../functions/game';
 
 export const town_hall_meeting = [
@@ -129,6 +131,7 @@ export const town_hall_meeting = [
     '"I\'m sure you have many questions. I\'d prefer not to keep you all from your homes for too long, but we have time for a few. Please keep them relevant. Hands?"'
   ),
   () => {
+    setCancelUI(false);
     townHallTakeQuestions([]);
   },
 ];
