@@ -4,6 +4,7 @@ import {
   createMessage,
   passTime,
   setBackgroundImg,
+  setPlayerLocation,
 } from '../../functions/game';
 
 export const town_hall_meeting = [
