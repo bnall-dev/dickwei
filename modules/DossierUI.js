@@ -28,7 +28,7 @@ function DossierUI() {
       }
 
       return (
-        <li>
+        <li key = {i}>
           <button onClick={setQuestMessage}>{q.name}</button>
         </li>
       );
@@ -49,8 +49,8 @@ function DossierUI() {
       .getGame()
       .documents.handbook.chapters.map((ch, i) => {
         return (
-          <li>
-            <button
+          <li key = {i}>
+            <button 
               onClick={() => {
                 setMessageActive(true);
                 setDossierUIActive(false);
@@ -136,7 +136,7 @@ function DossierUI() {
             : 'dimgrey'),
       };
       return (
-        <li>
+        <li key = {i}>
           <button
             onClick={() => {
               setMessageActive(true);

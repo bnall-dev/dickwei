@@ -9,7 +9,7 @@ import {
   setToolsUIActive,
 } from '../../../functions/game';
 
-import { town_hall_meeting } from '../../scenes/town_hall_meeting';
+import { scenes } from '../../scenes';
 
 export const town_hall = createLocation(
   'town_hall',
@@ -23,7 +23,7 @@ export const town_hall = createLocation(
   'You are in the Town Hall.',
   [
     createAction(
-      town_hall_meeting,
+      scenes.town_hall_meeting,
       () =>
         window.getGame().quests.town_hall_meeting.subquests.hotel_checkin
           .complete

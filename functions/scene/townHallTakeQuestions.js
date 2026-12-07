@@ -24,15 +24,11 @@ export function townHallTakeQuestions(arr) {
     }
   }
 
-  var npcOptions = ['old_woman'];
-  var npcOptionsRemaining = npcOptions.map((npc, i) => {
-    if (!arr.includes[npc]) {
-      return npc;
-    }
-  });
+  var npcOptions = ['old_woman', 'fat_man', 'bearded_man', 'teen_girl'];
+  var npcOptionsRemaining = npcOptions.filter((npc, i) => !arr.includes(npc));
 
   var npcActions = npcOptionsRemaining.map((npc, i) => {
-    return npc, [
+    return createInteraction(npc, [
       createAction(
         [createMessage('question/answer',
           ()=>{
