@@ -9,6 +9,7 @@ import {
   createInteraction,
   createAction,
   createMessage,
+  passTime,
 } from '../game';
 
 import { scenes } from '../../data/scenes';
