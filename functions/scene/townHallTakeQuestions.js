@@ -44,21 +44,7 @@ export function townHallTakeQuestions(arr) {
 
   window.setGame((prev) => ({
     ...prev,
-    interaction: [
-      createInteraction('DESCRIPTION', [
-        createAction(
-          [createMessage('', () => continueExamination())],
-          () => true,
-          () => {
-            setMessageActive(true);
-            setChoiceUIActive(false);
-            if (!arr.includes('npc')) {
-              arr.push('npc');
-            }
-          }
-        ),
-      ]),
-    ],
+    interaction: npcActions,
   }));
   setSpeaker('');
   setNpcImg('');
