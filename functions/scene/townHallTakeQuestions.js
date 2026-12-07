@@ -32,11 +32,18 @@ export function townHallTakeQuestions(arr) {
   });
 
   var npcActions = npcOptionsRemaining.map((npc, i) => {
-    return createInteraction(window.getGame().npcs[npc].preName, [
+    return npc, [
       createAction(
-        [createMessage('')],
+        [createMessage('question/answer',
+          ()=>{
+             arr.push(npc)
+             continueExamination()
+          }
+        )],
         () => true,
-        () => {}
+        () => {
+
+        }
       ),
     ]);
   });
