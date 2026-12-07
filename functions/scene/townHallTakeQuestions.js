@@ -24,6 +24,24 @@ export function townHallTakeQuestions(arr) {
     }
   }
 
+  var npcOptions = ['old_woman'];
+  var npcOptionsRemaining = npcOptions.map((npc, i) => {
+    if (!arr.includes[npc]) {
+      return npc;
+    }
+  });
+
+  var npcActions = npcOptionsRemaining.map((npc, i) => {
+    return;
+    createInteraction(window.getGame().npcs[npc].preName, [
+      createAction(
+        [createMessage('')],
+        () => true,
+        () => {}
+      ),
+    ]);
+  });
+
   window.setGame((prev) => ({
     ...prev,
     interaction: [
