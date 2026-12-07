@@ -6,6 +6,9 @@ import {
   setSpeaker,
   setInteractionUIActive,
   setToolsUIActive,
+  createInteraction,
+  createAction,
+  createMessage,
   passTime,
 } from '../../functions/game';
 
