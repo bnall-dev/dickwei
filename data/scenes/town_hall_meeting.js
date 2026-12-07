@@ -3,6 +3,7 @@ import {
   setSpeaker,
   createMessage,
   passTime,
+  setBackgroundImg,
 } from '../../functions/game';
 
 export const town_hall_meeting = [
