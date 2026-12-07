@@ -128,10 +128,10 @@ export const town_hall_meeting = [
     '"I will be conducting an investigation in coordination with the Sheriff to put this matter to rest. I ask that you all cooperate and provide any information that may help bring justice to Grace."'
   ),
   createMessage(
-    '"I\'m sure you have many questions. I\'d prefer not to keep you all from your homes for too long, but we have time for a few. Please keep them relevant. Hands?"'
+    '"I\'m sure you have many questions. I\'d prefer not to keep you all from your homes for too long, but we have time for a few. Please keep them relevant. Hands?"',
+    () => {
+      setCancelUI(false);
+      townHallTakeQuestions([]);
+    }
   ),
-  () => {
-    setCancelUI(false);
-    townHallTakeQuestions([]);
-  },
 ];
