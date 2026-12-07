@@ -29,7 +29,7 @@ export function townHallTakeQuestions(arr) {
     interaction: [
       createInteraction('DESCRIPTION', [
         createAction(
-          [createMessage('')],
+          [createMessage('', () => continueExamination())],
           () => true,
           () => {
             setMessageActive(true);
