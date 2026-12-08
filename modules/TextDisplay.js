@@ -225,13 +225,11 @@ function TextDisplay() {
         let pixelSize;
 
         if (progress < 0.5) {
-          // Old image becomes increasingly pixelated
           const amount = progress / 0.5;
 
           imageToDraw = previousImage;
           pixelSize = 1 + amount * (maxPixelSize - 1);
         } else {
-          // New image resolves from pixelation
           const amount = (progress - 0.5) / 0.5;
 
           imageToDraw = nextImage;
@@ -262,8 +260,30 @@ function TextDisplay() {
     };
   }, [game.backgroundImage]);
 
+  // Message helpers
   function messageIsContinued() {
-    return window.getGame().messageIndex < window.getGame().message.length - 1;
+    const currentGame = window.getGame();
+
+    return (
+      currentGame.message &&
+      currentGame.messageIndex < currentGame.message.length - 1
+    );
+  }
+
+  function messageLineHasFunction() {
+    const currentGame = window.getGame();
+    const message = currentGame.message[currentGame.messageIndex];
+
+    return message && typeof message.func === 'function';
+  }
+
+  function handleMessageLineFunction() {
+    const currentGame = window.getGame();
+    const message = currentGame.message[currentGame.messageIndex];
+
+    if (message && typeof message.func === 'function') {
+      message.func();
+    }
   }
 
   function goToNextLine() {
@@ -273,43 +293,50 @@ function TextDisplay() {
     }));
   }
 
-  function messageLineHasFunction() {
-    return window.getGame().message[window.getGame().messageIndex].func;
-  }
-
-  function handleMessageLineFunction() {
-    window.getGame().message[window.getGame().messageIndex].func();
-  }
-
   // Continue button
   function handleContinueButton() {
-    // First click: reveal the entire current line
     if (isTypingRef.current) {
       if (typingTimeoutRef.current) {
         clearTimeout(typingTimeoutRef.current);
       }
 
       typingIndexRef.current = displayedMessage.displayText.length;
-
       setTypedText(displayedMessage.displayText);
       isTypingRef.current = false;
-
       return;
     }
 
-    // Text is complete: proceed normally
-    if (messageLineHasFunction()) {
-      if (messageIsContinued()) {
-        handleMessageLineFunction();
-        goToNextLine();
-      } else {
-        endScene();
-        handleMessageLineFunction();
-      }
-    } else if (messageIsContinued()) {
-      goToNextLine();
-    } else {
+    const currentGame = window.getGame();
+
+    if (
+      !currentGame.message ||
+      !currentGame.message[currentGame.messageIndex]
+    ) {
       endScene();
+      return;
+    }
+
+    const currentMessage = currentGame.message[currentGame.messageIndex];
+    const hasFunction = typeof currentMessage.func === 'function';
+    const hasNextLine =
+      currentGame.messageIndex < currentGame.message.length - 1;
+
+    if (hasNextLine) {
+      if (hasFunction) {
+        currentMessage.func();
+      }
+
+      window.setGame((prev) => ({
+        ...prev,
+        messageIndex: prev.messageIndex + 1,
+      }));
+    } else {
+      // End the scene first, then execute the final message callback.
+      endScene();
+
+      if (hasFunction) {
+        currentMessage.func();
+      }
     }
   }
 

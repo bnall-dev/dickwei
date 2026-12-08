@@ -5,12 +5,7 @@ import { npcDataInit } from './npcs';
 import { questDataInit } from './quests';
 import { documentsDataInit } from './documents';
 
-import {
-  setBackgroundImg,
-  setHeaderActive,
-  startNewGame,
-  loadGame,
-} from '../../functions/game';
+import { startNewGame, loadGame } from '../../functions/game';
 
 function playerDataInit() {
   return {
@@ -30,16 +25,30 @@ function playerDataInit() {
   };
 }
 
-export function initGame() {
+export async function initGame() {
+  // Wait for all game data to finish initializing
+  const [locations, objects, items, npcs, quests, documents] =
+    await Promise.all([
+      locationDataInit(),
+      objectDataInit(),
+      itemDataInit(),
+      npcDataInit(),
+      questDataInit(),
+      documentsDataInit(),
+    ]);
+
+  // Construct the game state after the data is ready
   return {
     player: playerDataInit(),
-    locations: locationDataInit(),
-    objects: objectDataInit(),
-    quests: questDataInit(),
-    npcs: npcDataInit(),
-    documents: documentsDataInit(),
-    currentObj: locationDataInit().outskirts,
-    items: itemDataInit(),
+
+    locations,
+    objects,
+    items,
+    npcs,
+    quests,
+    documents,
+
+    currentObj: locations.outskirts,
 
     displayText: 'Dick Wei',
     message: [{ text: 'Dick Wei' }],
@@ -48,9 +57,12 @@ export function initGame() {
     sceneActive: true,
     cancelUIActive: true,
     devUIActive: false,
+
     backgroundImage: 'title',
     npcImage: '',
     speaker: '',
+    speakerName: '',
+
     interaction: [
       {
         text: 'New Game',
@@ -77,14 +89,17 @@ export function initGame() {
         ],
       },
     ],
+
     headerActive: false,
     choiceUIActive: true,
     interactionUIActive: false,
     toolsUIActive: false,
     inventoryUIActive: false,
     dossierUIActive: false,
+
     dossModule: 'main',
     phoneUIActive: false,
+
     weekDays: {
       sunday: {
         name: 'Sunday',
@@ -117,11 +132,12 @@ export function initGame() {
         day: 6,
       },
       saturday: {
-        name: 'Saturay',
+        name: 'Saturday',
         abbrev: 'SAT',
         day: 0,
       },
     },
+
     day: 1,
     dayTime: 'am',
     music: 'spooky',

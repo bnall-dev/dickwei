@@ -12,6 +12,7 @@ body,
   margin: 0;
   padding: 0;
   overflow: hidden;
+  background-color: black;
 }
 
 #root {
@@ -610,3 +611,20 @@ details[open] > summary::before {
 .NpcImg.NpcEnter {
   animation: npcEnterLeft 0.2s ease-out forwards;
 }
+
+
+.LoadingScreen {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: black;
+  color: white;
+  font-family: 'Courier Prime';
+  font-size: 16px;
+  text-align: center;
+}
+
+

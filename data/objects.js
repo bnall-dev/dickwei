@@ -1,13 +1,5 @@
-import {
-  triggerFlag,
-  handleScene,
-  changeDisplayText,
-  createAction,
-  createInteraction,
-  handleMsgUI,
-  passTime,
-  playerGetItem,
-} from '../functions/game';
+import { createInteraction } from '../functions/game';
+
 import { player_car } from './objects/player_car';
 import { town_sign } from './objects/town_sign';
 import { fountain } from './objects/fountain';
@@ -18,7 +10,9 @@ import { booth } from './objects/booth';
 import { brochure_stand } from './objects/brochure_stand';
 import { hotel_elevator } from './objects/hotel_elevator';
 
-import { _newObject } from './objects/_newObject';
+// --------------------------------------------------
+// OBJECT CREATION
+// --------------------------------------------------
 
 export function createObject(
   id,
@@ -43,7 +37,11 @@ export function createObject(
   };
 }
 
-export function objectDataInit() {
+// --------------------------------------------------
+// OBJECT INITIALIZATION
+// --------------------------------------------------
+
+export async function objectDataInit() {
   return {
     player_car: player_car,
     town_sign: town_sign,

@@ -1,66 +1,95 @@
-import { triggerFlag } from '../functions/game';
+// --------------------------------------------------
+// QUEST CREATION
+// --------------------------------------------------
 
-export function questDataInit() {
-  function createQuest(id, name, active, complete, failed, subquests) {
-    return {
-      id: id,
-      name: name,
-      active: active,
-      complete: complete,
-      failed: failed,
-      subquests: subquests,
-    };
-  }
-
-  function createSubquest(id, objective, description, active, complete, failed) {
-    return {
-      id: id,
-      objective: objective,
-      description: description,
-      active: active,
-      complete: complete,
-      failed: failed,
-    };
-  }
-
+export function createQuest(id, name, active, complete, failed, subquests) {
   return {
-    report_for_duty: createQuest('report_for_duty','Answering the Call', true, false, false, {
-      report_to_sheriff: createSubquest(
-        'report_to_sheriff',
-        'Report to the Sheriff.',
+    id: id,
+    name: name,
+    active: active,
+    complete: complete,
+    failed: failed,
+    subquests: subquests,
+  };
+}
 
-        '"First order of business is to get acquainted with the local authorities."',
-        true,
-        false,
-        false
-      ),
-      convince_drew: createSubquest(
-        'convince_drew',
-        "Convince the deputy that you're you.",
-        '"That guy sure had a stick up his... Well, it\'s pretty bad that I lost my badge... I\'ll have to retrace my steps."',
-        false,
-        false,
-        false
-      ),
-    }),
-    autopsy: createQuest(
-      'autopsy',
-      'Body of Evidence',
-      false,
-      false,
-      false,
+// --------------------------------------------------
+// SUBQUEST CREATION
+// --------------------------------------------------
 
+export function createSubquest(
+  id,
+  objective,
+  description,
+  active,
+  complete,
+  failed
+) {
+  return {
+    id: id,
+    objective: objective,
+    description: description,
+    active: active,
+    complete: complete,
+    failed: failed,
+  };
+}
+
+// --------------------------------------------------
+// QUEST INITIALIZATION
+// --------------------------------------------------
+
+export async function questDataInit() {
+  return {
+    // --------------------------------------------------
+    // REPORT FOR DUTY
+    // --------------------------------------------------
+
+    report_for_duty: createQuest(
+      'report_for_duty',
+      'Answering the Call',
+      true,
+      false,
+      false,
       {
-        go_to_hospital: createSubquest(
-          'go_to_hospital',
-          'Report to the Hospital.',
-          '"Time to get this case underway. The Sheriff and Deputy Drew are waiting for me to join them in observing the autopsy."',
+        report_to_sheriff: createSubquest(
+          'report_to_sheriff',
+          'Report to the Sheriff.',
+          '"First order of business is to get acquainted with the local authorities."',
           true,
+          false,
+          false
+        ),
+
+        convince_drew: createSubquest(
+          'convince_drew',
+          "Convince the deputy that you're you.",
+          '"That guy sure had a stick up his... Well, it\'s pretty bad that I lost my badge... I\'ll have to retrace my steps."',
+          false,
           false,
           false
         ),
       }
     ),
+
+    // --------------------------------------------------
+    // AUTOPSY
+    // --------------------------------------------------
+
+    autopsy: createQuest('autopsy', 'Body of Evidence', false, false, false, {
+      go_to_hospital: createSubquest(
+        'go_to_hospital',
+        'Report to the Hospital.',
+        '"Time to get this case underway. The Sheriff and Deputy Drew are waiting for me to join them in observing the autopsy."',
+        true,
+        false,
+        false
+      ),
+    }),
+
+    // --------------------------------------------------
+    // TOWN HALL MEETING
+    // --------------------------------------------------
 
     town_hall_meeting: createQuest(
       'town_hall_meeting',
@@ -77,6 +106,7 @@ export function questDataInit() {
           false,
           false
         ),
+
         hotel_checkin: createSubquest(
           'hotel_checkin',
           'Find a Place to Stay',
@@ -87,44 +117,20 @@ export function questDataInit() {
         ),
       }
     ),
-    old_wounds: createQuest(
-      'old_wounds',
-      'Old Wounds',
-      false,
-      false,
-      false,
 
-      {
-        investigate_ring: createSubquest(
-          'investigate_ring',
-          "Investigate Grace's Ring",
-          '"Everything about this case matches the pattern except for this ring... I need to figure out what makes it unique."',
-          true,
-          false,
-          false
-        ),
-      }
-    ),
+    // --------------------------------------------------
+    // OLD WOUNDS
+    // --------------------------------------------------
 
-    /*
-      
-  : createQuest(
-   "",
-   false,
-   false,
-   false,
-   {
-     : createSubquest(
-       "",
-       "",
-       true,
-       false,
-       false
-     )
-     
-   }
- )
-      
-*/
+    old_wounds: createQuest('old_wounds', 'Old Wounds', false, false, false, {
+      investigate_ring: createSubquest(
+        'investigate_ring',
+        "Investigate Grace's Ring",
+        '"Everything about this case matches the pattern except for this ring... I need to figure out what makes it unique."',
+        true,
+        false,
+        false
+      ),
+    }),
   };
 }

@@ -9,19 +9,31 @@ import {
   createMessage,
 } from '../functions/game';
 
-export function itemDataInit() {
-  function createItem(id, name, flags, interactText, interactions) {
-    return {
-      type: 'item',
-      id: id,
-      name: name,
-      flags: flags,
-      interactText: interactText,
-      interactions: interactions,
-    };
-  }
+// --------------------------------------------------
+// ITEM CREATION
+// --------------------------------------------------
 
+function createItem(id, name, flags, interactText, interactions) {
   return {
+    type: 'item',
+    id: id,
+    name: name,
+    flags: flags,
+    interactText: interactText,
+    interactions: interactions,
+  };
+}
+
+// --------------------------------------------------
+// ITEM INITIALIZATION
+// --------------------------------------------------
+
+export async function itemDataInit() {
+  return {
+    // --------------------------------------------------
+    // BADGE
+    // --------------------------------------------------
+
     player_badge: createItem(
       'player_badge',
       'Badge',
@@ -32,8 +44,7 @@ export function itemDataInit() {
           createAction(
             [
               {
-                text:
-                  "It's a gold metal badge featuring The Agency's official insignia. It is affixed to a leather wallet which contains your credentials.",
+                text: "It's a gold metal badge featuring The Agency's official insignia. It is affixed to a leather wallet which contains your credentials.",
               },
             ],
             () => {
@@ -43,12 +54,12 @@ export function itemDataInit() {
             () => true
           ),
         ]),
+
         use: createInteraction('Use', [
           createAction(
             [
               {
-                text:
-                  'You give the badge a polish with your tie and admire its luster.',
+                text: 'You give the badge a polish with your tie and admire its luster.',
               },
             ],
             () => {
@@ -60,6 +71,11 @@ export function itemDataInit() {
         ]),
       }
     ),
+
+    // --------------------------------------------------
+    // DOSSIER
+    // --------------------------------------------------
+
     dossier: createItem(
       'dossier',
       'Dossier',
@@ -70,8 +86,7 @@ export function itemDataInit() {
           createAction(
             [
               {
-                text:
-                  "The cover of the black leather folder is embossed with The Agency's insignia. It is designed to hold a broad array of documents.",
+                text: "The cover of the black leather folder is embossed with The Agency's insignia. It is designed to hold a broad array of documents.",
               },
             ],
             () => {
@@ -81,6 +96,7 @@ export function itemDataInit() {
             () => true
           ),
         ]),
+
         use: createInteraction('Use', [
           createAction(
             [
@@ -96,6 +112,11 @@ export function itemDataInit() {
         ]),
       }
     ),
+
+    // --------------------------------------------------
+    // GUN
+    // --------------------------------------------------
+
     player_gun: createItem(
       'player_gun',
       'Gun',
@@ -106,8 +127,7 @@ export function itemDataInit() {
           createAction(
             [
               {
-                text:
-                  "It's a customized snub-nose revolver chambered in .357 Magnum. It holds six rounds, more than enough.",
+                text: "It's a customized snub-nose revolver chambered in .357 Magnum. It holds six rounds, more than enough.",
               },
             ],
             () => {
@@ -117,12 +137,12 @@ export function itemDataInit() {
             () => true
           ),
         ]),
+
         use: createInteraction('Use', [
           createAction(
             [
               {
-                text:
-                  'You take several moments to deeply consider the matter before deciding that now is not the time for that.',
+                text: 'You take several moments to deeply consider the matter before deciding that now is not the time for that.',
               },
             ],
             () => {
@@ -134,6 +154,11 @@ export function itemDataInit() {
         ]),
       }
     ),
+
+    // --------------------------------------------------
+    // BONE RING
+    // --------------------------------------------------
+
     bone_ring: createItem(
       'bone_ring',
       'White Ring',
@@ -144,8 +169,7 @@ export function itemDataInit() {
           createAction(
             [
               {
-                text:
-                  "A simple band the color of bone. The inscription inside reads, 'O N E \u00A0F L E S H'.",
+                text: "A simple band the color of bone. The inscription inside reads, 'O N E \u00A0F L E S H'.",
               },
             ],
             () => !window.getGame().items.bone_ring.flags.isWorn,
@@ -153,11 +177,11 @@ export function itemDataInit() {
               passTime(30);
             }
           ),
+
           createAction(
             [
               {
-                text:
-                  "A simple band the color of bone. It's on your left pinky finger.",
+                text: "A simple band the color of bone. It's on your left pinky finger.",
               },
             ],
             () => window.getGame().items.bone_ring.flags.isWorn,
@@ -166,6 +190,7 @@ export function itemDataInit() {
             }
           ),
         ]),
+
         use: createInteraction('Use', [
           createAction(
             [
@@ -179,6 +204,7 @@ export function itemDataInit() {
               passTime(10);
             }
           ),
+
           createAction(
             [createMessage('You take the ring off.')],
             () => window.getGame().items.bone_ring.flags.isWorn,
@@ -190,6 +216,11 @@ export function itemDataInit() {
         ]),
       }
     ),
+
+    // --------------------------------------------------
+    // PURITY RING
+    // --------------------------------------------------
+
     purity_ring: createItem(
       'purity_ring',
       'Purity Ring',
@@ -200,8 +231,7 @@ export function itemDataInit() {
           createAction(
             [
               {
-                text:
-                  "A simple gold band. The inscription inside reads, 'O N E \u00A0F L E S H'.",
+                text: "A simple gold band. The inscription inside reads, 'O N E \u00A0F L E S H'.",
               },
             ],
             () => !window.getGame().items.purity_ring.flags.isWorn,
@@ -209,6 +239,7 @@ export function itemDataInit() {
               passTime(30);
             }
           ),
+
           createAction(
             [
               {
@@ -221,6 +252,7 @@ export function itemDataInit() {
             }
           ),
         ]),
+
         use: createInteraction('Use', [
           createAction(
             [
@@ -234,17 +266,23 @@ export function itemDataInit() {
               passTime(10);
             }
           ),
+
           createAction(
             [createMessage('You take the ring off.')],
             () => window.getGame().items.purity_ring.flags.isWorn,
             () => {
-              triggerFlag('items', 'purity_ring', 'isWorn', true);
+              triggerFlag('items', 'purity_ring', 'isWorn', false);
               passTime(10);
             }
           ),
         ]),
       }
     ),
+
+    // --------------------------------------------------
+    // CIGARETTES
+    // --------------------------------------------------
+
     cigarettes_open: createItem(
       'cigarettes_open',
       'Cigarettes',
@@ -268,17 +306,18 @@ export function itemDataInit() {
             () => true
           ),
         ]),
+
         use: createInteraction('Use', [
           createAction(
             [
               {
-                text:
-                  'You stand around for a while and smoke an entire cigarette before moving on.',
+                text: 'You stand around for a while and smoke an entire cigarette before moving on.',
               },
             ],
             () => {
               handleMsgUI('items', 'cigarettes_open', 'use', 0);
-              window.setGame(prev => ({
+
+              window.setGame((prev) => ({
                 ...prev,
                 player: {
                   ...prev.player,
@@ -292,6 +331,11 @@ export function itemDataInit() {
         ]),
       }
     ),
+
+    // --------------------------------------------------
+    // CELL PHONE
+    // --------------------------------------------------
+
     player_phone: createItem(
       'player_phone',
       'Cell Phone',
@@ -302,8 +346,7 @@ export function itemDataInit() {
           createAction(
             [
               {
-                text:
-                  'You take a moment to appreciate your custom wallpaper. The phone has several apps installed.',
+                text: 'You take a moment to appreciate your custom wallpaper. The phone has several apps installed.',
               },
             ],
             () => {
@@ -313,6 +356,7 @@ export function itemDataInit() {
             () => true
           ),
         ]),
+
         use: createInteraction('Use', [
           createAction(
             [
@@ -328,6 +372,10 @@ export function itemDataInit() {
         ]),
       }
     ),
+
+    // --------------------------------------------------
+    // HOSPITAL KEYCARD
+    // --------------------------------------------------
 
     hospital_keycard: createItem(
       'hospital_keycard',
@@ -348,12 +396,12 @@ export function itemDataInit() {
             }
           ),
         ]),
+
         use: createInteraction('Use', [
           createAction(
             [
               {
-                text:
-                  'It should work automatically as you move throughout the hospital.',
+                text: 'It should work automatically as you move throughout the hospital.',
               },
             ],
             () => true,
@@ -364,6 +412,11 @@ export function itemDataInit() {
         ]),
       }
     ),
+
+    // --------------------------------------------------
+    // HOTEL KEYCARD
+    // --------------------------------------------------
+
     hotel_keycard: createItem(
       'hotel_keycard',
       'Hotel Keycard',
@@ -374,8 +427,7 @@ export function itemDataInit() {
           createAction(
             [
               {
-                text:
-                  "It's a simple plastic card displaying the hotel's logo and a graphic of a waterfall.",
+                text: "It's a simple plastic card displaying the hotel's logo and a graphic of a waterfall.",
               },
             ],
             () => true,
@@ -384,6 +436,7 @@ export function itemDataInit() {
             }
           ),
         ]),
+
         use: createInteraction('Use', [
           createAction(
             [
@@ -399,49 +452,5 @@ export function itemDataInit() {
         ]),
       }
     ),
-
-    /*
-  
-    : createItem(
-      "",
-      {},
-      "",
-      {
-        examine: createInteraction(
-          "Examine",
-          [
-            createAction(
-              [
-                {
-                  text: ""
-                }
-              ],
-              ()=>{
-                handleMsgUI(window.getGame().items..interactions.inspect.actions[0].message)
-              },
-              ()=> true
-            )
-          ]
-        ),
-        use: createInteraction(
-          "Use",
-          [
-            createAction(
-              [
-                {
-                  text: ""
-                }
-              ],
-              ()=>{
-                handleMsgUI(window.getGame().items..interactions.use.actions[0].message)
-              },
-              ()=>true
-            )
-          ]
-        )
-      }
-    )
-  
-  */
   };
 }

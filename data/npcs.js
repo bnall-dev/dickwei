@@ -1,36 +1,41 @@
-import {
-  triggerFlag,
-  createInteraction,
-  createAction,
-  handleMsgUI,
-  passTime,
-} from '../functions/game';
+import { createInteraction } from '../functions/game';
+
+// --------------------------------------------------
+// NPC IMPORTS
+// --------------------------------------------------
 
 import { sheriff } from './npcs/sheriff';
 import { drew } from './npcs/drew';
+
 import { gwen } from './npcs/gwen';
+import { sabra } from './npcs/sabra';
 import { rikki } from './npcs/rikki';
 import { breezy } from './npcs/breezy';
-import { sabra } from './npcs/sabra';
 import { heather } from './npcs/heather';
 import { monica } from './npcs/monica';
-import { old_woman } from './npcs/old_woman';
+import { ghost } from './npcs/ghost';
+
+import { mayor } from './npcs/mayor';
 import { doctor } from './npcs/doctor';
 import { nurse } from './npcs/nurse';
-import { ghost } from './npcs/ghost';
-import { mayor } from './npcs/mayor';
 import { waitress } from './npcs/waitress';
 import { cook } from './npcs/cook';
 import { bartender } from './npcs/bartender';
 import { mechanic } from './npcs/mechanic';
 import { priest } from './npcs/priest';
 import { principal } from './npcs/principal';
-import { mailman } from './npcs/mailman';
-import { homeless } from './npcs/homeless';
 import { teacher } from './npcs/teacher';
 import { coach } from './npcs/coach';
 import { lawyer } from './npcs/lawyer';
+import { mailman } from './npcs/mailman';
+import { homeless } from './npcs/homeless';
 import { concierge } from './npcs/concierge';
+
+import { old_woman } from './npcs/old_woman';
+
+// --------------------------------------------------
+// NPC CREATION
+// --------------------------------------------------
 
 export function createNpc(
   id,
@@ -57,7 +62,11 @@ export function createNpc(
   };
 }
 
-export function npcDataInit() {
+// --------------------------------------------------
+// NPC INITIALIZATION
+// --------------------------------------------------
+
+export async function npcDataInit() {
   return {
     sheriff: sheriff,
     drew: drew,

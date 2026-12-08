@@ -8,6 +8,7 @@ import {
   setBackgroundImg,
   setToolsUIActive,
 } from '../../functions/game';
+
 import { outskirts } from './locations/municipal/outskirts';
 import { municipal_district } from './locations/municipal/municipal_district';
 import { town_hall } from './locations/municipal/town_hall';
@@ -17,19 +18,26 @@ import { jail } from './locations/municipal/jail';
 import { hospital } from './locations/municipal/hospital';
 import { high_school } from './locations/residential/high_school';
 import { morgue } from './locations/municipal/morgue';
+
 import { residential_district } from './locations/residential/residential_district';
 import { hotel } from './locations/municipal/hotel';
 import { player_room } from './locations/residential/player_room';
-import { downtown } from './locations/downtown/downtown';
-import { mall } from './locations/downtown/mall';
-import { apartments } from './locations/downtown/apartments';
-import { industrial_district } from './locations/industrial/industrial_district';
 import { suburban_neighborhood } from './locations/residential/suburban_neighborhood';
 import { gwens_house } from './locations/residential/gwens_house';
 import { gas_station } from './locations/residential/gas_station';
 import { diner } from './locations/residential/diner';
 import { church } from './locations/residential/church';
+
+import { downtown } from './locations/downtown/downtown';
+import { mall } from './locations/downtown/mall';
+import { apartments } from './locations/downtown/apartments';
+
+import { industrial_district } from './locations/industrial/industrial_district';
 import { cemetery } from './locations/industrial/cemetery';
+
+// --------------------------------------------------
+// LOCATION CREATION
+// --------------------------------------------------
 
 export function createLocation(
   id,
@@ -54,8 +62,12 @@ export function createLocation(
   };
 }
 
+// --------------------------------------------------
+// MESSAGE UI
+// --------------------------------------------------
+
 export function handleMsgUI() {
-  window.setGame(prev => ({
+  window.setGame((prev) => ({
     ...prev,
     messageIndex: 0,
     choiceUIActive: false,
@@ -65,7 +77,11 @@ export function handleMsgUI() {
   }));
 }
 
-export function locationDataInit() {
+// --------------------------------------------------
+// LOCATION INITIALIZATION
+// --------------------------------------------------
+
+export async function locationDataInit() {
   return {
     municipal_district: municipal_district,
     outskirts: outskirts,
@@ -93,6 +109,10 @@ export function locationDataInit() {
     industrial_district: industrial_district,
     cemetery: cemetery,
 
+    // --------------------------------------------------
+    // PIER
+    // --------------------------------------------------
+
     pier: createLocation(
       'pier',
       'Pier',
@@ -100,24 +120,26 @@ export function locationDataInit() {
       {},
       'You see the Pier.',
       'You are on the Pier.',
-      {
-        go: createInteraction('Go', [
-          createAction(
-            [
-              {
-                text: 'You walk to the Pier.',
-              },
-            ],
-            () => {
-              handleMsgUI('locations', 'pier', 'go', 0);
-              setPlayerLocation('pier');
-              passTime(180);
+      [
+        createAction(
+          [
+            {
+              text: 'You walk to the Pier.',
             },
-            () => true
-          ),
-        ]),
-      }
+          ],
+          () => {
+            handleMsgUI();
+            setPlayerLocation('pier');
+            passTime(180);
+          },
+          () => true
+        ),
+      ]
     ),
+
+    // --------------------------------------------------
+    // BEACH
+    // --------------------------------------------------
 
     beach: createLocation(
       'beach',
@@ -126,24 +148,26 @@ export function locationDataInit() {
       {},
       'You see the Beach.',
       'You are on the Beach.',
-      {
-        go: createInteraction('Go', [
-          createAction(
-            [
-              {
-                text: 'You walk down to the Beach.',
-              },
-            ],
-            () => {
-              handleMsgUI('locations', 'beach', 'go', 0);
-              setPlayerLocation('beach');
-              passTime(180);
+      [
+        createAction(
+          [
+            {
+              text: 'You walk down to the Beach.',
             },
-            () => true
-          ),
-        ]),
-      }
+          ],
+          () => {
+            handleMsgUI();
+            setPlayerLocation('beach');
+            passTime(180);
+          },
+          () => true
+        ),
+      ]
     ),
+
+    // --------------------------------------------------
+    // LIGHTHOUSE
+    // --------------------------------------------------
 
     lighthouse: createLocation(
       'lighthouse',
@@ -152,24 +176,26 @@ export function locationDataInit() {
       {},
       'You see the Lighthouse.',
       'You are in the Lighthouse.',
-      {
-        go: createInteraction('Go', [
-          createAction(
-            [
-              {
-                text: 'You enter the Lighthouse.',
-              },
-            ],
-            () => {
-              handleMsgUI('locations', 'lighthouse', 'go', 0);
-              setPlayerLocation('lighthouse');
-              passTime(180);
+      [
+        createAction(
+          [
+            {
+              text: 'You enter the Lighthouse.',
             },
-            () => true
-          ),
-        ]),
-      }
+          ],
+          () => {
+            handleMsgUI();
+            setPlayerLocation('lighthouse');
+            passTime(180);
+          },
+          () => true
+        ),
+      ]
     ),
+
+    // --------------------------------------------------
+    // TRAILER PARK
+    // --------------------------------------------------
 
     trailer_park: createLocation(
       'trailer_park',
@@ -178,25 +204,28 @@ export function locationDataInit() {
       {},
       'You see the Trailer Park.',
       'You are in the Trailer Park.',
-      {
-        go: createInteraction('Go', [
-          createAction(
-            [
-              {
-                text: 'You enter the Trailer Park.',
-              },
-            ],
-            () => {
-              handleMsgUI('locations', 'trailer_park', 'go', 0);
-              setPlayerLocation('trailer_park');
-              setBackgroundImg('trailer_park');
-              passTime(180);
+      [
+        createAction(
+          [
+            {
+              text: 'You enter the Trailer Park.',
             },
-            () => true
-          ),
-        ]),
-      }
+          ],
+          () => {
+            handleMsgUI();
+            setPlayerLocation('trailer_park');
+            setBackgroundImg('trailer_park');
+            passTime(180);
+          },
+          () => true
+        ),
+      ]
     ),
+
+    // --------------------------------------------------
+    // ABANDONED FACTORY
+    // --------------------------------------------------
+
     factory: createLocation(
       'factory',
       'Abandoned Factory',
@@ -204,25 +233,28 @@ export function locationDataInit() {
       {},
       'You see an Abandoned Factory.',
       'You are in the Abandoned Factory.',
-      {
-        go: createInteraction('Go', [
-          createAction(
-            [
-              {
-                text: 'You enter the Abandoned Factory.',
-              },
-            ],
-            () => {
-              handleMsgUI('locations', 'factory', 'go', 0);
-              setPlayerLocation('factory');
-              setBackgroundImg('factory');
-              passTime(180);
+      [
+        createAction(
+          [
+            {
+              text: 'You enter the Abandoned Factory.',
             },
-            () => true
-          ),
-        ]),
-      }
+          ],
+          () => {
+            handleMsgUI();
+            setPlayerLocation('factory');
+            setBackgroundImg('factory');
+            passTime(180);
+          },
+          () => true
+        ),
+      ]
     ),
+
+    // --------------------------------------------------
+    // SAW MILL
+    // --------------------------------------------------
+
     mill: createLocation(
       'mill',
       'Saw Mill',
@@ -230,55 +262,21 @@ export function locationDataInit() {
       {},
       'You see the Mill.',
       'You are in the Mill.',
-      {
-        go: createInteraction('Go', [
-          createAction(
-            [
-              {
-                text: 'You enter the Mill ',
-              },
-            ],
-            () => {
-              handleMsgUI('locations', 'mill', 'go', 0);
-              setPlayerLocation('mill');
-              passTime(180);
+      [
+        createAction(
+          [
+            {
+              text: 'You enter the Mill.',
             },
-            () => true
-          ),
-        ]),
-      }
+          ],
+          () => {
+            handleMsgUI();
+            setPlayerLocation('mill');
+            passTime(180);
+          },
+          () => true
+        ),
+      ]
     ),
-
-    /*
-    
-      : createLocation(
-        "",
-        [],
-        {},
-        "",
-        "",
-        {
-          go: createInteraction(
-            "Go",
-            [
-              createAction(
-                [
-                  {
-                    text: ""
-                  }
-                ],
-                ()=>{
-                  handleMsgUI(window.getGame().locations..interactions.go.actions[0].message)
-                  setPlayerLocation()
-                  passTime()
-                },
-                ()=>true
-              )
-            ]
-          )
-        }
-      )
-    
-    */
   };
 }
