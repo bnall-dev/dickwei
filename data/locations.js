@@ -7,7 +7,7 @@ import {
   setInteractionUIActive,
   setBackgroundImg,
   setToolsUIActive,
-} from '../../functions/game';
+} from '../functions/game';
 
 import { outskirts } from './locations/municipal/outskirts';
 import { municipal_district } from './locations/municipal/municipal_district';

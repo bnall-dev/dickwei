@@ -10,18 +10,22 @@ import {
   openPhone,
   openInventory,
   openDossier,
-} from '../../functions/game';
+} from '../functions/game';
 
 const { useState, useEffect } = React;
 
 function ToolsUI() {
   return (
-    <div className={`ToolsWrapper ${window.getGame().toolsUIActive ? 'active' : ''}`}>
-    <div className="ToolsUI" >
-      <button onClick={openInventory}>Inventory</button>
-      <button onClick={openDossier}>Dossier</button>
-      <button onClick={openPhone}>Phone</button>
-    </div>
+    <div
+      className={`ToolsWrapper ${
+        window.getGame().toolsUIActive ? 'active' : ''
+      }`}
+    >
+      <div className="ToolsUI">
+        <button onClick={openInventory}>Inventory</button>
+        <button onClick={openDossier}>Dossier</button>
+        <button onClick={openPhone}>Phone</button>
+      </div>
     </div>
   );
 }

@@ -9,10 +9,12 @@ import {
 } from '../game';
 
 export function endScene() {
-  setChoiceUIActive(!window.getGame().sceneActive);
+  const sceneActive = window.getGame().sceneActive;
+
+  setChoiceUIActive(!sceneActive);
   setMessageActive(false);
-  setInteractionUIActive(window.getGame().sceneActive);
-  setToolsUIActive(window.getGame().sceneActive);
+  setInteractionUIActive(sceneActive);
+  setToolsUIActive(sceneActive);
   resetMessageIndex();
   setMessageCurrentObj();
   setSceneActive(false);

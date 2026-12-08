@@ -6,6 +6,8 @@ import {
   setNpcImg,
   setSpeaker,
   setHeaderActive,
+  setInteractionUIActive,
+  setToolsUIActive,
   setMusic,
 } from '../game';
 
@@ -49,6 +51,8 @@ export function startNewGame() {
       func: () => {
         setBackgroundImg('outskirts');
         setHeaderActive(true);
+        setInteractionUIActive(true);
+        setToolsUIActive(true);
         setMusic('outskirts');
       },
     },

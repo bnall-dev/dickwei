@@ -5,7 +5,7 @@ import { npcDataInit } from './npcs';
 import { questDataInit } from './quests';
 import { documentsDataInit } from './documents';
 
-import { startNewGame, loadGame } from '../../functions/game';
+import { startNewGame, loadGame } from '/../functions/game';
 
 function playerDataInit() {
   return {

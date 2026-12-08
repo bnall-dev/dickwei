@@ -2,7 +2,7 @@ import React from 'react';
 import ReactDOM from 'react-dom';
 const { useState, useEffect } = React;
 
-import { passTime, handleInteraction } from '../../functions/game';
+import { passTime, handleInteraction } from '../functions/game';
 
 function InteractionUI() {
   var [locationIndex, setLocationIndex] = useState(0);

@@ -10,11 +10,11 @@ import {
   setBackgroundImg,
   setInventoryUIActive,
   setNpcImg,
-} from '../../functions/game';
+} from '../functions/game';
 
 function ChoiceUI() {
   function handleActionCondition(int) {
-    int.actions.find(a => a.condition()).func();
+    int.actions.find((a) => a.condition()).func();
   }
 
   const ChoiceButtons = window.getGame().interaction.map((int, i) => {
@@ -26,12 +26,12 @@ function ChoiceUI() {
   });
 
   function setMessageLocationDisplay() {
-    const text = window.getGame().locations[window.getGame().player.location]
-      .displayText;
+    const text =
+      window.getGame().locations[window.getGame().player.location].displayText;
 
     setMessage([{ text }]);
 
-    window.setGame(prev => ({
+    window.setGame((prev) => ({
       ...prev,
       displayText: text,
       messageIndex: 0,
@@ -53,20 +53,22 @@ function ChoiceUI() {
   }
 
   return (
-    <div className={`ChoiceWrapper ${window.getGame().choiceUIActive ? 'active' : ''}`}>
     <div
-      className="ChoiceUI"
-    
+      className={`ChoiceWrapper ${
+        window.getGame().choiceUIActive ? 'active' : ''
+      }`}
     >
-      <ul>
-        {ChoiceButtons}
-        <li>
-          {window.getGame().headerActive && window.getGame().cancelUIActive && (
-            <button onClick={cancelChoice}>Cancel</button>
-          )}
-        </li>
-      </ul>
-    </div>
+      <div className="ChoiceUI">
+        <ul>
+          {ChoiceButtons}
+          <li>
+            {window.getGame().headerActive &&
+              window.getGame().cancelUIActive && (
+                <button onClick={cancelChoice}>Cancel</button>
+              )}
+          </li>
+        </ul>
+      </div>
     </div>
   );
 }
