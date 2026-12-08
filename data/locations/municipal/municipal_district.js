@@ -5,6 +5,7 @@ import {
   setBackgroundImg,
   setPlayerLocation,
   createMessage,
+  setMusic,
 } from '../../../functions/game';
 
 export const municipal_district = createLocation(
@@ -44,6 +45,7 @@ export const municipal_district = createLocation(
         setPlayerLocation('municipal_district');
         setBackgroundImg('municipal_district');
         passTime(300);
+        setMusic('municipal');
       }
     ),
   ]

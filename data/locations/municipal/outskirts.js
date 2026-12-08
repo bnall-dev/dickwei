@@ -5,6 +5,7 @@ import {
   setBackgroundImg,
   setPlayerLocation,
   createMessage,
+  setMusic,
 } from '../../../functions/game';
 
 export const outskirts = createLocation(
@@ -31,6 +32,7 @@ export const outskirts = createLocation(
         setBackgroundImg('outskirts');
         handleMsgUI();
         passTime(300);
+        setMusic('outskirts');
       }
     ),
   ]

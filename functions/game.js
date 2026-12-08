@@ -35,6 +35,7 @@ import { playerGetItem } from './actions/playerGetItem';
 import { setMessageCurrentObj } from './scene/setMessageCurrentObj';
 import { examineBody } from './scene/examineBody';
 import { townHallTakeQuestions } from './scene/townHallTakeQuestions';
+import { setMusic } from './actions/setMusic';
 
 export {
   setBackgroundImg,
@@ -72,6 +73,7 @@ export {
   examineBody,
   townHallTakeQuestions,
   setMessageCurrentObj,
+  setMusic,
 };
 
 export function createInteraction(text, actions) {

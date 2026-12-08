@@ -124,5 +124,6 @@ export function initGame() {
     },
     day: 1,
     dayTime: 'am',
+    music: 'spooky',
   };
 }

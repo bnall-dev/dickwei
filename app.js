@@ -8,7 +8,7 @@ import {
   handleInteraction,
   lightCig,
   endDay,
-  setNpcLocation 
+  setNpcLocation,
 } from './functions/game';
 
 import Header from './modules/Header';
@@ -19,7 +19,8 @@ import ChoiceUI from './modules/ChoiceUI';
 import ToolsUI from './modules/ToolsUI';
 import DossierUI from './modules/DossierUI';
 import PhoneUI from './modules/PhoneUI';
-import DevUI from './modules/DevUI'
+import DevUI from './modules/DevUI';
+import MusicPlayer from './modules/MusicPlayer';
 
 function App() {
   const [game, setGame] = useState(initGame());
@@ -36,7 +37,7 @@ function App() {
 
   useEffect(() => {
     Object.keys(window.getGame().npcs).forEach((n, i) => {
-      setGame(prev => ({
+      setGame((prev) => ({
         ...prev,
         npcs: {
           ...prev.npcs,
@@ -47,7 +48,7 @@ function App() {
         },
       }));
     });
-  }, [game.message,  game.dayTime, game.day]);
+  }, [game.message, game.dayTime, game.day]);
 
   useEffect(() => {
     if (window.getGame().player.currentCig <= 0) {
@@ -64,7 +65,7 @@ function App() {
       const npc = game.npcs[game.speaker];
       name = npc.flags.have_met ? npc.name : npc.preName;
     }
-    setGame(prev => ({
+    setGame((prev) => ({
       ...prev,
       speakerName: name,
     }));
@@ -77,15 +78,12 @@ function App() {
       : npc.schedule[today][game.dayTime];
   }
 
-  function toggleDevUI(){
-    window.setGame(prev=>({...prev,
-      devUIActive: !prev.devUIActive
-    }))
+  function toggleDevUI() {
+    window.setGame((prev) => ({ ...prev, devUIActive: !prev.devUIActive }));
   }
 
   return (
     <div className="app">
-
       <Header />
       <TextDisplay />
 
@@ -106,8 +104,11 @@ function App() {
             'repeating-linear-gradient(0deg, rgba(0,0,0,0.2) 0px, rgba(0,0,0,0.2) 1.5px, rgba(0,0,0,0) .51px, rgba(0,0,0,0) 3px)',
         }}
       />
-          <DevUI />
-      <button className = "DevButton" onClick = {toggleDevUI} >DEV</button>
+      <DevUI />
+      <button className="DevButton" onClick={toggleDevUI}>
+        DEV
+      </button>
+      <MusicPlayer />
     </div>
   );
 }

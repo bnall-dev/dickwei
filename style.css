@@ -1,3 +1,4 @@
+
 @import url('https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=IBM+Plex+Mono:wght@400;500;700&family=Special+Elite&display=swap');
 
 html,
@@ -32,33 +33,55 @@ ol {
   padding: 0;
   margin: 0;
 }
+
 h3 {
   margin: 8px;
   font-size: 18px;
 }
+
 h4 {
   margin: 8px;
   font-size: 16px;
 }
+
 h5 {
   margin: 8px;
   font-size: 14px;
 }
+
 h6 {
   margin: 8px;
   font-size: 12px;
   font-weight: normal;
 }
+
 .app {
   font-family: 'Courier Prime';
   display: flex;
   flex-direction: column;
+  /* Remove gap: 16px */
   background-color: black;
   color: white;
   width: 100%;
   height: 100%;
   overflow: hidden;
   box-sizing: border-box;
+  min-height: 0;
+}
+
+.TextDisplay {
+  position: relative;
+  text-align: left;
+  height: 30vh;
+  flex: 0 0 30vh;
+  margin: 0 16px 16px 16px; /* 16px below the display */
+  padding: 16px;
+  border: 2px solid white;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
 }
 
 .Header {
@@ -72,18 +95,7 @@ h6 {
   justify-content: center;
 }
 
-.TextDisplay {
-  position: relative;
-  text-align: left;
-  height: 30vh;
-  margin: 0 16px 16px 16px;
-  padding: 16px;
-  border: 2px solid white;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-start;
-  align-items: center;
-}
+
 
 .TextDisplay div {
   position: absolute;
@@ -102,7 +114,6 @@ h6 {
 .TextDisplay p:first-of-type {
   position: absolute;
   top: -16.5px;
-
   width: fit-content;
   padding: 3px 20px 2px 16px;
   border-radius: 0 8px 0 0;
@@ -142,6 +153,7 @@ h6 {
   margin: 0 100px;
   padding: 8px;
 }
+
 .ChoiceUI ul {
   display: flex;
   flex-direction: column;
@@ -203,6 +215,7 @@ button {
 .DossierUI h4 {
   margin-left: 16px;
 }
+
 .DossierUI h5 {
   margin-left: 32px;
 }
@@ -210,10 +223,12 @@ button {
 .DossierUI h6 {
   margin-left: 48px;
 }
+
 .DossierUI {
   display: flex;
   flex: 1;
 }
+
 .DossierUI > div {
   display: flex;
   flex-direction: column;
@@ -278,6 +293,7 @@ button {
   flex: 1;
   justify-content: space-between;
 }
+
 .PhoneUI ul {
   display: flex;
   flex-wrap: wrap;
@@ -319,18 +335,17 @@ button:active {
   box-shadow: -1px 0 3px yellow;
 }
 
-
 .DevButton {
-  position:absolute;
+  position: absolute;
   bottom: 0;
 }
 
 .DevUI {
-   position:absolute;
-    display: flex;
+  position: absolute;
+  display: flex;
   flex-direction: column;
   padding: 12px;
-  margin: 16px ;
+  margin: 16px;
   border: 2px solid white;
   flex: 1;
   align-items: stretch;
@@ -339,15 +354,18 @@ button:active {
   bottom: 0;
   right: 0;
   background-color: black;
-  
 }
-.DevUI *{
+
+.DevUI * {
   font-size: 12px;
 }
-.DevUI div, summary {
+
+.DevUI div,
+summary {
   display: flex;
   align-items: center;
 }
+
 summary {
   display: flex;
   align-items: center;
@@ -366,9 +384,10 @@ summary::before {
   transition: transform 0.15s ease;
 }
 
-details[open]>summary::before {
+details[open] > summary::before {
   transform: rotate(90deg);
 }
+
 .DevUI details {
   overflow: scroll;
 }
@@ -378,7 +397,7 @@ details[open]>summary::before {
   height: 1.5em;
 }
 
-
+/* Module wrappers */
 
 .InteractionWrapper,
 .ContinueWrapper,
@@ -386,7 +405,7 @@ details[open]>summary::before {
 .DossierWrapper,
 .DevWrapper,
 .ToolsWrapper,
-.ChoiceWrapper{
+.ChoiceWrapper {
   display: grid;
   grid-template-rows: 0fr;
   flex: 0 0 0;
@@ -400,21 +419,26 @@ details[open]>summary::before {
     flex-grow 0.3s ease;
 }
 
-
-
-
+/* Active modules that fill available vertical space */
 
 .InteractionWrapper.active,
 .ContinueWrapper.active,
 .DevWrapper.active,
 .InventoryWrapper.active,
 .DossierWrapper.active,
-.ToolsWrapper.active,
-.ChoiceWrapper.active {
-  
+.ToolsWrapper.active {
   grid-template-rows: 1fr;
   flex: 1 1 0;
 }
+
+/* ChoiceUI expands only to fit its content */
+
+.ChoiceWrapper.active {
+  grid-template-rows: 1fr;
+  flex: 0 0 auto;
+}
+
+/* Inner module content */
 
 .InteractionUI,
 .InventoryUI,
@@ -423,20 +447,43 @@ details[open]>summary::before {
 .DevUI,
 .ToolsUI,
 .ChoiceUI {
-  
   min-height: 0;
   overflow: hidden;
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.3s ease;
-  
 }
+
+/* Visible module content */
 
 .InteractionWrapper.active .InteractionUI,
 .ToolsWrapper.active .ToolsUI,
-.ChoiceWrapper.active .ChoiceUI, .InventoryWrapper.active .InventoryUI, .DevWrapper.active .DevUI, .DossierWrapper.active .DossierUI,
-.ContinueWrapper.active .continueDiv{
-  
+.ChoiceWrapper.active .ChoiceUI,
+.InventoryWrapper.active .InventoryUI,
+.DevWrapper.active .DevUI,
+.DossierWrapper.active .DossierUI,
+.ContinueWrapper.active .continueDiv {
   opacity: 1;
   pointer-events: auto;
 }
+
+/* Remove spacing when ContinueUI is inactive */
+.ContinueWrapper {
+  flex: 0 0 0;
+  min-height: 0;
+  height: 0;
+  margin: 0;
+  padding: 0;
+  border: none;
+  overflow: hidden;
+}
+
+.ContinueWrapper.active {
+  height: auto;
+  flex: 1 1 0;
+}
+
+.ContinueWrapper .continueDiv {
+  margin: 0 100px;
+}
+
