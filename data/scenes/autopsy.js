@@ -7,6 +7,7 @@ import {
   examineBody,
   createMessage,
   setCancelUI,
+  setMusic
 } from '../../functions/game';
 
 export const autopsy = [
@@ -69,7 +70,7 @@ export const autopsy = [
     () => {
       setBackgroundImg('morgue');
       passTime(120);
-      window.pauseMusic();
+      setMusic('outskirts');
     }
   ),
   createMessage(
