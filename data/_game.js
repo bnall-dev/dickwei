@@ -140,6 +140,6 @@ export async function initGame() {
 
     day: 1,
     dayTime: 'am',
-    music: 'spooky',
+    music: '',
   };
 }

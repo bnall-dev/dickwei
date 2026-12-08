@@ -27,6 +27,7 @@ import MusicPlayer from './modules/MusicPlayer';
 function App() {
   const [game, setGame] = useState(null);
   const [isGameReady, setIsGameReady] = useState(false);
+  const [isUIWarmed, setIsUIWarmed] = useState(false);
   const [loadingError, setLoadingError] = useState('');
   const [showStartMenu, setShowStartMenu] = useState(false);
   const [fadeStage, setFadeStage] = useState('');
@@ -51,6 +52,7 @@ function App() {
     async function initialize() {
       try {
         setIsGameReady(false);
+        setIsUIWarmed(false);
         setLoadingError('');
 
         const initialGame = await initGame();
@@ -79,6 +81,39 @@ function App() {
       cancelled = true;
     };
   }, []);
+
+  // Warm up the gameplay interface before allowing the player to start
+  useEffect(() => {
+    if (!isGameReady) return;
+
+    let cancelled = false;
+    let frame1;
+    let frame2;
+
+    function warmUpUI() {
+      if (cancelled) return;
+
+      frame1 = requestAnimationFrame(() => {
+        frame2 = requestAnimationFrame(() => {
+          if (!cancelled) {
+            setIsUIWarmed(true);
+          }
+        });
+      });
+    }
+
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(warmUpUI);
+    } else {
+      warmUpUI();
+    }
+
+    return () => {
+      cancelled = true;
+      cancelAnimationFrame(frame1);
+      cancelAnimationFrame(frame2);
+    };
+  }, [isGameReady]);
 
   // Update displayed dialogue
   useEffect(() => {
@@ -169,6 +204,7 @@ function App() {
   function handleStart() {
     setFadeStage('fade-to-black');
     setMusic('spooky');
+    window.resumeMusic();
   }
 
   function handleFadeEnd() {
@@ -183,62 +219,81 @@ function App() {
   const transitionOverlay = fadeStage !== '' && (
     <div className={`ScreenFade ${fadeStage}`} onAnimationEnd={handleFadeEnd} />
   );
-  // Loading screen
-  if (!showStartMenu) {
-    return (
-      <div style={{ width: '100%', height: '100dvh' }}>
+
+  const gameInterface = (
+    <div className="app">
+      <Header />
+      <TextDisplay />
+
+      <InteractionUI />
+      <ToolsUI />
+      <InventoryUI />
+      <DossierUI />
+      <ChoiceUI />
+
+      <div
+        style={{
+          position: 'absolute',
+          width: '100%',
+          height: '100%',
+          filter: 'blur(0.5px)',
+          pointerEvents: 'none',
+          background:
+            'repeating-linear-gradient(0deg, rgba(0,0,0,0.2) 0px, rgba(0,0,0,0.2) 1.5px, rgba(0,0,0,0) .51px, rgba(0,0,0,0) 3px)',
+        }}
+      />
+
+      <DevUI />
+
+      <button className="DevButton" onClick={toggleDevUI}>
+        DEV
+      </button>
+
+      <MusicPlayer />
+    </div>
+  );
+
+  return (
+    <div style={{ width: '100%', height: '100dvh' }}>
+      {!showStartMenu && (
         <div className="LoadingScreen">
           {loadingError !== '' ? (
             <div>
               <p>FAILED TO INITIALIZE GAME</p>
               <p>{loadingError}</p>
             </div>
-          ) : isGameReady ? (
+          ) : isGameReady && isUIWarmed ? (
             <button onClick={handleStart}>START</button>
           ) : (
             <p>LOADING...</p>
           )}
         </div>
-        {transitionOverlay}
-      </div>
-    );
-  }
+      )}
 
-  // Main game interface
-  return (
-    <div>
-      <div className="app">
-        <Header />
-        <TextDisplay />
-
-        <InteractionUI />
-        <ToolsUI />
-        <InventoryUI />
-        <DossierUI />
-        <ChoiceUI />
-
-        {game.phoneUIActive && <PhoneUI />}
-
+      {isGameReady && (
         <div
-          style={{
-            position: 'absolute',
-            width: '100%',
-            height: '100%',
-            filter: 'blur(0.5px)',
-            pointerEvents: 'none',
-            background:
-              'repeating-linear-gradient(0deg, rgba(0,0,0,0.2) 0px, rgba(0,0,0,0.2) 1.5px, rgba(0,0,0,0) .51px, rgba(0,0,0,0) 3px)',
-          }}
-        />
+          key="game-interface"
+          style={
+            showStartMenu
+              ? {
+                  width: '100%',
+                  height: '100%',
+                }
+              : {
+                  position: 'fixed',
+                  top: 0,
+                  left: 0,
+                  width: '100%',
+                  height: '100dvh',
+                  visibility: 'hidden',
+                  pointerEvents: 'none',
+                }
+          }
+        >
+          {gameInterface}
+        </div>
+      )}
 
-        <DevUI />
-
-        <button className="DevButton" onClick={toggleDevUI}>
-          DEV
-        </button>
-
-        <MusicPlayer />
-      </div>
       {transitionOverlay}
     </div>
   );
