@@ -33,6 +33,7 @@ export const outskirts = createLocation(
         handleMsgUI();
         passTime(300);
         setMusic('outskirts');
+        resumeMusic();
       }
     ),
   ]

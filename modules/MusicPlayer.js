@@ -5,68 +5,136 @@ const { useEffect, useRef } = React;
 
 function MusicPlayer() {
   const audioRef = useRef(null);
+  const fadeIntervalRef = useRef(null);
+  const pausedByUserRef = useRef(false);
+  const currentTrackRef = useRef(null);
+
   const music = window.getGame().music;
 
   useEffect(() => {
     const audio = audioRef.current;
     if (!audio) return;
 
-    let fadeInterval;
+    const clearFade = () => {
+      if (fadeIntervalRef.current) {
+        clearInterval(fadeIntervalRef.current);
+        fadeIntervalRef.current = null;
+      }
+    };
 
-    const fadeOut = () => {
-      fadeInterval = setInterval(() => {
-        if (audio.volume > 0.05) {
-          audio.volume = Math.max(0, audio.volume - 0.05);
-        } else {
-          clearInterval(fadeInterval);
-          audio.pause();
-          audio.volume = 0;
+    const fadeTo = (target, callback, speed = 0.05) => {
+      clearFade();
 
-          if (music) {
-            audio.src = `../music/${music}.wav`;
+      if (Math.abs(audio.volume - target) < 0.01) {
+        audio.volume = target;
+        if (callback) callback();
+        return;
+      }
 
-            audio
-              .play()
-              .then(fadeIn)
-              .catch((err) => {
-                console.log('Music playback prevented:', err);
-              });
-          }
+      fadeIntervalRef.current = setInterval(() => {
+        if (audio.volume < target) {
+          audio.volume = Math.min(target, audio.volume + speed);
+        } else if (audio.volume > target) {
+          audio.volume = Math.max(target, audio.volume - speed);
+        }
+
+        if (Math.abs(audio.volume - target) < 0.01) {
+          audio.volume = target;
+          clearFade();
+          if (callback) callback();
         }
       }, 100);
     };
 
     const fadeIn = () => {
-      fadeInterval = setInterval(() => {
-        if (audio.volume < 0.45) {
-          audio.volume = Math.min(0.5, audio.volume + 0.05);
-        } else {
-          clearInterval(fadeInterval);
-        }
-      }, 50);
+      fadeTo(0.5);
     };
 
-    // No music selected: fade out and stop
-    if (!music) {
-      fadeOut();
-    }
-    // First track: start and fade in
-    else if (!audio.src || (audio.paused && !audio.currentTime)) {
-      audio.src = `../music/${music}.wav`;
-      audio.volume = 0;
+    const fadeOut = (callback) => {
+      fadeTo(0, callback);
+    };
+
+    const playMusic = () => {
       audio
         .play()
         .then(fadeIn)
         .catch((err) => {
           console.log('Music playback prevented:', err);
         });
-    }
-    // Different track: fade out, switch, fade in
-    else {
-      fadeOut();
+    };
+
+    // Pause music with fade-out
+    window.pauseMusic = () => {
+      if (audio.paused || pausedByUserRef.current) return;
+
+      pausedByUserRef.current = true;
+
+      fadeOut(() => {
+        audio.pause();
+      });
+    };
+
+    // Resume music with fade-in
+    window.resumeMusic = () => {
+      if (!pausedByUserRef.current || !audio.src) return;
+
+      pausedByUserRef.current = false;
+      audio.volume = 0;
+      playMusic();
+    };
+
+    // Toggle pause/resume
+    window.toggleMusic = () => {
+      if (pausedByUserRef.current) {
+        window.resumeMusic();
+      } else {
+        window.pauseMusic();
+      }
+    };
+
+    // Handle track changes
+    const track = music ? `../music/${music}.wav` : null;
+
+    if (track !== currentTrackRef.current) {
+      const firstTrack = currentTrackRef.current === null;
+      currentTrackRef.current = track;
+
+      const changeTrack = () => {
+        audio.pause();
+
+        if (track) {
+          audio.src = track;
+          audio.currentTime = 0;
+          audio.volume = 0;
+
+          if (!pausedByUserRef.current) {
+            playMusic();
+          }
+        } else {
+          audio.removeAttribute('src');
+        }
+      };
+
+      window.restartMusic = () => {
+        if (!audio.src) return;
+
+        audio.currentTime = 0;
+
+        if (audio.paused && !pausedByUserRef.current) {
+          playMusic();
+        }
+      };
+
+      if (firstTrack || audio.paused || audio.volume === 0) {
+        changeTrack();
+      } else {
+        fadeOut(changeTrack);
+      }
     }
 
-    return () => clearInterval(fadeInterval);
+    return () => {
+      clearFade();
+    };
   }, [music]);
 
   return <audio ref={audioRef} loop />;

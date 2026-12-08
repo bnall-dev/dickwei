@@ -46,6 +46,7 @@ export const municipal_district = createLocation(
         setBackgroundImg('municipal_district');
         passTime(300);
         setMusic('municipal');
+        window.resumeMusic();
       }
     ),
   ]

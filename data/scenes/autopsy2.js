@@ -17,6 +17,7 @@ import {
   createMessage,
   playerGetItem,
   setCancelUI,
+  setMusic,
 } from '../../functions/game';
 
 export const autopsy2 = [
@@ -67,6 +68,8 @@ export const autopsy2 = [
     () => {
       setNpcImg('');
       setSpeaker('');
+      setMusic('danger');
+      window.resumeMusic();
     }
   ),
   createMessage('"\'. . .\'"', () => {
@@ -102,7 +105,7 @@ export const autopsy2 = [
     setSpeaker('player');
     setNpcImg('player');
   }),
-  createMessage("*There it is! But this isn't right...*", () => {
+  createMessage("*There it is! But... this isn't right...*", () => {
     setSpeaker('');
     setNpcImg('');
     passTime(10);
@@ -111,6 +114,7 @@ export const autopsy2 = [
     'Your own fingers tremble as you turn the ring and your eyes find the words inscribed inside the band.',
     () => {
       setBackgroundImg('purity_ring');
+      window.pauseMusic();
     }
   ),
   createMessage("'O N E  \u00A0F L E S H'", () => {

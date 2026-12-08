@@ -1,5 +1,8 @@
-
 @import url('https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=IBM+Plex+Mono:wght@400;500;700&family=Special+Elite&display=swap');
+
+/* ==============================
+   Global
+============================== */
 
 html,
 body,
@@ -16,72 +19,70 @@ body,
   height: 100dvh;
 }
 
+* {
+  box-sizing: border-box;
+}
+
 p {
   white-space: pre-line;
 }
 
 ul,
 ol {
-  list-style-type: none;
-  padding-left: 0;
-  margin-left: 0;
-}
-
-ul,
-ol {
   list-style: none;
-  padding: 0;
   margin: 0;
+  padding: 0;
 }
 
-h3 {
-  margin: 8px;
-  font-size: 18px;
-}
-
-h4 {
-  margin: 8px;
-  font-size: 16px;
-}
-
-h5 {
-  margin: 8px;
-  font-size: 14px;
-}
-
+h3,
+h4,
+h5,
 h6 {
   margin: 8px;
+}
+
+h3 { font-size: 18px; }
+h4 { font-size: 16px; }
+h5 { font-size: 14px; }
+
+h6 {
   font-size: 12px;
   font-weight: normal;
 }
 
+/* ==============================
+   App Layout
+============================== */
+
 .app {
-  font-family: 'Courier Prime';
   display: flex;
   flex-direction: column;
-  /* Remove gap: 16px */
-  background-color: black;
-  color: white;
+  gap: 0;
   width: 100%;
   height: 100%;
-  overflow: hidden;
-  box-sizing: border-box;
   min-height: 0;
+  overflow: hidden;
+  background: black;
+  color: white;
+  font-family: 'Courier Prime';
 }
+
+/* ==============================
+   Text Display
+============================== */
 
 .TextDisplay {
   position: relative;
-  text-align: left;
-  height: 30vh;
+  display: flex;
   flex: 0 0 30vh;
-  margin: 0 16px 16px 16px; /* 16px below the display */
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  height: 30vh;
+  margin: 0 16px 16px;
   padding: 16px;
   border: 2px solid white;
-  box-sizing: border-box;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-start;
-  align-items: center;
+  text-align: left;
 }
 
 .Header {
@@ -90,12 +91,10 @@ h6 {
 }
 
 .Header > * {
-  flex: 1;
   display: flex;
+  flex: 1;
   justify-content: center;
 }
-
-
 
 .TextDisplay div {
   position: absolute;
@@ -104,73 +103,74 @@ h6 {
 }
 
 .TextDisplay p {
-  font-size: 10px;
-  background-color: black;
-  border: 1px solid white;
   margin: 0;
   padding: 8px;
+  border: 1px solid white;
+  background: black;
+  font-size: 10px;
 }
 
 .TextDisplay p:first-of-type {
   position: absolute;
-  top: -16.5px;
+  top: -17.5px;
   width: fit-content;
   padding: 3px 20px 2px 16px;
   border-radius: 0 8px 0 0;
 }
 
 .DisplayImg {
-  height: 100%;
+  display: block;
   width: 100%;
+  height: 100%;
   object-fit: cover;
 }
 
 .NpcImg {
   position: absolute;
+  bottom: 16px;
   height: 85%;
   object-fit: contain;
-  bottom: 16px;
 }
+
+/* ==============================
+   Buttons
+============================== */
+
+button {
+  height: 3em;
+  padding: 8px;
+  border: 1px solid white;
+  background: black;
+  color: white;
+  font-family: 'Courier Prime';
+  font-size: 10px;
+}
+
+button:active {
+  background: white;
+  color: black;
+}
+
+.NpcButton { border-color: red; }
+.ObjectButton { border-color: green; }
+.LocationButton { border-color: blue; }
+
+/* ==============================
+   Interaction UI
+============================== */
 
 .InteractionUI {
   display: flex;
+  margin: 0 16px;
   padding: 12px;
-  margin: 0 16px 16px 16px;
   border: 2px solid white;
 }
 
 .InteractionUI ul {
-  flex: 1;
   display: flex;
+  flex: 1;
   flex-direction: column;
   align-items: stretch;
-}
-
-.ChoiceUI {
-  display: flex;
-  flex-direction: column;
-  border: 2px solid white;
-  margin: 0 100px;
-  padding: 8px;
-}
-
-.ChoiceUI ul {
-  display: flex;
-  flex-direction: column;
-}
-
-.ChoiceUI li {
-  display: flex;
-  flex-direction: column;
-  margin: 8px;
-}
-
-.continueDiv {
-  display: flex;
-  flex-direction: column;
-  border: 2px solid white;
-  margin: 16px 100px;
-  padding: 16px;
 }
 
 .InteractionUI h4 {
@@ -184,27 +184,55 @@ h6 {
 }
 
 .InteractionUI button {
-  margin: 4px;
-  font-size: 10px;
   height: 3em;
+  margin: 4px;
   padding: 4px;
+  font-size: 10px;
 }
 
-button {
-  background-color: black;
-  color: white;
-  border: 1px solid white;
+/* ==============================
+   Choice UI
+============================== */
+
+.ChoiceUI {
+  display: flex;
+  flex-direction: column;
+  margin: 0 100px;
   padding: 8px;
-  font-family: 'Courier Prime';
-  font-size: 10px;
-  height: 3em;
+  border: 2px solid white;
 }
+
+.ChoiceUI ul,
+.ChoiceUI li {
+  display: flex;
+  flex-direction: column;
+}
+
+.ChoiceUI li {
+  margin: 8px;
+}
+
+/* ==============================
+   Continue UI
+============================== */
+
+.continueDiv {
+  display: flex;
+  flex-direction: column;
+  margin: 0 100px;
+  padding: 16px;
+  border: 2px solid white;
+}
+
+/* ==============================
+   Tools UI
+============================== */
 
 .ToolsUI {
   display: flex;
   flex-direction: column;
+  margin: 0 16px;
   padding: 8px;
-  margin: 0 16px 16px 16px;
   border: 2px solid white;
 }
 
@@ -212,17 +240,9 @@ button {
   margin: 8px 100px;
 }
 
-.DossierUI h4 {
-  margin-left: 16px;
-}
-
-.DossierUI h5 {
-  margin-left: 32px;
-}
-
-.DossierUI h6 {
-  margin-left: 48px;
-}
+/* ==============================
+   Dossier UI
+============================== */
 
 .DossierUI {
   display: flex;
@@ -231,13 +251,17 @@ button {
 
 .DossierUI > div {
   display: flex;
-  flex-direction: column;
-  padding: 16px;
-  margin: 0 16px 16px 16px;
-  border: 2px solid white;
-  justify-content: space-between;
   flex: 1;
+  flex-direction: column;
+  justify-content: space-between;
+  margin: 0 16px;
+  padding: 16px;
+  border: 2px solid white;
 }
+
+.DossierUI h4 { margin-left: 16px; }
+.DossierUI h5 { margin-left: 32px; }
+.DossierUI h6 { margin-left: 48px; }
 
 .DossierUI ul {
   display: flex;
@@ -245,92 +269,64 @@ button {
 }
 
 .DossierUI li {
-  flex: 0 0 33.33%;
   display: flex;
+  flex: 0 0 33.33%;
   flex-direction: column;
   align-items: stretch;
 }
 
 .DossierUI li button {
-  margin: 4px;
   display: flex;
   justify-content: center;
   align-items: center;
-}
-
-.InventoryUI {
-  display: flex;
-  flex-direction: column;
-  padding: 12px;
-  margin: 0 16px 16px 16px;
-  border: 2px solid white;
-  flex: 1;
-  justify-content: space-between;
-}
-
-.InventoryUI ul {
-  display: flex;
-  flex-wrap: wrap;
-}
-
-.InventoryUI li {
-  flex: 0 0 33.33%;
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-}
-
-.InventoryUI button {
   margin: 4px;
 }
 
+/* ==============================
+   Inventory and Phone UI
+============================== */
+
+.InventoryUI,
 .PhoneUI {
   display: flex;
-  flex-direction: column;
-  padding: 12px;
-  margin: 0 16px 16px 16px;
-  border: 2px solid white;
   flex: 1;
+  flex-direction: column;
   justify-content: space-between;
+  margin: 0 16px;
+  padding: 12px;
+  border: 2px solid white;
 }
 
+.InventoryUI ul,
 .PhoneUI ul {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
 }
 
+.InventoryUI li,
 .PhoneUI li {
-  flex: 0 0 33.33%;
   display: flex;
+  flex: 0 0 33.33%;
   flex-direction: column;
   align-items: stretch;
 }
 
+.InventoryUI button,
 .PhoneUI button {
   margin: 4px;
 }
 
-button:active {
-  background-color: white;
-  color: black;
+.PhoneUI ul {
+  justify-content: center;
 }
 
-.NpcButton {
-  border: 1px solid red;
-}
-
-.ObjectButton {
-  border: 1px solid green;
-}
-
-.LocationButton {
-  border: 1px solid blue;
-}
+/* ==============================
+   Miscellaneous
+============================== */
 
 .CigFlame {
-  height: 5px;
   width: 2px;
+  height: 5px;
   background: yellow;
   box-shadow: -1px 0 3px yellow;
 }
@@ -340,20 +336,21 @@ button:active {
   bottom: 0;
 }
 
+/* ==============================
+   Developer UI
+============================== */
+
 .DevUI {
   position: absolute;
+  inset: 0;
   display: flex;
-  flex-direction: column;
-  padding: 12px;
-  margin: 16px;
-  border: 2px solid white;
   flex: 1;
+  flex-direction: column;
   align-items: stretch;
-  left: 0;
-  top: 0;
-  bottom: 0;
-  right: 0;
-  background-color: black;
+  margin: 16px;
+  padding: 12px;
+  border: 2px solid white;
+  background: black;
 }
 
 .DevUI * {
@@ -367,8 +364,6 @@ summary {
 }
 
 summary {
-  display: flex;
-  align-items: center;
   cursor: pointer;
   list-style: none;
 }
@@ -378,9 +373,9 @@ summary::-webkit-details-marker {
 }
 
 summary::before {
-  content: "▶";
-  font-size: 10px;
   margin-right: 8px;
+  font-size: 10px;
+  content: "▶";
   transition: transform 0.15s ease;
 }
 
@@ -393,11 +388,13 @@ details[open] > summary::before {
 }
 
 .DevUI button {
-  padding: 0 4px;
   height: 1.5em;
+  padding: 0 4px;
 }
 
-/* Module wrappers */
+/* ==============================
+   Module Wrappers
+============================== */
 
 .InteractionWrapper,
 .ContinueWrapper,
@@ -410,9 +407,10 @@ details[open] > summary::before {
   grid-template-rows: 0fr;
   flex: 0 0 0;
   min-height: 0;
-  overflow: hidden;
+  height: 0;
   margin: 0;
   padding: 0;
+  overflow: hidden;
   border: none;
   transition:
     grid-template-rows 0.3s ease,
@@ -423,26 +421,28 @@ details[open] > summary::before {
 
 .InteractionWrapper.active,
 .ContinueWrapper.active,
-.DevWrapper.active,
 .InventoryWrapper.active,
 .DossierWrapper.active,
-.ToolsWrapper.active {
+.DevWrapper.active {
   grid-template-rows: 1fr;
   flex: 1 1 0;
+  height: auto;
 }
 
-/* ChoiceUI expands only to fit its content */
+/* Content-sized modules */
 
+.ToolsWrapper.active,
 .ChoiceWrapper.active {
   grid-template-rows: 1fr;
   flex: 0 0 auto;
+  height: auto;
 }
 
 /* Inner module content */
 
 .InteractionUI,
-.InventoryUI,
 .continueDiv,
+.InventoryUI,
 .DossierUI,
 .DevUI,
 .ToolsUI,
@@ -457,33 +457,156 @@ details[open] > summary::before {
 /* Visible module content */
 
 .InteractionWrapper.active .InteractionUI,
-.ToolsWrapper.active .ToolsUI,
-.ChoiceWrapper.active .ChoiceUI,
+.ContinueWrapper.active .continueDiv,
 .InventoryWrapper.active .InventoryUI,
-.DevWrapper.active .DevUI,
 .DossierWrapper.active .DossierUI,
-.ContinueWrapper.active .continueDiv {
+.DevWrapper.active .DevUI,
+.ToolsWrapper.active .ToolsUI,
+.ChoiceWrapper.active .ChoiceUI {
   opacity: 1;
   pointer-events: auto;
 }
 
-/* Remove spacing when ContinueUI is inactive */
-.ContinueWrapper {
-  flex: 0 0 0;
-  min-height: 0;
-  height: 0;
-  margin: 0;
-  padding: 0;
-  border: none;
-  overflow: hidden;
+/* ==============================
+   Active Module Spacing
+============================== */
+
+/* Every active module gets 16px below it */
+
+.InteractionWrapper.active,
+.ContinueWrapper.active,
+.InventoryWrapper.active,
+.DossierWrapper.active,
+.DevWrapper.active,
+.ToolsWrapper.active,
+.ChoiceWrapper.active {
+  margin-bottom: 16px;
 }
 
-.ContinueWrapper.active {
-  height: auto;
-  flex: 1 1 0;
+/* Keep inactive wrappers completely collapsed */
+
+.InteractionWrapper:not(.active),
+.ContinueWrapper:not(.active),
+.InventoryWrapper:not(.active),
+.DossierWrapper:not(.active),
+.DevWrapper:not(.active),
+.ToolsWrapper:not(.active),
+.ChoiceWrapper:not(.active) {
+  margin-bottom: 0;
 }
 
-.ContinueWrapper .continueDiv {
-  margin: 0 100px;
+
+/* ==============================
+   Text Transition Animation
+============================== */
+
+@keyframes textExitLeft {
+  from {
+    transform: translateX(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateX(-110vw);
+    opacity: 0;
+  }
 }
 
+@keyframes textEnterRight {
+  from {
+    transform: translateX(110vw);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.TextExit {
+  animation: textExitLeft 0.4s ease-in forwards;
+}
+
+.TextEnter {
+  animation: textEnterRight 0.4s ease-out forwards;
+}
+
+/* ==============================
+   Dialogue Transition
+============================== */
+
+@keyframes textExitLeft {
+  from {
+    transform: translateX(0);
+    opacity: 1;
+  }
+
+  to {
+    transform: translateX(-110vw);
+    opacity: 0;
+  }
+}
+
+@keyframes textEnterRight {
+  from {
+    transform: translateX(110vw);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.TextContent {
+  will-change: transform, opacity;
+}
+
+.TextContent.TextExit {
+  animation: textExitLeft 0.2s ease-in forwards;
+}
+
+.TextContent.TextEnter {
+  animation: textEnterRight 0.2s ease-out forwards;
+}
+
+
+/* ==============================
+   NPC Image Transition
+============================== */
+
+@keyframes npcExitRight {
+  from {
+    transform: translateX(0);
+    opacity: 1;
+  }
+
+  to {
+    transform: translateX(110vw);
+    opacity: 0;
+  }
+}
+
+@keyframes npcEnterLeft {
+  from {
+    transform: translateX(-110vw);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.NpcImg {
+  will-change: transform, opacity;
+}
+
+.NpcImg.NpcExit {
+  animation: npcExitRight 0.2s ease-in forwards;
+}
+
+.NpcImg.NpcEnter {
+  animation: npcEnterLeft 0.2s ease-out forwards;
+}

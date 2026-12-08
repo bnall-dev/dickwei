@@ -69,6 +69,7 @@ export const autopsy = [
     () => {
       setBackgroundImg('morgue');
       passTime(120);
+      window.pauseMusic();
     }
   ),
   createMessage(
