@@ -53,14 +53,10 @@ function ChoiceUI() {
   }
 
   return (
+    <div className={`ChoiceWrapper ${window.getGame().choiceUIActive ? 'active' : ''}`}>
     <div
       className="ChoiceUI"
-      style={{
-        visibility:
-          window.getGame().choiceUIActive == true ? 'visible' : 'hidden',
-        position:
-          window.getGame().choiceUIActive == true ? 'relative' : 'absolute',
-      }}
+    
     >
       <ul>
         {ChoiceButtons}
@@ -70,6 +66,7 @@ function ChoiceUI() {
           )}
         </li>
       </ul>
+    </div>
     </div>
   );
 }

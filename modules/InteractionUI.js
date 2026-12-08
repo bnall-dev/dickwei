@@ -86,18 +86,9 @@ function InteractionUI() {
     });
   }
 
-  return (
-    <div
-      className="InteractionUI"
-      style={{
-        visibility:
-          window.getGame().interactionUIActive == true ? 'visible' : 'hidden',
-        position:
-          window.getGame().interactionUIActive == true
-            ? 'relative'
-            : 'absolute',
-      }}
-    >
+  return (<div className={`InteractionWrapper ${window.getGame().interactionUIActive ? 'active' : ''}`}>
+    <div className="InteractionUI">
+   
       <ul>
         {
           <li>
@@ -207,7 +198,10 @@ function InteractionUI() {
           </li>
         }
       </ul>
+    
     </div>
+</div>
+
   );
 }
 

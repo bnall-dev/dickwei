@@ -196,7 +196,8 @@ function DossierUI() {
   }
 
   return (
-    <div className="DossierUI" style={dossierUIStyle}>
+    <div className={`DossierWrapper ${window.getGame().dossierUIActive ? 'active' : ''}`}>
+    <div className="DossierUI">
       {window.getGame().dossModule == 'main' && (
         <div>
           <div>
@@ -213,7 +214,7 @@ function DossierUI() {
       {window.getGame().dossModule == 'handbook' && <Handbook />}
       {window.getGame().dossModule == 'persons_of_interest' && <Persons />}
       {window.getGame().dossModule == 'newspaper' && <Newspaper />}
-    </div>
+    </div></div>
   );
 }
 

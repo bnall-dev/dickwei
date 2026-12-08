@@ -12,14 +12,10 @@ function InventoryUI() {
   ));
 
   return (
+    <div className={`InventoryWrapper ${window.getGame().inventoryUIActive ? 'active' : ''}`}>
     <div
       className="InventoryUI"
-      style={{
-        visibility:
-          window.getGame().inventoryUIActive == true ? 'visible' : 'hidden',
-        position:
-          window.getGame().inventoryUIActive == true ? 'relative' : 'absolute',
-      }}
+     
     >
       <ul>{itemList}</ul>
       <button
@@ -38,7 +34,7 @@ function InventoryUI() {
       >
         Close
       </button>
-    </div>
+    </div></div>
   );
 }
 

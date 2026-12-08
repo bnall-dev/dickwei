@@ -63,11 +63,13 @@ function TextDisplay() {
           <p>{window.getGame().displayText}</p>
         </div>
       </div>
-      {window.getGame().messageActive && (
+
+      <div className={`ContinueWrapper ${window.getGame().messageActive ? 'active' : ''}`}>
         <div className="continueDiv">
           <button onClick={handleContinueButton}>Continue</button>
         </div>
-      )}
+        </div>
+      
     </div>
   );
 }

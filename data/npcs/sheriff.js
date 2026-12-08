@@ -12,6 +12,7 @@ export const sheriff = createNpc(
   'Sheriff Hayter',
   'Sheriff',
   '',
+  '',
   { have_met: false },
   'You see the Sheriff.',
   {

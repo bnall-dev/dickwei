@@ -5,6 +5,7 @@ export function setNpcLocation(npc, location) {
       ...prev.npcs,
       [npc]: {
         ...prev.npcs[npc],
+        location: location,
         specialLocation: location,
       },
     },

@@ -8,6 +8,7 @@ import {
   handleInteraction,
   lightCig,
   endDay,
+  setNpcLocation 
 } from './functions/game';
 
 import Header from './modules/Header';
@@ -46,7 +47,7 @@ function App() {
         },
       }));
     });
-  }, [game.message]);
+  }, [game.message,  game.dayTime, game.day]);
 
   useEffect(() => {
     if (window.getGame().player.currentCig <= 0) {
@@ -87,11 +88,12 @@ function App() {
 
       <Header />
       <TextDisplay />
-      <ChoiceUI />
+
       <InteractionUI />
-      {game.toolsUIActive && <ToolsUI />}
+      <ToolsUI />
       <InventoryUI />
       <DossierUI />
+      <ChoiceUI />
       {game.phoneUIActive && <PhoneUI />}
       <div
         style={{

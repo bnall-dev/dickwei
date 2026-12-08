@@ -16,10 +16,12 @@ const { useState, useEffect } = React;
 
 function ToolsUI() {
   return (
-    <div className="ToolsUI">
+    <div className={`ToolsWrapper ${window.getGame().toolsUIActive ? 'active' : ''}`}>
+    <div className="ToolsUI" >
       <button onClick={openInventory}>Inventory</button>
       <button onClick={openDossier}>Dossier</button>
       <button onClick={openPhone}>Phone</button>
+    </div>
     </div>
   );
 }

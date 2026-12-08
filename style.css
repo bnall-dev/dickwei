@@ -322,7 +322,7 @@ button:active {
 
 .DevButton {
   position:absolute;
-  top: 0
+  bottom: 0;
 }
 
 .DevUI {
@@ -333,8 +333,110 @@ button:active {
   margin: 16px ;
   border: 2px solid white;
   flex: 1;
-  justify-content: space-between;
+  align-items: stretch;
   left: 0;
   top: 0;
+  bottom: 0;
+  right: 0;
   background-color: black;
+  
+}
+.DevUI *{
+  font-size: 12px;
+}
+.DevUI div, summary {
+  display: flex;
+  align-items: center;
+}
+summary {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  list-style: none;
+}
+
+summary::-webkit-details-marker {
+  display: none;
+}
+
+summary::before {
+  content: "▶";
+  font-size: 10px;
+  margin-right: 8px;
+  transition: transform 0.15s ease;
+}
+
+details[open]>summary::before {
+  transform: rotate(90deg);
+}
+.DevUI details {
+  overflow: scroll;
+}
+
+.DevUI button {
+  padding: 0 4px;
+  height: 1.5em;
+}
+
+
+
+.InteractionWrapper,
+.ContinueWrapper,
+.InventoryWrapper,
+.DossierWrapper,
+.DevWrapper,
+.ToolsWrapper,
+.ChoiceWrapper{
+  display: grid;
+  grid-template-rows: 0fr;
+  flex: 0 0 0;
+  min-height: 0;
+  overflow: hidden;
+  margin: 0;
+  padding: 0;
+  border: none;
+  transition:
+    grid-template-rows 0.3s ease,
+    flex-grow 0.3s ease;
+}
+
+
+
+
+
+.InteractionWrapper.active,
+.ContinueWrapper.active,
+.DevWrapper.active,
+.InventoryWrapper.active,
+.DossierWrapper.active,
+.ToolsWrapper.active,
+.ChoiceWrapper.active {
+  
+  grid-template-rows: 1fr;
+  flex: 1 1 0;
+}
+
+.InteractionUI,
+.InventoryUI,
+.continueDiv,
+.DossierUI,
+.DevUI,
+.ToolsUI,
+.ChoiceUI {
+  
+  min-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  
+}
+
+.InteractionWrapper.active .InteractionUI,
+.ToolsWrapper.active .ToolsUI,
+.ChoiceWrapper.active .ChoiceUI, .InventoryWrapper.active .InventoryUI, .DevWrapper.active .DevUI, .DossierWrapper.active .DossierUI,
+.ContinueWrapper.active .continueDiv{
+  
+  opacity: 1;
+  pointer-events: auto;
 }

@@ -9,7 +9,7 @@ export function lightCig() {
     player: {
       ...prev.player,
       cigs: prev.player.cigs - 1,
-      currentCig: 1440,
+      currentCig: 1440 + prev.player.currentCig,
     },
 
     displayText: prev.displayText + newText,
