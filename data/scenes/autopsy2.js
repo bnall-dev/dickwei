@@ -114,13 +114,14 @@ export const autopsy2 = [
     'Your own fingers tremble as you turn the ring and your eyes find the words inscribed inside the band.',
     () => {
       setBackgroundImg('purity_ring');
-      window.pauseMusic();
+      setMusic('flesh');
     }
   ),
   createMessage("'O N E  \u00A0F L E S H'", () => {
     setBackgroundImg('morgue');
     setSpeaker('player');
     setNpcImg('player');
+    setMusic('');
   }),
   createMessage(
     '"Sheriff, this case is officially under the jurisdiction of The Agency!"',
