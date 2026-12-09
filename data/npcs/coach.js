@@ -65,31 +65,31 @@ export const coach = createNpc(
   },
   {
     sunday: {
-      am: 'high_school',
+      am: 'highSchool',
       pm: '',
     },
     monday: {
-      am: 'high_school',
+      am: 'highSchool',
       pm: '',
     },
     tuesday: {
-      am: 'high_school',
+      am: 'highSchool',
       pm: '',
     },
     wednesday: {
-      am: 'high_school',
+      am: 'highSchool',
       pm: '',
     },
     thursday: {
-      am: 'high_school',
+      am: 'highSchool',
       pm: '',
     },
     friday: {
-      am: 'high_school',
+      am: 'highSchool',
       pm: '',
     },
     saturday: {
-      am: 'high_school',
+      am: 'highSchool',
       pm: '',
     },
   }

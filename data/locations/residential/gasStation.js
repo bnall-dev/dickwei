@@ -10,13 +10,13 @@ import {
   setToolsUIActive,
 } from '../../../functions/game';
 
-export const gas_station = createLocation(
-  'gas_station',
+export const gasStation = createLocation(
+  'gasStation',
   'Last Stop',
-  ['residential_district'],
+  ['_residentialDistrict'],
   {},
   {
-    residential_district:
+    _residentialDistrict:
       'The fuel station has gas pumps, a garage, and a convenience store.',
   },
   'You are at the Last Stop Fuel Depot.',
@@ -29,9 +29,9 @@ export const gas_station = createLocation(
           },
         ],
         () => {
-          handleMsgUI('locations', 'gas_station', 'go', 0);
-          setPlayerLocation('gas_station');
-          setBackgroundImg('gas_station');
+          handleMsgUI('locations', 'gasStation', 'go', 0);
+          setPlayerLocation('gasStation');
+          setBackgroundImg('gasStation');
           passTime(180);
         },
         () => true

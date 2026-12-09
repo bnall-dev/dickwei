@@ -13,10 +13,10 @@ import {
 export const cemetery = createLocation(
   'cemetery',
   'Cemetery',
-  ['industrial_district'],
+  ['_industrialDistrict'],
   {},
   {
-    industrial_district:
+    _industrialDistrict:
       'A wrought-iron gate stands open permitting passage to the Cemetery.',
   },
   'You stand, taking in the ominous silence of the Cemetary.',
@@ -25,8 +25,7 @@ export const cemetery = createLocation(
       createAction(
         [
           {
-            text:
-              'The Cemetery is eerily silent aside from the crunch of leaves as you enter.',
+            text: 'The Cemetery is eerily silent aside from the crunch of leaves as you enter.',
           },
         ],
         () => true,

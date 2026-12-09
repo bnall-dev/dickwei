@@ -66,32 +66,32 @@ export const principal = createNpc(
   },
   {
     sunday: {
-      am: 'high_school',
-      pm: 'high_school',
+      am: 'highSchool',
+      pm: 'highSchool',
     },
     monday: {
-      am: 'high_school',
-      pm: 'high_school',
+      am: 'highSchool',
+      pm: 'highSchool',
     },
     tuesday: {
-      am: 'high_school',
-      pm: 'high_school',
+      am: 'highSchool',
+      pm: 'highSchool',
     },
     wednesday: {
-      am: 'high_school',
-      pm: 'high_school',
+      am: 'highSchool',
+      pm: 'highSchool',
     },
     thursday: {
-      am: 'high_school',
-      pm: 'high_school',
+      am: 'highSchool',
+      pm: 'highSchool',
     },
     friday: {
-      am: 'high_school',
-      pm: 'high_school',
+      am: 'highSchool',
+      pm: 'highSchool',
     },
     saturday: {
-      am: 'high_school',
-      pm: 'high_school',
+      am: 'highSchool',
+      pm: 'highSchool',
     },
   }
 );

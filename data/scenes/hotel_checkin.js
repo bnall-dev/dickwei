@@ -191,7 +191,7 @@ export const hotel_checkin = [
       playerGetItem('hotel_keycard');
       setSpeaker('');
       setNpcImg('');
-      completeSubquest('town_hall_meeting', 'hotel_checkin');
+      completeSubquest('townHall_meeting', 'hotel_checkin');
     }
   ),
   createMessage('*Obtained Hotel Keycard*'),

@@ -10,7 +10,7 @@ import {
 export const post_box = createObject(
   'post_box',
   'Post Box',
-  'municipal_district',
+  '_municipalDistrict',
   {},
   'You could mail a letter or package here if you had one.',
   [

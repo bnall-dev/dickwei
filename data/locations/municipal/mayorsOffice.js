@@ -7,12 +7,12 @@ import {
   createMessage,
 } from '../../../functions/game';
 
-export const mayors_office = createLocation(
-  'mayors_office',
+export const mayorsOffice = createLocation(
+  'mayorsOffice',
   "Mayor's Office",
-  ['town_hall'],
+  ['townHall'],
   {},
-  { town_hall: "A fine wooden door leads to the Mayor's office." },
+  { townHall: "A fine wooden door leads to the Mayor's office." },
   "You are in the Mayor's Office.",
 
   [
@@ -21,8 +21,8 @@ export const mayors_office = createLocation(
       () => true,
       () => {
         handleMsgUI();
-        setPlayerLocation('mayors_office');
-        setBackgroundImg('mayors_office');
+        setPlayerLocation('mayorsOffice');
+        setBackgroundImg('mayorsOffice');
         passTime(180);
       }
     ),

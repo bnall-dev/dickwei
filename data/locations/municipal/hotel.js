@@ -20,10 +20,10 @@ import { hotel_checkin } from '../../scenes/hotel_checkin';
 export const hotel = createLocation(
   'hotel',
   'The Cascadian Grande',
-  ['municipal_district'],
+  ['_municipalDistrict'],
   {},
   {
-    municipal_district:
+    _municipalDistrict:
       'The hotel resort overlooks a waterfall where the river empties into the lake below. The front door leads into the lobby.',
   },
   'You are in the lobby of the Cascadian Grande Hotel.',
@@ -69,8 +69,7 @@ export const hotel = createLocation(
     createAction(
       hotel_checkin,
       () =>
-        window.getGame().quests.town_hall_meeting.subquests.hotel_checkin
-          .active,
+        window.getGame().quests.townHall_meeting.subquests.hotel_checkin.active,
       () => {
         setNpcImg('concierge');
         setPlayerLocation('hotel');

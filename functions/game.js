@@ -149,3 +149,75 @@ export function setSpeaker(spk) {
     speaker: spk,
   }));
 }
+
+export function addSubquest(questId, subquest) {
+  window.setGame((prev) => ({
+    ...prev,
+    quests: {
+      ...prev.quests,
+      [questId]: {
+        ...prev.quests[questId],
+        unread: true,
+        subquests: {
+          ...prev.quests[questId].subquests,
+          [subquest.id]: {
+            ...subquest,
+            active: true,
+            unread: true,
+          },
+        },
+      },
+    },
+  }));
+}
+
+export function updateDocument(documentId, updates = {}) {
+  window.setGame((prev) => ({
+    ...prev,
+    documents: {
+      ...prev.documents,
+      [documentId]: {
+        ...prev.documents[documentId],
+        ...updates,
+        unread: true,
+      },
+    },
+  }));
+}
+
+export function updateHandbookChapter(index) {
+  window.setGame((prev) => {
+    const handbook = prev.documents.handbook;
+    const unreadChapters = handbook.unreadChapters || [];
+
+    return {
+      ...prev,
+      documents: {
+        ...prev.documents,
+        handbook: {
+          ...handbook,
+          unreadChapters: unreadChapters.includes(index)
+            ? unreadChapters
+            : [...unreadChapters, index],
+        },
+      },
+    };
+  });
+}
+
+export function updatePersonOfInterest(npcId) {
+  window.setGame((prev) => {
+    const persons = prev.documents.persons_of_interest;
+
+    return {
+      ...prev,
+      documents: {
+        ...prev.documents,
+        persons_of_interest: {
+          ...persons,
+          readNpcs: (persons.readNpcs || []).filter((id) => id !== npcId),
+        },
+      },
+    };
+  });
+}

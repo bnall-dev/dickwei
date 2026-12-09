@@ -61,23 +61,23 @@ export const breezy = createNpc(
       pm: 'breezy_house',
     },
     monday: {
-      am: 'high_school',
+      am: 'highSchool',
       pm: 'breezy_house',
     },
     tuesday: {
-      am: 'high_school',
+      am: 'highSchool',
       pm: 'breezy_house',
     },
     wednesday: {
-      am: 'high_school',
+      am: 'highSchool',
       pm: 'breezy_house',
     },
     thursday: {
-      am: 'high_school',
+      am: 'highSchool',
       pm: 'breezy_house',
     },
     friday: {
-      am: 'high_school',
+      am: 'highSchool',
       pm: 'breezy_house',
     },
     saturday: {

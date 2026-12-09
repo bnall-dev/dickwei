@@ -22,8 +22,7 @@ export const drew = createNpc(
       createAction(
         [
           {
-            text:
-              "He is a lanky man wearing a deputy's uniform under a leather bomber jacket. Even with his dark sunglasses, you can sense him staring at you with suspicion.",
+            text: "He is a lanky man wearing a deputy's uniform under a leather bomber jacket. Even with his dark sunglasses, you can sense him staring at you with suspicion.",
           },
         ],
         () => {
@@ -37,8 +36,7 @@ export const drew = createNpc(
       createAction(
         [
           {
-            text:
-              ' "Are you trying to get jammed up? If you can\'t prove who you are, get out of here!"',
+            text: ' "Are you trying to get jammed up? If you can\'t prove who you are, get out of here!"',
             func: () => {
               setSpeaker('');
             },
@@ -82,31 +80,31 @@ export const drew = createNpc(
   },
   {
     sunday: {
-      am: 'sheriffs_station',
+      am: 'sheriffsStation',
       pm: 'drews_house',
     },
     monday: {
-      am: 'sheriffs_station',
+      am: 'sheriffsStation',
       pm: 'drews_house',
     },
     tuesday: {
-      am: 'sheriffs_station',
+      am: 'sheriffsStation',
       pm: 'drews_house',
     },
     wednesday: {
-      am: 'sheriffs_station',
+      am: 'sheriffsStation',
       pm: 'drews_house',
     },
     thursday: {
-      am: 'sheriffs_station',
+      am: 'sheriffsStation',
       pm: 'drews_house',
     },
     friday: {
-      am: 'sheriffs_station',
+      am: 'sheriffsStation',
       pm: 'drews_house',
     },
     saturday: {
-      am: 'sheriffs_station',
+      am: 'sheriffsStation',
       pm: 'drews_house',
     },
   }

@@ -129,7 +129,7 @@ export const meeting_sheriff = [
     ]);
     setNpcLocation('sheriff', 'hospital');
     setNpcLocation('drew', 'hospital');
-    triggerFlag('locations', 'sheriffs_station', 'player_needs_badge', false);
+    triggerFlag('locations', 'sheriffsStation', 'player_needs_badge', false);
     triggerFlag('locations', 'jail', 'first_go', true);
     completeQuest('report_for_duty');
     addQuest('autopsy');

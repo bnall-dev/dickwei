@@ -9,13 +9,17 @@ import {
   setInteractionUIActive,
   setToolsUIActive,
 } from '../../../functions/game';
+import { gwens_house } from './gwens_house';
+import { _residentialDistrict } from './_residentialDistrict';
 
 export const suburban_neighborhood = createLocation(
   'suburban_neighborhood',
   'Suburban Neighborhood',
-  ['gwens_house', 'residential_district'],
+  ['_residentialDistrict'],
   {},
-  'You see the Suburban Neighborhood.',
+  {
+    _residentialDistrict: 'The main road splits off into a neighborhood.',
+  },
   'You are in the Suburban Neighborhood.',
   {
     go: createInteraction('Go', [

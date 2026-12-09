@@ -666,3 +666,18 @@ details[open] > summary::before {
     opacity: 0;
   }
 }
+button.dossier-alert {
+  outline: 1px dotted #ffd700;
+  outline-offset: 1px;
+  animation: dossierAlertBlink 0.8s steps(1, end) infinite !important;
+}
+
+@keyframes dossierAlertBlink {
+  0%, 49% {
+    outline-color: #ffd700;
+  }
+
+  50%, 100% {
+    outline-color: transparent;
+  }
+}

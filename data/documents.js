@@ -30,6 +30,7 @@ export async function documentsDataInit() {
     mission_brief: {
       name: 'Mission Brief',
       active: true,
+      unread: true,
 
       func: (setDossMods) => {
         setMessage([
@@ -56,6 +57,8 @@ export async function documentsDataInit() {
     handbook: {
       name: 'Agency Handbook',
       active: true,
+      unread: false,
+      unreadChapters: [0, 1, 2, 3, 4],
 
       chapters: [
         [
@@ -178,6 +181,8 @@ export async function documentsDataInit() {
     persons_of_interest: {
       name: 'Persons of Interest',
       active: true,
+      unread: false,
+      readNpcs: [],
 
       npcs: {
         sheriff: [
@@ -275,6 +280,8 @@ export async function documentsDataInit() {
       name: 'Good Times Daily',
       active: false,
       editions: [],
+      unread: false,
+      unreadEditions: [],
 
       editionsData: [
         {
@@ -331,6 +338,7 @@ export async function documentsDataInit() {
     brochure: {
       name: 'Tourism Brochure',
       active: false,
+      unread: false,
 
       func: (setDossMods) => {
         setMessage([

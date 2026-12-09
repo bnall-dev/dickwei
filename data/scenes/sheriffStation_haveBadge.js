@@ -10,7 +10,7 @@ import {
 
 import { meeting_sheriff } from './meeting_sheriff';
 
-export const sheriff_station_have_badge = [
+export const sheriffStation_haveBadge = [
   createMessage(
     "As you enter the Sheriff's station, you can hear the deputy from earlier talking to someone.",
     () => {

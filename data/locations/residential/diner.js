@@ -13,17 +13,16 @@ import {
 export const diner = createLocation(
   'diner',
   'The Silver Spoon',
-  ['residential_district'],
+  ['_residentialDistrict'],
   {},
-  { residential_district: 'You see the Diner.' },
+  { _residentialDistrict: 'You see the Diner.' },
   'You are at the Silver Spoon Diner.',
   {
     go: createInteraction('Go', [
       createAction(
         [
           {
-            text:
-              'A bell rings against the door as you enter the diner and take in the smell of flapjacks and fresh coffee.',
+            text: 'A bell rings against the door as you enter the diner and take in the smell of flapjacks and fresh coffee.',
           },
         ],
         () => {

@@ -26,8 +26,7 @@ export const doctor = createNpc(
       createAction(
         [
           {
-            text:
-              "He is a man in his late 30's, wearing a white coat and an enormous pair of headphones.",
+            text: "He is a man in his late 30's, wearing a white coat and an enormous pair of headphones.",
           },
         ],
         () => {
@@ -41,8 +40,7 @@ export const doctor = createNpc(
       createAction(
         [
           {
-            text:
-              '"You\'re the man The Agency sent? The Sheriff informed me that you would be joining us. Still, we\'ll want him present as well before beginning the autopsy."',
+            text: '"You\'re the man The Agency sent? The Sheriff informed me that you would be joining us. Still, we\'ll want him present as well before beginning the autopsy."',
             func: () => {
               setSpeaker('');
             },
@@ -80,7 +78,7 @@ export const doctor = createNpc(
             '"It\'s going to take time to complete the full autopsy. I\'ll try and have my report ready tomorrow morning."'
           ),
         ],
-        () => window.getGame().quests.town_hall_meeting.active,
+        () => window.getGame().quests.townHall_meeting.active,
         () => {
           setSpeaker('doctor');
           setNpcImg('doctor');
@@ -117,8 +115,7 @@ export const doctor = createNpc(
       createAction(
         [
           {
-            text:
-              '"Goodwood is usually a very calm place, some might even say boring. Still, being the primary physician for most of the town keeps me busy."',
+            text: '"Goodwood is usually a very calm place, some might even say boring. Still, being the primary physician for most of the town keeps me busy."',
           },
           {
             text: '"Sometimes I end up sleeping in my office... eheh..."',

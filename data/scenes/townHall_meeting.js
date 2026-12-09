@@ -9,7 +9,7 @@ import {
   townHallTakeQuestions,
 } from '../../functions/game';
 
-export const town_hall_meeting = [
+export const townHall_meeting = [
   createMessage(
     'As you approach the Town Hall, you observe several people filing into the building. Deputy Drew stands by the door.',
     () => {
@@ -77,8 +77,8 @@ export const town_hall_meeting = [
     passTime(120);
   }),
   createMessage('Drew spits.', () => {
-    setPlayerLocation('town_hall');
-    setBackgroundImg('town_hall');
+    setPlayerLocation('townHall');
+    setBackgroundImg('townHall');
     setNpcImg('');
     passTime(30);
   }),

@@ -11,10 +11,10 @@ import {
 export const outskirts = createLocation(
   'outskirts',
   'Outskirts',
-  ['municipal_district'],
+  ['_municipalDistrict'],
   {},
   {
-    municipal_district:
+    _municipalDistrict:
       'You see the road out of town wind West into the Outskirts.',
   },
   'You stand in the town Outskirts. Enormous connifer trees tower along both sides of the road.',

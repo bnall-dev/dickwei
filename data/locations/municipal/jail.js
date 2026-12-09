@@ -17,16 +17,16 @@ import { scenes } from '../../scenes';
 export const jail = createLocation(
   'jail',
   'Jail',
-  ['sheriffs_station'],
+  ['sheriffsStation'],
   {
     first_go: false,
   },
-  { sheriffs_station: 'A secure door leads toward the jail cells.' },
+  { sheriffsStation: 'A secure door leads toward the jail cells.' },
   'You are in the Jail.',
   [
     //First time entering
     createAction(
-      scenes.jail_first_go,
+      scenes.jail_firstGo,
       () => window.getGame().locations.jail.flags.first_go == false,
       () => {
         setMessageActive(true);
@@ -34,12 +34,7 @@ export const jail = createLocation(
         setToolsUIActive(false);
         setNpcImg('drew');
 
-        triggerFlag(
-          'locations',
-          'sheriffs_station',
-          'player_needs_badge',
-          true
-        );
+        triggerFlag('locations', 'sheriffsStation', 'player_needs_badge', true);
         triggerFlag('locations', 'jail', 'first_go', true);
 
         passTime(180);

@@ -14,10 +14,10 @@ import { scenes } from '../../scenes';
 export const hospital = createLocation(
   'hospital',
   'Old Growth Memorial',
-  ['morgue', 'municipal_district'],
+  ['morgue', '_municipalDistrict'],
   {},
   {
-    municipal_district:
+    _municipalDistrict:
       'Automatic sliding doors enter into the hospital lobby.',
     morgue: 'The stairs lead up to the door back into the hospital.',
   },

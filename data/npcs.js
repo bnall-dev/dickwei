@@ -30,6 +30,10 @@ import { lawyer } from './npcs/lawyer';
 import { mailman } from './npcs/mailman';
 import { homeless } from './npcs/homeless';
 import { concierge } from './npcs/concierge';
+import { wrestler } from './npcs/wrestler';
+import { welder } from './npcs/welder';
+import { otaku } from './npcs/otaku';
+import { fortuneTeller } from './npcs/fortuneTeller';
 
 import { old_woman } from './npcs/old_woman';
 
@@ -68,33 +72,113 @@ export function createNpc(
 
 export async function npcDataInit() {
   return {
-    sheriff: sheriff,
-    drew: drew,
+    gwen,
+    sabra,
+    rikki,
+    breezy,
+    heather,
+    monica,
+    ghost,
 
-    gwen: gwen,
-    sabra: sabra,
-    rikki: rikki,
-    breezy: breezy,
-    heather: heather,
-    monica: monica,
-    ghost: ghost,
+    sheriff,
+    drew,
+    mayor,
+    doctor,
+    concierge,
+    waitress,
+    cook,
+    bartender,
+    mechanic,
+    priest,
+    principal,
+    teacher,
+    coach,
+    lawyer,
+    mailman,
+    fortuneTeller,
+    homeless,
+    wrestler,
+    welder,
+    otaku,
 
-    mayor: mayor,
-    doctor: doctor,
-    nurse: nurse,
-    waitress: waitress,
-    cook: cook,
-    bartender: bartender,
-    mechanic: mechanic,
-    priest: priest,
-    principal: principal,
-    teacher: teacher,
-    coach: coach,
-    lawyer: lawyer,
-    mailman: mailman,
-    homeless: homeless,
-    concierge: concierge,
-
+    nurse,
     old_woman: old_woman,
   };
 }
+
+/*
+
+import { createNpc } from '../npcs';
+import {
+  createInteraction,
+  createAction,
+  passTime,
+  setSpeaker,
+  createMessage,
+} from '../../functions/game';
+
+export const  = createNpc(
+  '',
+  '',
+  '',
+  '',
+  '',
+  { have_met: false },
+  '',
+  {
+    examine: createInteraction('Examine', [
+      createAction(
+        [createMessage('')],
+        () => true,
+        () => {}
+      ),
+    ]),
+    investigate: createInteraction('Investigate', [
+      createAction(
+        [createMessage('')],
+        () => true,
+        () => {}
+      ),
+    ]),
+    chat: createInteraction('Chat', [
+      createAction(
+        [createMessage('')],
+        () => true,
+        () => {}
+      ),
+    ]),
+  },
+  {
+    sunday: {
+      am: '',
+      pm: '',
+    },
+    monday: {
+      am: '',
+      pm: '',
+    },
+    tuesday: {
+      am: '',
+      pm: '',
+    },
+    wednesday: {
+      am: '',
+      pm: '',
+    },
+    thursday: {
+      am: '',
+      pm: '',
+    },
+    friday: {
+      am: '',
+      pm: '',
+    },
+    saturday: {
+      am: '',
+      pm: '',
+    },
+  }
+);
+
+
+*/

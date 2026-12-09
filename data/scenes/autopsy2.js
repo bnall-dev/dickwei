@@ -282,8 +282,8 @@ export const autopsy2 = [
       passTime(30);
 
       playerGetItem('purity_ring');
-      setNpcLocation('sheriff', 'town_hall');
-      setNpcLocation('drew', 'town_hall');
+      setNpcLocation('sheriff', 'townHall');
+      setNpcLocation('drew', 'townHall');
       addQuest('old_wounds');
     }
   ),
@@ -298,7 +298,7 @@ export const autopsy2 = [
     setNpcLocation('concierge', '');
     setNpcLocation('doctor', 'morgue');
     completeQuest('autopsy');
-    addQuest('town_hall_meeting');
+    addQuest('townHall_meeting');
     setMessage([{ text: window.getGame().locations.morgue.displayText }]);
   }),
 ];

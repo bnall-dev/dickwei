@@ -13,7 +13,7 @@ import {
 export const fountain = createObject(
   'fountain',
   'Fountain',
-  'municipal_district',
+  '_municipalDistrict',
   {},
   'A large fountain dominates the town square.',
   [
@@ -38,7 +38,7 @@ export const fountain = createObject(
         handleMsgUI('objects', 'fountain', 'use', 0);
         setMessageActive(false);
         setChoiceUIActive(true);
-        window.setGame(prev => ({
+        window.setGame((prev) => ({
           ...prev,
           interaction: [
             {
@@ -54,11 +54,12 @@ export const fountain = createObject(
                     setMessageActive(true), setChoiceUIActive(false);
                     setMessage([
                       {
-                        text: `You toss $${window.getGame().player.cents *
-                          0.01} in change and wish for something magnificent!`,
+                        text: `You toss $${
+                          window.getGame().player.cents * 0.01
+                        } in change and wish for something magnificent!`,
                       },
                     ]);
-                    window.setGame(prev => ({
+                    window.setGame((prev) => ({
                       ...prev,
                       interaction: [
                         window.getGame().currentObj.interactions.examine,

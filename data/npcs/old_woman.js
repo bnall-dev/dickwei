@@ -11,7 +11,7 @@ export const old_woman = createNpc(
   'old_woman',
   'Old Woman',
   'Old Woman',
-  'municipal_district',
+  '_municipalDistrict',
   '',
   { have_met: false },
   'An old woman putters down the sidewalk.',
@@ -48,8 +48,7 @@ export const old_woman = createNpc(
       createAction(
         [
           {
-            text:
-              '"You really shouldn\'t smoke, dear. It will rob you of your looks!"',
+            text: '"You really shouldn\'t smoke, dear. It will rob you of your looks!"',
             func: () => {
               setSpeaker('');
             },
@@ -66,32 +65,32 @@ export const old_woman = createNpc(
   },
   {
     sunday: {
-      am: 'municipal_district',
-      pm: 'municipal_district',
+      am: '_municipalDistrict',
+      pm: '_municipalDistrict',
     },
     monday: {
-      am: 'municipal_district',
-      pm: 'municipal_district',
+      am: '_municipalDistrict',
+      pm: '_municipalDistrict',
     },
     tuesday: {
-      am: 'municipal_district',
-      pm: 'municipal_district',
+      am: '_municipalDistrict',
+      pm: '_municipalDistrict',
     },
     wednesday: {
-      am: 'municipal_district',
-      pm: 'municipal_district',
+      am: '_municipalDistrict',
+      pm: '_municipalDistrict',
     },
     thursday: {
-      am: 'municipal_district',
-      pm: 'municipal_district',
+      am: '_municipalDistrict',
+      pm: '_municipalDistrict',
     },
     friday: {
-      am: 'municipal_district',
-      pm: 'municipal_district',
+      am: '_municipalDistrict',
+      pm: '_municipalDistrict',
     },
     saturday: {
-      am: 'municipal_district',
-      pm: 'municipal_district',
+      am: '_municipalDistrict',
+      pm: '_municipalDistrict',
     },
   }
 );

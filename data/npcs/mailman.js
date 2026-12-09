@@ -70,11 +70,11 @@ export const mailman = createNpc(
       pm: '',
     },
     monday: {
-      am: 'municipal_district',
+      am: '_municipalDistrict',
       pm: '',
     },
     tuesday: {
-      am: 'residential_district',
+      am: '_residentialDistrict',
       pm: '',
     },
     wednesday: {
@@ -82,15 +82,15 @@ export const mailman = createNpc(
       pm: '',
     },
     thursday: {
-      am: 'industrial_district',
+      am: '_industrialDistrict',
       pm: '',
     },
     friday: {
-      am: 'municipal_district',
+      am: '_municipalDistrict',
       pm: '',
     },
     saturday: {
-      am: 'residential_district',
+      am: '_residentialDistrict',
       pm: '',
     },
   }

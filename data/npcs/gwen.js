@@ -19,8 +19,7 @@ export const gwen = createNpc(
       createAction(
         [
           {
-            text:
-              'Her hair is a bright pink bob. She is wearing a purple cardigan over a white blouse with a red bow tie.',
+            text: 'Her hair is a bright pink bob. She is wearing a purple cardigan over a white blouse with a red bow tie.',
           },
         ],
         () => {
@@ -37,8 +36,7 @@ export const gwen = createNpc(
             text: 'Dick: "Excuse me..."',
           },
           {
-            text:
-              "The girl seems extremely absorbed in her work and doesn't seem to even register your presence. Perhaps now isn't the time...",
+            text: "The girl seems extremely absorbed in her work and doesn't seem to even register your presence. Perhaps now isn't the time...",
           },
         ],
         () => {
@@ -70,27 +68,27 @@ export const gwen = createNpc(
       pm: 'gwens_house',
     },
     monday: {
-      am: 'high_school',
+      am: 'highSchool',
       pm: 'gwens_house',
     },
     tuesday: {
-      am: 'high_school',
+      am: 'highSchool',
       pm: 'gwens_house',
     },
     wednesday: {
-      am: 'high_school',
+      am: 'highSchool',
       pm: 'gwens_house',
     },
     thursday: {
-      am: 'high_school',
+      am: 'highSchool',
       pm: 'gwens_house',
     },
     friday: {
-      am: 'high_school',
+      am: 'highSchool',
       pm: 'gwens_house',
     },
     saturday: {
-      am: 'town_hall',
+      am: 'townHall',
       pm: 'gwens_house',
     },
   }

@@ -7,10 +7,10 @@ import {
   passTime,
   createMessage,
 } from '../../functions/game';
-import { jail_no_badge } from './jail_no_badge';
-import { jail_has_badge } from './jail_has_badge';
+import { jail_noBadge } from './jail_noBadge';
+import { jail_haveBadge } from './jail_haveBadge';
 
-export const jail_first_go = [
+export const jail_firstGo = [
   createMessage(
     'As you reach for the knob, the door swings open, a man rushes out, colliding with you and sending his coffee splashing onto himself.',
     () => {
@@ -53,8 +53,8 @@ export const jail_first_go = [
       passTime(10);
       setMessage(
         window.getGame().player.inventory.includes('player_badge')
-          ? jail_has_badge
-          : jail_no_badge
+          ? jail_haveBadge
+          : jail_noBadge
       );
     }
   ),

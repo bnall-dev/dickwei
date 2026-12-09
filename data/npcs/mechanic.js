@@ -58,32 +58,32 @@ export const mechanic = createNpc(
   },
   {
     sunday: {
-      am: 'gas_station',
-      pm: 'gas_station',
+      am: 'gasStation',
+      pm: 'gasStation',
     },
     monday: {
-      am: 'gas_station',
-      pm: 'gas_station',
+      am: 'gasStation',
+      pm: 'gasStation',
     },
     tuesday: {
-      am: 'gas_station',
-      pm: 'gas_station',
+      am: 'gasStation',
+      pm: 'gasStation',
     },
     wednesday: {
-      am: 'gas_station',
-      pm: 'gas_station',
+      am: 'gasStation',
+      pm: 'gasStation',
     },
     thursday: {
-      am: 'gas_station',
-      pm: 'gas_station',
+      am: 'gasStation',
+      pm: 'gasStation',
     },
     friday: {
-      am: 'gas_station',
-      pm: 'gas_station',
+      am: 'gasStation',
+      pm: 'gasStation',
     },
     saturday: {
-      am: 'gas_station',
-      pm: 'gas_station',
+      am: 'gasStation',
+      pm: 'gasStation',
     },
   }
 );

@@ -9,30 +9,33 @@ import {
   setInteractionUIActive,
   setToolsUIActive,
 } from '../../../functions/game';
+import { suburban_neighborhood } from './suburban_neighborhood';
 
-export const residential_district = createLocation(
-  'residential_district',
+export const _residentialDistrict = createLocation(
+  '_residentialDistrict',
   'Residential District',
   [
-    'high_school',
+    'highSchool',
     'diner',
-    'gas_station',
+    'gasStation',
     'church',
     'suburban_neighborhood',
-    'municipal_district',
+    '_municipalDistrict',
     'downtown',
   ],
   {
     road_blocked: true,
   },
   {
-    downtown: 'The road leads Wast, toward the Residential District.',
-    municipal_district: 'The road leads South to the Residential District.',
-    high_school: 'The campus gate exits back into the Residential District.',
+    downtown: 'The road leads West, toward the Residential District.',
+    _municipalDistrict: 'The road leads South to the Residential District.',
+    highSchool: 'The campus gate exits back into the Residential District.',
     diner: 'The front door leads back outside into the Residential District.',
     church: 'The front door leads back outside into the Residential District.',
-    gas_station:
+    gasStation:
       'The front door leads back outside into the Residential District.',
+    suburban_neighborhood:
+      'The road into the neighborhood exits back out into the Residential District.',
   },
   'You are in the Residential District.',
   [
@@ -42,7 +45,7 @@ export const residential_district = createLocation(
           text: '',
         },
       ],
-      () => window.getGame().locations.residential_district.flags.road_blocked,
+      () => window.getGame().locations._residentialDistrict.flags.road_blocked,
       () => {
         passTime(60);
         setMessageActive(true);
@@ -59,8 +62,8 @@ export const residential_district = createLocation(
       () => true,
       () => {
         handleMsgUI();
-        setPlayerLocation('residential_district');
-        setBackgroundImg('residential_district');
+        setPlayerLocation('_residentialDistrict');
+        setBackgroundImg('_residentialDistrict');
         passTime(300);
       }
     ),

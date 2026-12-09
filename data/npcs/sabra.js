@@ -61,23 +61,23 @@ export const sabra = createNpc(
       pm: 'church',
     },
     monday: {
-      am: 'high_school',
+      am: 'highSchool',
       pm: 'sabra_house',
     },
     tuesday: {
-      am: 'high_school',
+      am: 'highSchool',
       pm: 'sabra_house',
     },
     wednesday: {
-      am: 'high_school',
+      am: 'highSchool',
       pm: 'sabra_house',
     },
     thursday: {
-      am: 'high_school',
+      am: 'highSchool',
       pm: 'sabra_house',
     },
     friday: {
-      am: 'high_school',
+      am: 'highSchool',
       pm: 'sabra_house',
     },
     saturday: {

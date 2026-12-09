@@ -11,28 +11,27 @@ import {
 
 import { scenes } from '../../scenes';
 
-export const town_hall = createLocation(
-  'town_hall',
+export const townHall = createLocation(
+  'townHall',
   'Town Hall',
-  ['mayors_office', 'municipal_district'],
+  ['mayorsOffice', '_municipalDistrict'],
   {},
   {
-    municipal_district: 'You see the Town Hall in the center of the district.',
-    mayors_office: 'The office door exits back into the Town Hall.',
+    _municipalDistrict: 'You see the Town Hall in the center of the district.',
+    mayorsOffice: 'The office door exits back into the Town Hall.',
   },
   'You are in the Town Hall.',
   [
     createAction(
-      scenes.town_hall_meeting,
+      scenes.townHall_meeting,
       () =>
-        window.getGame().quests.town_hall_meeting.subquests.hotel_checkin
+        window.getGame().quests.townHall_meeting.subquests.hotel_checkin
           .complete
     ),
     createAction(
       [
         {
-          text:
-            "The door is locked. The town hall doesn't appear to be open on Sundays.",
+          text: "The door is locked. The town hall doesn't appear to be open on Sundays.",
         },
       ],
       () => window.getGame().day % 7 == 1,
@@ -53,8 +52,8 @@ export const town_hall = createLocation(
       () => {
         handleMsgUI();
 
-        setPlayerLocation('town_hall');
-        setBackgroundImg('town_hall');
+        setPlayerLocation('townHall');
+        setBackgroundImg('townHall');
         passTime(180);
       }
     ),

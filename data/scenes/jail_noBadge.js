@@ -9,7 +9,7 @@ import {
   createMessage,
 } from '../../functions/game';
 
-export const jail_no_badge = [
+export const jail_noBadge = [
   createMessage('... Nothing!?'),
   createMessage(
     "You see your empty hand held out limply in the reflection in the deputy's sunglasses. His expression doesn't change but you feel a rise in tension.",

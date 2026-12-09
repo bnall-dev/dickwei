@@ -19,7 +19,7 @@ export function townHallTakeQuestions(arr) {
     } else {
       setChoiceUIActive(false);
       setMessageActive(true);
-      setMessage(scenes.town_hall_meeting2);
+      setMessage(scenes.townHall_meeting2);
       // All three examined. Continue the scene here.
     }
   }
@@ -30,16 +30,14 @@ export function townHallTakeQuestions(arr) {
   var npcActions = npcOptionsRemaining.map((npc, i) => {
     return createInteraction(npc, [
       createAction(
-        [createMessage('question/answer',
-          ()=>{
-             arr.push(npc)
-             continueExamination()
-          }
-        )],
+        [
+          createMessage('question/answer', () => {
+            arr.push(npc);
+            continueExamination();
+          }),
+        ],
         () => true,
-        () => {
-
-        }
+        () => {}
       ),
     ]);
   });

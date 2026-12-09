@@ -69,23 +69,23 @@ export const mayor = createNpc(
       pm: 'mayors_house',
     },
     monday: {
-      am: 'mayors_office',
+      am: 'mayorsOffice',
       pm: 'mayors_house',
     },
     tuesday: {
-      am: 'mayors_office',
+      am: 'mayorsOffice',
       pm: 'mayors_house',
     },
     wednesday: {
-      am: 'mayors_office',
+      am: 'mayorsOffice',
       pm: 'mayors_house',
     },
     thursday: {
-      am: 'mayors_office',
+      am: 'mayorsOffice',
       pm: 'mayors_house',
     },
     friday: {
-      am: 'mayors_office',
+      am: 'mayorsOffice',
       pm: 'mayors_house',
     },
     saturday: {

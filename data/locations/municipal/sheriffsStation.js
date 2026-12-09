@@ -11,25 +11,25 @@ import {
 
 import { scenes } from '../../scenes';
 
-export const sheriffs_station = createLocation(
-  'sheriffs_station',
+export const sheriffsStation = createLocation(
+  'sheriffsStation',
   "Sheriff's Station",
-  ['jail', 'municipal_district'],
+  ['jail', '_municipalDistrict'],
   { player_needs_badge: false },
   {
-    municipal_district: "You see the Sheriff's Station.",
+    _municipalDistrict: "You see the Sheriff's Station.",
     jail: "The secure door leads back into the Sheriff's Station.",
   },
   "You stand in the Sheriff's Station. Several hunting and fishing trophies decorate the walls.",
   [
     createAction(
-      scenes.sheriff_station_have_badge,
+      scenes.sheriffStation_haveBadge,
       () =>
-        window.getGame().locations.sheriffs_station.flags.player_needs_badge ==
+        window.getGame().locations.sheriffsStation.flags.player_needs_badge ==
           true && window.getGame().player.inventory.includes('player_badge'),
       () => {
-        setPlayerLocation('sheriffs_station');
-        setBackgroundImg('sheriffs_station');
+        setPlayerLocation('sheriffsStation');
+        setBackgroundImg('sheriffsStation');
         setInteractionUIActive(false);
         setToolsUIActive(false);
         setMessageActive(true);
@@ -45,8 +45,8 @@ export const sheriffs_station = createLocation(
       () => true,
       () => {
         handleMsgUI();
-        setPlayerLocation('sheriffs_station');
-        setBackgroundImg('sheriffs_station');
+        setPlayerLocation('sheriffsStation');
+        setBackgroundImg('sheriffsStation');
         passTime(180);
       }
     ),

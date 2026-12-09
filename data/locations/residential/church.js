@@ -13,10 +13,10 @@ import {
 export const church = createLocation(
   'church',
   'Church',
-  ['residential_district'],
+  ['_residentialDistrict'],
   {},
   {
-    residential_district:
+    _residentialDistrict:
       'To the South, you can see the steeple of the Church above the trees.',
   },
   'You are in the Church.',

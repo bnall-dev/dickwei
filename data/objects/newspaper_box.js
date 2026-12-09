@@ -17,7 +17,7 @@ import {
 export const newspaper_box = createObject(
   'newspaper_box',
   'Newspaper Box',
-  'municipal_district',
+  '_municipalDistrict',
   {},
   'A coin operated metal box displays the front page of the Good Times Daily.',
   [
@@ -80,7 +80,7 @@ export const newspaper_box = createObject(
       [createMessage('A paper costs $0.50.')],
       () => window.getGame().player.cents >= 50,
       () => {
-        window.setGame(prev => ({
+        window.setGame((prev) => ({
           ...prev,
           interaction: [
             createInteraction('Buy Newspaper', [
@@ -93,7 +93,7 @@ export const newspaper_box = createObject(
                     }
                   ),
                   createMessage('*Document Obtained*', () => {
-                    window.setGame(prev => ({
+                    window.setGame((prev) => ({
                       ...prev,
                       interaction: [
                         window.getGame().currentObj.interactions.examine,

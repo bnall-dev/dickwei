@@ -10,13 +10,13 @@ import {
   setToolsUIActive,
 } from '../../../functions/game';
 
-export const high_school = createLocation(
-  'high_school',
+export const highSchool = createLocation(
+  'highSchool',
   'Goodwood High',
-  ['residential_district'],
+  ['_residentialDistrict'],
   {},
   {
-    residential_district:
+    _residentialDistrict:
       'Beyond the campus gates are several buildings and sports facilities.',
   },
   'You stand on campus at GoodWood High School.',
@@ -24,8 +24,7 @@ export const high_school = createLocation(
     createAction(
       [
         {
-          text:
-            "The front door is locked. The school doesn't appear to be open on Sundays.",
+          text: "The front door is locked. The school doesn't appear to be open on Sundays.",
         },
       ],
       () => window.getGame().day % 7 == 1,
@@ -45,8 +44,8 @@ export const high_school = createLocation(
       () => true,
       () => {
         handleMsgUI();
-        setPlayerLocation('high_school');
-        setBackgroundImg('high_school');
+        setPlayerLocation('highSchool');
+        setBackgroundImg('highSchool');
         passTime(180);
       }
     ),

@@ -10,7 +10,7 @@ import {
 
 import { meeting_sheriff } from './meeting_sheriff';
 
-export const jail_has_badge = [
+export const jail_haveBadge = [
   createMessage('Your badge!', () => {
     setNpcImg('player');
     setSpeaker('player');
