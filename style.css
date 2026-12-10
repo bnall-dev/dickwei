@@ -861,3 +861,23 @@ button.dossier-alert {
     transform: translate(calc(var(--drift) * 0.3), 1000px);
   }
 }
+
+.Cig {
+  transform-origin: top right;
+  animation: cigTip 0.35s ease-in-out;
+}
+
+@keyframes cigTip {
+  0% {
+    transform: rotate(0deg);
+  }
+  30% {
+    transform: rotate(-4deg) translateY(1px);
+  }
+  65% {
+    transform: rotate(1deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}

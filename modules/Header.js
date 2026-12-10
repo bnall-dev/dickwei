@@ -51,7 +51,7 @@ function Header({ ashWidth }) {
         {dayOfWeek} {window.getGame().dayTime == 'am' ? 'Daytime' : 'Evening'}
       </h6>
 
-      <div>
+      <div className="Cig" key={ashfallCount}>
         <div style={cigStyle}>
           <div className="cigAshFall" style={{ width: `${ashWidth}px` }}>
             <div className="CigAsh" key={ashfallCount}>
