@@ -2,7 +2,7 @@ import React from 'react';
 
 const { useState, useEffect } = React;
 
-function Header({ ashWidth, lightCount }) {
+function Header({ ashWidth, lightCount, cigButtFlying }) {
   const [ashfallCount, setAshfallCount] = useState(0);
 
   useEffect(() => {
@@ -40,16 +40,14 @@ function Header({ ashWidth, lightCount }) {
 
   return (
     <div
-      style={{
-        visibility:
-          window.getGame().headerActive == true ? 'visible' : 'hidden',
-      }}
       className="Header"
+      style={{
+        visibility: window.getGame().headerActive ? 'visible' : 'hidden',
+      }}
     >
       <h6>
         {dayOfWeek} {window.getGame().dayTime == 'am' ? 'Daytime' : 'Evening'}
       </h6>
-
       <div className="CigStage">
         {/* Lighter flame: only restarts when lightCount changes */}
         {lightCount > 0 && (
@@ -57,9 +55,21 @@ function Header({ ashWidth, lightCount }) {
             <div className="CigLightFlame" />
           </div>
         )}
-
+        {cigButtFlying && (
+          <div className="CigButt">
+            <div className="CigButtEmber" />
+            <div className="CigButtPaper" />
+            <div className="CigButtFilter" />
+          </div>
+        )}
         {/* Cigarette: restarts when ashfallCount changes */}
-        <div className="Cig" key={ashfallCount}>
+        <div
+          className="Cig"
+          key={ashfallCount}
+          style={{
+            visibility: cigButtFlying ? 'hidden' : undefined,
+          }}
+        >
           <div style={cigStyle}>
             <div className="cigAshFall" style={{ width: `${ashWidth}px` }}>
               <div className="CigAsh" key={ashfallCount}>
@@ -87,7 +97,6 @@ function Header({ ashWidth, lightCount }) {
           </div>
         </div>
       </div>
-
       <h6>Day {window.getGame().day}</h6>
     </div>
   );

@@ -937,3 +937,67 @@ button.dossier-alert {
     transform: scale(1.1, 0.9) rotate(3deg);
   }
 }
+
+
+.CigStage {
+  position: relative;
+  overflow: visible;
+}.CigButt {
+  position: absolute;
+  left: 35px;
+  top: 0;
+  width: 25px;
+  height: 5px;
+  display: flex;
+  transform-origin: center;
+  animation: cigButtFly 800ms ease-in forwards;
+  z-index: 10;
+  pointer-events: none;
+  transform-origin: bottom left;
+}
+
+.CigButtEmber {
+  flex: 0 0 3px;
+  height: 5px;
+  background: #ff6a00;
+  box-shadow: 0 0 4px 2px #ff6a00;
+}
+
+.CigButtPaper {
+  flex: 0 0 2px;
+  height: 5px;
+  background: white;
+}
+
+.CigButtFilter {
+  flex: 0 0 20px;
+  height: 5px;
+  background: #c77b32;
+  background-image: repeating-linear-gradient(
+    90deg,
+    transparent 0px,
+    transparent 2px,
+    rgba(80, 35, 0, 0.5) 2px,
+    rgba(80, 35, 0, 0.5) 3px
+  );
+}
+
+@keyframes cigButtFly {
+  0% {
+    transform: translate(0, 0) rotate(0deg);
+    opacity: 1;
+  }
+
+  25% {
+    transform: translate(-50px, 30px) rotate(-360deg);
+  }
+
+  55% {
+    transform: translate(-150px, 500px) rotate(-900deg);
+  }
+
+  100% {
+    transform: translate(-350px, 1000px) rotate(-1800deg);
+    opacity: 1;
+  }
+}

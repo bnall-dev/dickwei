@@ -31,6 +31,8 @@ function App() {
   const [loadingError, setLoadingError] = useState('');
   const [showStartMenu, setShowStartMenu] = useState(false);
   const [fadeStage, setFadeStage] = useState('');
+  const [cigButtFlying, setCigButtFlying] = useState(false);
+  const cigTransitionRef = useRef(false);
 
   const gameRef = useRef(null);
 
@@ -153,7 +155,18 @@ function App() {
 
     if (game.player.currentCig <= 0) {
       if (game.player.cigs > 0) {
-        lightCig(setAshWidth, setLightCount);
+        if (cigTransitionRef.current) return;
+
+        cigTransitionRef.current = true;
+        setCigButtFlying(true);
+
+        const timeout = setTimeout(() => {
+          lightCig(setAshWidth, setLightCount);
+          setCigButtFlying(false);
+          cigTransitionRef.current = false;
+        }, 850);
+
+        return () => clearTimeout(timeout);
       } else {
         endDay();
       }
@@ -246,7 +259,11 @@ function App() {
 
   const gameInterface = (
     <div className="app">
-      <Header ashWidth={ashWidth} lightCount={lightCount} />
+      <Header
+        ashWidth={ashWidth}
+        lightCount={lightCount}
+        cigButtFlying={cigButtFlying}
+      />
       <TextDisplay />
 
       <DevUI />
