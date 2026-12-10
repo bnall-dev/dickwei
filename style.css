@@ -79,7 +79,7 @@ h6 {
   flex-direction: column;
   align-items: center;
   justify-content: flex-start;
-  height: 35vh;
+  height: 40vh;
   margin: 0 16px 16px;
   padding: 16px;
   border: 2px solid white;
@@ -113,7 +113,7 @@ h6 {
 
 .TextDisplay p:first-of-type {
   position: absolute;
-  top: -17.5px;
+  top: -17px;
   width: fit-content;
   padding: 3px 20px 2px 16px;
   border-radius: 0 8px 0 0;
@@ -159,36 +159,104 @@ button:active {
 /* ==============================
    Interaction UI
 ============================== */
+/* ==============================
+   Interaction UI
+============================== */
 
 .InteractionUI {
   display: flex;
+  flex: 1;
+  flex-direction: row;
+  gap: 8px;
+  height: 100%;
+  min-height: 0;
   margin: 0 16px;
-  padding: 12px;
+  padding: 0 12px;
   border: 2px solid white;
+  overflow: hidden;
 }
 
-.InteractionUI ul {
+/* Individual columns */
+
+.InteractionColumn {
   display: flex;
-  flex: 1;
+  flex: 1 1 0;
+  flex-direction: column;
+  align-items: stretch;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* Scroll arrows */
+
+.ScrollArrow {
+  display: flex;
+  flex: 0 0 1.5em;
+  align-items: center;
+  justify-content: center;
+  height: 1.5em;
+  color: white;
+  font-size: 10px;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  padding: 0;
+  margin: 0;
+}
+
+.ScrollArrow.visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Scrollable button lists */
+
+.InteractionUI .InteractionList {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  align-items: stretch;
+  min-width: 0;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+}
+
+.InteractionUI .InteractionList::-webkit-scrollbar {
+  display: none;
+}
+
+/* List items */
+
+.InteractionUI li {
+  display: flex;
+  flex: 0 0 auto;
   flex-direction: column;
   align-items: stretch;
 }
 
-.InteractionUI h4 {
-  display: none;
-  text-align: center;
-}
-
-.InteractionUI li {
-  display: flex;
-  flex-direction: column;
-}
+/* Buttons */
 
 .InteractionUI button {
   height: 3em;
   margin: 4px;
   padding: 4px;
   font-size: 10px;
+}
+
+.NpcButton {
+  border-color: red;
+}
+
+.ObjectButton {
+  border-color: green;
+}
+
+.LocationButton {
+  border-color: blue;
 }
 
 /* ==============================
@@ -668,7 +736,7 @@ details[open] > summary::before {
 }
 button.dossier-alert {
   outline: 1px dotted #ffd700;
-  outline-offset: 1px;
+  outline-offset: 2px;
   animation: dossierAlertBlink 0.8s steps(1, end) infinite !important;
 }
 
