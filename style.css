@@ -4,6 +4,8 @@
    Global
 ============================== */
 
+
+
 html,
 body,
 #root {
@@ -13,6 +15,8 @@ body,
   padding: 0;
   overflow: hidden;
   background-color: black;
+  touch-action: pan-x pan-y;
+
 }
 
 #root {
@@ -75,7 +79,7 @@ h6 {
 .TextDisplay {
   position: relative;
   display: flex;
-  flex: 0 0 30vh;
+  flex: 0 0 40vh;
   flex-direction: column;
   align-items: center;
   justify-content: flex-start;
@@ -196,6 +200,7 @@ button:active {
   height: 16px;
   align-items: center;
   justify-content: center;
+transform: scale(3, 0.5);
 
   color: white;
   font-size: 10px;
@@ -411,6 +416,15 @@ background:
   background: yellow;
   box-shadow: -1px 0 3px yellow;
   animation: cigGlow 2s ease-in-out;
+}
+
+.cigAshFall {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 1%;
+  background: black;
+  pointer-events: none;
 }
 
 @keyframes cigGlow {
@@ -800,4 +814,14 @@ button.dossier-alert {
   50%, 100% {
     outline-color: transparent;
   }
+}
+
+
+.cigAshFall {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  background: black;
+  pointer-events: none;
 }

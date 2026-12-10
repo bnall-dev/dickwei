@@ -31,6 +31,8 @@ function App() {
   const [loadingError, setLoadingError] = useState('');
   const [showStartMenu, setShowStartMenu] = useState(false);
   const [fadeStage, setFadeStage] = useState('');
+  
+  
 
   const gameRef = useRef(null);
 
@@ -219,10 +221,38 @@ function App() {
   const transitionOverlay = fadeStage !== '' && (
     <div className={`ScreenFade ${fadeStage}`} onAnimationEnd={handleFadeEnd} />
   );
+  
+  const [ashWidth, setAshWidth] = useState(0);
+
+
+
+  
+  useEffect(() => {
+    if (!game || !game.player) return;
+    
+    const currentCig = game.player.currentCig;
+    const revealedWidth = 40 - (currentCig / 1440) * 40;
+    
+    // Reset ash when a new cigarette is lit
+    if (currentCig >= 1440) {
+      setAshWidth(0);
+      return;
+    }
+    
+    // 15% chance of ash increasing
+    if (true) {
+      setAshWidth(prev => {
+        const increase = Math.random() * 3 + 1;
+        return Math.min(prev + increase, revealedWidth - 2);
+      });
+    }
+  }, [game && game.player && game.player.currentCig]);
+  
 
   const gameInterface = (
     <div className="app">
-      <Header />
+      
+      <Header ashWidth = {ashWidth}/>
       <TextDisplay />
 
       <DevUI />
@@ -263,6 +293,7 @@ function App() {
             </div>
           ) : isGameReady && isUIWarmed ? (
             <button onClick={handleStart}>START</button>
+            
           ) : (
             <p>LOADING...</p>
           )}
@@ -289,6 +320,7 @@ function App() {
                 }
           }
         >
+          
           {gameInterface}
         </div>
       )}

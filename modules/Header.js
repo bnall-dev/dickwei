@@ -1,7 +1,9 @@
 import React from 'react';
 import ReactDOM from 'react-dom';
 
-function Header() {
+
+
+function Header({ashWidth}) {
   const dayOfWeek = Object.values(window.getGame().weekDays).find(
     (d) => d.day == window.getGame().day % 7
   ).abbrev;
@@ -42,6 +44,7 @@ function Header() {
       </h6>
       <div>
         <div style={cigStyle}>
+       <div className = "cigAshFall" style = {{ width: `${ashWidth}px` } } />
           <div style={cigRemainingStyle}>
             <div
               className="CigFlame"
