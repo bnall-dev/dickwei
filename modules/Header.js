@@ -3,7 +3,7 @@ import ReactDOM from 'react-dom';
 
 function Header() {
   const dayOfWeek = Object.values(window.getGame().weekDays).find(
-    d => d.day == window.getGame().day % 7
+    (d) => d.day == window.getGame().day % 7
   ).abbrev;
 
   const cigStyle = {
@@ -18,6 +18,7 @@ function Header() {
   const cigRemainingStyle = {
     backgroundColor: 'white',
     height: '5px',
+    transition: 'width 2s linear',
     width: ((window.getGame().player.currentCig / 1440) * 40).toString() + 'px',
 
     display: 'flex',
@@ -42,7 +43,10 @@ function Header() {
       <div>
         <div style={cigStyle}>
           <div style={cigRemainingStyle}>
-            <div className="CigFlame" />
+            <div
+              className="CigFlame"
+              key={window.getGame().player.currentCig}
+            />
           </div>
           <div style={cigFilterStyle} />
         </div>

@@ -192,8 +192,8 @@ button:active {
 
 .ScrollArrow {
   display: flex;
-  flex: 0 0 14px;
-  height: 14px;
+  flex: 0 0 16px;
+  height: 16px;
   align-items: center;
   justify-content: center;
 
@@ -222,8 +222,8 @@ button:active {
   min-height: 0;
   max-height: 146px;
 background:
-      repeating-linear-gradient(0deg, rgb(0,0,0) 0px, rgb(0,0,0) 4px, rgb(25,25,25) 4px, rgb(25,25,25) 5px);
-  border-radius: 15.5px;
+      repeating-linear-gradient(0deg, rgb(0,0,0) 0px, rgb(0,0,0) 4px, rgb(30,30,30) 4px, rgb(30,30,30) 6px);
+  border-radius: 10px;
   overflow-x: hidden;
   overflow-y: auto;
   overscroll-behavior: contain;
@@ -249,7 +249,7 @@ background:
 }
 
 .InteractionUI button {
-   border-radius: 20px;
+   border-radius: 10px;
   height: 32px;
 
   padding: 4px;
@@ -410,6 +410,22 @@ background:
   height: 5px;
   background: yellow;
   box-shadow: -1px 0 3px yellow;
+  animation: cigGlow 2s ease-in-out;
+}
+
+@keyframes cigGlow {
+  0% {
+    box-shadow: -1px 0 3px yellow;
+    filter: brightness(1);
+  }
+  30% {
+    box-shadow: -1px 0 10px 3px yellow;
+    filter: brightness(2);
+  }
+  100% {
+    box-shadow: -1px 0 3px yellow;
+    filter: brightness(1);
+  }
 }
 
 .DevButton {
@@ -773,7 +789,7 @@ details[open] > summary::before {
 button.dossier-alert {
   outline: 1px dotted #ffd700;
   outline-offset: 2px;
-  animation: dossierAlertBlink 0.8s steps(1, end) infinite !important;
+  animation: dossierAlertBlink 0.8s  steps(1, end)  infinite  !important;
 }
 
 @keyframes dossierAlertBlink {
