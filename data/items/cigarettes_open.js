@@ -35,6 +35,15 @@ export const cigarettes_open = createItem(
         [
           {
             text: 'You stand around for a while and smoke an entire cigarette before moving on.',
+            func: ()=>{
+                      window.setGame((prev) => ({
+          ...prev,
+          player: {
+            ...prev.player,
+            currentCig: 0,
+          },
+        }));
+            }
           },
         ],
         () => true,
@@ -44,9 +53,16 @@ export const cigarettes_open = createItem(
             player: {
               ...prev.player,
               cigs: prev.player.cigs - 1,
-              currentCig: 1,
+              currentCig: 1
             },
           }));
+          
+          
+        
+
+
+
+
         }
       ),
     ]),
