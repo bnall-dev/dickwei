@@ -419,10 +419,10 @@ background:
 }
 
 .cigAshFall {
-  position: absolute;
-  left: 0;
-  top: 0;
-  height: 1%;
+
+position: absolute;
+left: 0;
+  height: 5px;
   background: black;
   pointer-events: none;
 }
@@ -817,11 +817,47 @@ button.dossier-alert {
 }
 
 
-.cigAshFall {
-  position: absolute;
+.CigAsh {
+  position: relative;
+  top: 5px;
   left: 0;
-  top: 0;
-  height: 100%;
-  background: black;
+  width: 2px;
+  height: 1px;
   pointer-events: none;
+  z-index: 1;
+  justify-self: flex-end;
+}
+.CigAsh span {
+  position: absolute;
+  width: 2px;
+  height: 1px;
+  background: dimgrey;
+  opacity: 0;
+
+}
+
+.CigAsh span:nth-child(1) { --drift: -12px; }
+.CigAsh span:nth-child(2) { --drift: -70px; }
+.CigAsh span:nth-child(3) { --drift: -50px; }
+.CigAsh span:nth-child(4) { --drift: -15px; }
+.CigAsh span:nth-child(5) { --drift: -90px; }
+
+@keyframes ashFall {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0);
+  }
+  10% {
+    opacity: 1;
+  }
+  40% {
+    transform: translate(calc(var(--drift) * 0.7), 250px);
+  }
+  70% {
+    transform: translate(var(--drift), 500px);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(var(--drift) * 0.3), 1000px);
+  }
 }

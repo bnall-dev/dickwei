@@ -34,6 +34,8 @@ import { wrestler } from './npcs/wrestler';
 import { welder } from './npcs/welder';
 import { otaku } from './npcs/otaku';
 import { fortuneTeller } from './npcs/fortuneTeller';
+import { journalist } from './npcs/journalist';
+import { bouncer } from './npcs/bouncer';
 
 import { old_woman } from './npcs/old_woman';
 
@@ -100,6 +102,8 @@ export async function npcDataInit() {
     wrestler,
     welder,
     otaku,
+    journalist,
+    bouncer,
 
     nurse,
     old_woman: old_woman,

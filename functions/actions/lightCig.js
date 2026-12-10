@@ -1,10 +1,10 @@
-export function lightCig() {
+export function lightCig(setAshWidth) {
   var newText = ' You light up a cigarette.';
   if (window.getGame().player.cigs == 1) {
     newText +=
       " It's your last one! You'll have to take a break and get more if you run out.";
   }
-  window.setGame(prev => ({
+  window.setGame((prev) => ({
     ...prev,
     player: {
       ...prev.player,
@@ -14,4 +14,5 @@ export function lightCig() {
 
     displayText: prev.displayText + newText,
   }));
+  setAshWidth(0);
 }

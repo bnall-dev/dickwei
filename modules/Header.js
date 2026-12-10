@@ -1,14 +1,22 @@
 import React from 'react';
 import ReactDOM from 'react-dom';
 
+const { useState, useEffect, useRef } = React;
 
+import { passTime } from '../functions/game';
+function Header({ ashWidth }) {
+  const [ashfallCount, setAshfallCount] = useState(0);
 
-function Header({ashWidth}) {
+  useEffect(() => {
+    setAshfallCount((prev) => prev + 1);
+  }, [ashWidth]);
+
   const dayOfWeek = Object.values(window.getGame().weekDays).find(
     (d) => d.day == window.getGame().day % 7
   ).abbrev;
 
   const cigStyle = {
+    position: 'relative',
     height: '5px',
     width: '60px',
     display: 'flex',
@@ -42,9 +50,48 @@ function Header({ashWidth}) {
       <h6>
         {dayOfWeek} {window.getGame().dayTime == 'am' ? 'Daytime' : 'Evening'}
       </h6>
+
       <div>
         <div style={cigStyle}>
-       <div className = "cigAshFall" style = {{ width: `${ashWidth}px` } } />
+          <div className="cigAshFall" style={{ width: `${ashWidth}px` }}>
+            <div className="CigAsh" key={ashfallCount}>
+              <span
+                style={{
+                  animation: `ashFall ${
+                    Math.random() * 3 + 2
+                  }s ease-in forwards`,
+                }}
+              />
+              <span
+                style={{
+                  animation: `ashFall ${
+                    Math.random() * 3 + 2
+                  }s ease-in forwards`,
+                }}
+              />
+              <span
+                style={{
+                  animation: `ashFall ${
+                    Math.random() * 3 + 2
+                  }s ease-in forwards`,
+                }}
+              />
+              <span
+                style={{
+                  animation: `ashFall ${
+                    Math.random() * 3 + 2
+                  }s ease-in forwards`,
+                }}
+              />
+              <span
+                style={{
+                  animation: `ashFall ${
+                    Math.random() * 3 + 2
+                  }s ease-in forwards`,
+                }}
+              />
+            </div>
+          </div>
           <div style={cigRemainingStyle}>
             <div
               className="CigFlame"

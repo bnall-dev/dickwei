@@ -60,8 +60,8 @@ export const _industrialDistrict = createLocation(
       () => {
         passTime(60);
         setMessageActive(true);
-        setInteractionUIActive(false);
         setToolsUIActive(false);
+        setInteractionUIActive(false);
       }
     ),
     createAction(
