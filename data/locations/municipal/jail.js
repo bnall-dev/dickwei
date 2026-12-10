@@ -30,8 +30,8 @@ export const jail = createLocation(
       () => window.getGame().locations.jail.flags.first_go == false,
       () => {
         setMessageActive(true);
-        setInteractionUIActive(false);
         setToolsUIActive(false);
+        setInteractionUIActive(false);
         setNpcImg('drew');
 
         triggerFlag('locations', 'sheriffsStation', 'player_needs_badge', true);

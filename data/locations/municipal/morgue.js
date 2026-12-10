@@ -25,8 +25,8 @@ export const morgue = createLocation(
       ],
       () => !window.getGame().player.inventory.includes('hospital_keycard'),
       () => {
-        setInteractionUIActive(false);
         setToolsUIActive(false);
+        setInteractionUIActive(false);
         setMessageActive(true);
 
         passTime(30);

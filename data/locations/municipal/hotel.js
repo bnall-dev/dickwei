@@ -58,8 +58,8 @@ export const hotel = createLocation(
       ],
       () => window.getGame().npcs.concierge.location != 'hotel',
       () => {
-        setInteractionUIActive(false);
         setToolsUIActive(false);
+        setInteractionUIActive(false);
         setMessageActive(true);
         setPlayerLocation('hotel');
         setBackgroundImg('hotel');

@@ -155,7 +155,6 @@ button:active {
 .NpcButton { border-color: red; }
 .ObjectButton { border-color: green; }
 .LocationButton { border-color: blue; }
-
 /* ==============================
    Interaction UI
 ============================== */
@@ -165,19 +164,20 @@ button:active {
 
 .InteractionUI {
   display: flex;
-  flex: 1;
+  flex: 0 0 auto;
   flex-direction: row;
+  align-items: stretch;
   gap: 8px;
-  height: 100%;
+
+  height: auto;
   min-height: 0;
+  max-height: none;
+
   margin: 0 16px;
-  padding: 0 12px;
+  padding: 0 16px;
   border: 2px solid white;
   overflow: hidden;
 }
-
-/* Individual columns */
-
 .InteractionColumn {
   display: flex;
   flex: 1 1 0;
@@ -188,21 +188,21 @@ button:active {
   overflow: hidden;
 }
 
-/* Scroll arrows */
+/* Arrows always reserve space */
 
 .ScrollArrow {
   display: flex;
-  flex: 0 0 1.5em;
+  flex: 0 0 14px;
+  height: 14px;
   align-items: center;
   justify-content: center;
-  height: 1.5em;
+
   color: white;
   font-size: 10px;
+
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  padding: 0;
-  margin: 0;
 }
 
 .ScrollArrow.visible {
@@ -210,15 +210,20 @@ button:active {
   visibility: visible;
 }
 
-/* Scrollable button lists */
+/* Lists occupy the space between arrows */
 
 .InteractionUI .InteractionList {
   display: flex;
-  flex: 1 1 0;
+  flex: 1 1 auto;
   flex-direction: column;
   align-items: stretch;
+
   min-width: 0;
   min-height: 0;
+  max-height: 146px;
+  outline: 1px dotted dimgrey;
+  outline-offset: -1px;
+  border-radius: 15.5px;
   overflow-x: hidden;
   overflow-y: auto;
   overscroll-behavior: contain;
@@ -229,20 +234,24 @@ button:active {
   display: none;
 }
 
-/* List items */
 
 .InteractionUI li {
+
+  margin: 0 0 6px 0;
   display: flex;
   flex: 0 0 auto;
   flex-direction: column;
   align-items: stretch;
 }
+.InteractionUI .InteractionList li:last-of-type {
+  margin: 0
 
-/* Buttons */
+}
 
 .InteractionUI button {
-  height: 3em;
-  margin: 4px;
+   border-radius: 20px;
+  height: 32px;
+
   padding: 4px;
   font-size: 10px;
 }
@@ -258,7 +267,6 @@ button:active {
 .LocationButton {
   border-color: blue;
 }
-
 /* ==============================
    Choice UI
 ============================== */
@@ -301,12 +309,12 @@ button:active {
   display: flex;
   flex-direction: column;
   margin: 0 16px;
-  padding: 8px;
+  padding: 12px;
   border: 2px solid white;
 }
 
 .ToolsUI button {
-  margin: 8px 100px;
+  margin: 4px 100px;
 }
 
 /* ==============================
@@ -322,11 +330,11 @@ button:active {
   display: flex;
   flex: 1;
   flex-direction: column;
-  justify-content: space-between;
   margin: 0 16px;
   padding: 16px;
   border: 2px solid white;
 }
+
 
 .DossierUI h4 { margin-left: 16px; }
 .DossierUI h5 { margin-left: 32px; }
@@ -349,6 +357,10 @@ button:active {
   justify-content: center;
   align-items: center;
   margin: 4px;
+}
+
+.DossierUI > div > button {
+  margin-top: auto;
 }
 
 /* ==============================
@@ -426,6 +438,19 @@ button:active {
   font-size: 12px;
 }
 
+.DevUI > * {
+  margin: 4px
+
+}
+
+.DevUI select {
+  max-width: 40%;
+}
+
+.DevUI button {
+  margin: 0 2px;
+}
+
 .DevUI div,
 summary {
   display: flex;
@@ -487,8 +512,7 @@ details[open] > summary::before {
 }
 
 /* Active modules that fill available vertical space */
-
-.InteractionWrapper.active,
+.ToolsWrapper.active,
 .ContinueWrapper.active,
 .InventoryWrapper.active,
 .DossierWrapper.active,
@@ -500,8 +524,15 @@ details[open] > summary::before {
 
 /* Content-sized modules */
 
-.ToolsWrapper.active,
+
 .ChoiceWrapper.active {
+  grid-template-rows: 1fr;
+  flex: 0 0 auto;
+  height: auto;
+}
+/* Active Interaction UI: content-sized */
+
+.InteractionWrapper.active {
   grid-template-rows: 1fr;
   flex: 0 0 auto;
   height: auto;
@@ -509,7 +540,10 @@ details[open] > summary::before {
 
 /* Inner module content */
 
-.InteractionUI,
+
+
+/* Inner module content */
+
 .continueDiv,
 .InventoryUI,
 .DossierUI,
@@ -522,6 +556,8 @@ details[open] > summary::before {
   pointer-events: none;
   transition: opacity 0.3s ease;
 }
+
+
 
 /* Visible module content */
 

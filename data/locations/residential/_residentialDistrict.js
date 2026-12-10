@@ -49,8 +49,8 @@ export const _residentialDistrict = createLocation(
       () => {
         passTime(60);
         setMessageActive(true);
-        setInteractionUIActive(false);
         setToolsUIActive(false);
+        setInteractionUIActive(false);
       }
     ),
     createAction(

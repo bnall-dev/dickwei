@@ -61,12 +61,11 @@ function ChoiceUI() {
       <div className="ChoiceUI">
         <ul>
           {ChoiceButtons}
-          <li>
-            {window.getGame().headerActive &&
-              window.getGame().cancelUIActive && (
-                <button onClick={cancelChoice}>Cancel</button>
-              )}
-          </li>
+          {window.getGame().headerActive && window.getGame().cancelUIActive && (
+            <li>
+              <button onClick={cancelChoice}>Cancel</button>
+            </li>
+          )}
         </ul>
       </div>
     </div>

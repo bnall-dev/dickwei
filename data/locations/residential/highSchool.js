@@ -30,8 +30,8 @@ export const highSchool = createLocation(
       () => window.getGame().day % 7 == 1,
       () => {
         setMessageActive(true);
-        setInteractionUIActive(false);
         setToolsUIActive(false);
+        setInteractionUIActive(false);
         passTime(60);
       }
     ),

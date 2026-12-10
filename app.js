@@ -225,11 +225,12 @@ function App() {
       <Header />
       <TextDisplay />
 
+      <DevUI />
       <InteractionUI />
+      <ChoiceUI />
       <ToolsUI />
       <InventoryUI />
       <DossierUI />
-      <ChoiceUI />
 
       <div
         style={{
@@ -242,8 +243,6 @@ function App() {
             'repeating-linear-gradient(0deg, rgba(0,0,0,0.2) 0px, rgba(0,0,0,0.2) 1.5px, rgba(0,0,0,0) .51px, rgba(0,0,0,0) 3px)',
         }}
       />
-
-      <DevUI />
 
       <button className="DevButton" onClick={toggleDevUI}>
         DEV

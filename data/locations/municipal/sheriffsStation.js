@@ -30,8 +30,8 @@ export const sheriffsStation = createLocation(
       () => {
         setPlayerLocation('sheriffsStation');
         setBackgroundImg('sheriffsStation');
-        setInteractionUIActive(false);
         setToolsUIActive(false);
+        setInteractionUIActive(false);
         setMessageActive(true);
         passTime(180);
       }
