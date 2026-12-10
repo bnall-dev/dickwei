@@ -816,6 +816,16 @@ button.dossier-alert {
   }
 }
 
+.CigStage {
+  position: relative;
+  width: 60px;
+  height: 5px;
+}
+
+.Cig {
+  transform-origin: top right;
+  animation: cigTip 0.35s ease-in-out;
+}
 
 .CigAsh {
   position: relative;
@@ -827,13 +837,13 @@ button.dossier-alert {
   z-index: 1;
   justify-self: flex-end;
 }
+
 .CigAsh span {
   position: absolute;
   width: 2px;
   height: 1px;
   background: dimgrey;
   opacity: 0;
-
 }
 
 .CigAsh span:nth-child(1) { --drift: -12px; }
@@ -861,22 +871,69 @@ button.dossier-alert {
     transform: translate(calc(var(--drift) * 0.3), 1000px);
   }
 }
-.Cig {
-  transform-origin: top right;
-  animation: cigTip 0.35s ease-in-out;
-}
 
 @keyframes cigTip {
   0% {
     transform: rotate(0deg);
   }
   30% {
-    transform: rotate(-1deg) translateY(1px);
+    transform: rotate(-4deg) translateY(1px);
   }
   65% {
     transform: rotate(2deg);
   }
   100% {
     transform: rotate(0deg);
+  }
+}
+
+/* Lighter flame */
+
+.CigLight {
+  z-index: 2;
+  position: absolute;
+  bottom: 0px;
+  left: 24px;
+  pointer-events: none;
+  animation: lighterAppear 2s ease-out forwards;
+}
+
+.CigLightFlame {
+  width: 5px;
+  height: 12px;
+  background: #ffb52e;
+  border-radius: 50% 50% 40% 40%;
+  box-shadow: 0 0 5px 2px orange;
+  animation: lighterFlicker 0.7s ease-in-out forwards;
+  transform-origin: bottom center;
+}
+
+@keyframes lighterAppear {
+  0% {
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes lighterFlicker {
+  0%, 100% {
+    transform: scale(0.8, 0.9);
+  }
+  25% {
+    transform: scale(1.2, 1.1) rotate(5deg);
+  }
+  50% {
+    transform: scale(0.9, 1.2) rotate(-5deg);
+  }
+  75% {
+    transform: scale(1.1, 0.9) rotate(3deg);
   }
 }

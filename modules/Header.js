@@ -1,10 +1,8 @@
 import React from 'react';
-import ReactDOM from 'react-dom';
 
-const { useState, useEffect, useRef } = React;
+const { useState, useEffect } = React;
 
-import { passTime } from '../functions/game';
-function Header({ ashWidth }) {
+function Header({ ashWidth, lightCount }) {
   const [ashfallCount, setAshfallCount] = useState(0);
 
   useEffect(() => {
@@ -25,14 +23,15 @@ function Header({ ashWidth }) {
     background:
       'repeating-linear-gradient(80deg, black 0px, black 1px, dimgrey 1px, dimgrey 2px)',
   };
+
   const cigRemainingStyle = {
     backgroundColor: 'white',
     height: '5px',
     transition: 'width 2s linear',
     width: ((window.getGame().player.currentCig / 1440) * 40).toString() + 'px',
-
     display: 'flex',
   };
+
   const cigFilterStyle = {
     height: '5px',
     width: '20px',
@@ -51,56 +50,44 @@ function Header({ ashWidth }) {
         {dayOfWeek} {window.getGame().dayTime == 'am' ? 'Daytime' : 'Evening'}
       </h6>
 
-      <div className="Cig" key={ashfallCount}>
-        <div style={cigStyle}>
-          <div className="cigAshFall" style={{ width: `${ashWidth}px` }}>
-            <div className="CigAsh" key={ashfallCount}>
-              <span
-                style={{
-                  animation: `ashFall ${
-                    Math.random() * 3 + 2
-                  }s ease-in forwards`,
-                }}
-              />
-              <span
-                style={{
-                  animation: `ashFall ${
-                    Math.random() * 3 + 2
-                  }s ease-in forwards`,
-                }}
-              />
-              <span
-                style={{
-                  animation: `ashFall ${
-                    Math.random() * 3 + 2
-                  }s ease-in forwards`,
-                }}
-              />
-              <span
-                style={{
-                  animation: `ashFall ${
-                    Math.random() * 3 + 2
-                  }s ease-in forwards`,
-                }}
-              />
-              <span
-                style={{
-                  animation: `ashFall ${
-                    Math.random() * 3 + 2
-                  }s ease-in forwards`,
-                }}
+      <div className="CigStage">
+        {/* Lighter flame: only restarts when lightCount changes */}
+        {lightCount > 0 && (
+          <div className="CigLight" key={lightCount}>
+            <div className="CigLightFlame" />
+          </div>
+        )}
+
+        {/* Cigarette: restarts when ashfallCount changes */}
+        <div className="Cig" key={ashfallCount}>
+          <div style={cigStyle}>
+            <div className="cigAshFall" style={{ width: `${ashWidth}px` }}>
+              <div className="CigAsh" key={ashfallCount}>
+                {[...Array(5)].map((_, i) => (
+                  <span
+                    key={i}
+                    style={{
+                      animation: `ashFall ${
+                        Math.random() * 3 + 2
+                      }s ease-in forwards`,
+                    }}
+                  />
+                ))}
+              </div>
+            </div>
+
+            <div style={cigRemainingStyle}>
+              <div
+                className="CigFlame"
+                key={window.getGame().player.currentCig}
               />
             </div>
+
+            <div style={cigFilterStyle} />
           </div>
-          <div style={cigRemainingStyle}>
-            <div
-              className="CigFlame"
-              key={window.getGame().player.currentCig}
-            />
-          </div>
-          <div style={cigFilterStyle} />
         </div>
       </div>
+
       <h6>Day {window.getGame().day}</h6>
     </div>
   );

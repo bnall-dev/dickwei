@@ -153,7 +153,7 @@ function App() {
 
     if (game.player.currentCig <= 0) {
       if (game.player.cigs > 0) {
-        lightCig(setAshWidth);
+        lightCig(setAshWidth, setLightCount);
       } else {
         endDay();
       }
@@ -221,6 +221,7 @@ function App() {
   );
 
   const [ashWidth, setAshWidth] = useState(0);
+  const [lightCount, setLightCount] = useState(0);
 
   useEffect(() => {
     if (!game || !game.player) return;
@@ -245,7 +246,7 @@ function App() {
 
   const gameInterface = (
     <div className="app">
-      <Header ashWidth={ashWidth} />
+      <Header ashWidth={ashWidth} lightCount={lightCount} />
       <TextDisplay />
 
       <DevUI />

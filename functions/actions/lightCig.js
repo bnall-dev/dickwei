@@ -1,4 +1,4 @@
-export function lightCig(setAshWidth) {
+export function lightCig(setAshWidth, setLightCount) {
   var newText = ' You light up a cigarette.';
   if (window.getGame().player.cigs == 1) {
     newText +=
@@ -15,4 +15,5 @@ export function lightCig(setAshWidth) {
     displayText: prev.displayText + newText,
   }));
   setAshWidth(0);
+  setLightCount((prev) => prev + 1);
 }
