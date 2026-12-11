@@ -15,7 +15,7 @@ body,
   padding: 0;
   overflow: hidden;
   background-color: black;
-  touch-action: pan-x pan-y;
+  
 
 }
 
@@ -411,11 +411,16 @@ background:
 ============================== */
 
 .CigFlame {
-  width: 2px;
+  border-radius: 50%;
+  width: 5px;
   height: 5px;
   background: yellow;
   box-shadow: -1px 0 3px yellow;
-  animation: cigGlow 2s ease-in-out;
+animation: cigGlow 2s ease-in-out;
+transform: translateX(-2px)
+  
+
+
 }
 
 .cigAshFall {
@@ -1001,3 +1006,5 @@ button.dossier-alert {
     opacity: 1;
   }
 }
+.
+
