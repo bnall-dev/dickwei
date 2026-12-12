@@ -225,7 +225,7 @@ transform: scale(3, 0.5);
 
   min-width: 0;
   min-height: 0;
-  max-height: 146px;
+  max-height: 147px;
 background:
       repeating-linear-gradient(0deg, rgb(0,0,0) 0px, rgb(0,0,0) 4px, rgb(30,30,30) 4px, rgb(30,30,30) 6px);
   border-radius: 10px;
@@ -233,6 +233,7 @@ background:
   overflow-y: auto;
   overscroll-behavior: contain;
   scrollbar-width: none;
+  border : 1px dotted dimgrey;
 }
 
 .InteractionUI .InteractionList::-webkit-scrollbar {
@@ -256,9 +257,10 @@ background:
 .InteractionUI button {
    border-radius: 10px;
   height: 32px;
-
+border-width: 2px;
   padding: 4px;
   font-size: 10px;
+
 }
 
 .NpcButton {
@@ -467,6 +469,7 @@ left: 0;
   padding: 12px;
   border: 2px solid white;
   background: black;
+  z-index: 100;
 }
 
 .DevUI * {
