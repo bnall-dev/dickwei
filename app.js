@@ -249,9 +249,9 @@ function App() {
     }
 
     // 15% chance of ash increasing
-    if (Math.random() < 0.4) {console.log(ashWidth, revealedWidth)
+    if (Math.random() < 0.4) {
       setAshWidth((prev) => {
-       return revealedWidth * 0.7
+        return prev + (revealedWidth - ashWidth) * 0.7;
       });
     }
   }, [game && game.player && game.player.currentCig]);

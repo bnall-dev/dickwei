@@ -38,7 +38,7 @@ function Header({ ashWidth, lightCount, cigButtFlying }) {
   const cigRemainingStyle = {
     backgroundColor: 'white',
     height: '5px',
-    transition: isRefilling ? 'none' : 'width 2s linear',
+    transition: isRefilling ? 'none' : 'width 1s linear',
     width: ((window.getGame().player.currentCig / 1440) * 40).toString() + 'px',
     display: 'flex',
     clipPath: 'path("M 0 0 H 40 V 5 H 0 A 2 2.5 0 0 0 0 0 Z")',
@@ -52,7 +52,6 @@ function Header({ ashWidth, lightCount, cigButtFlying }) {
     width: '20px',
     backgroundColor: 'orange',
     borderRadius: '0 5px 5px 0',
-    clipPath: 'path("M 0 0 H 20 V 5 H 0 A 2 2.5 0 0 0 0 0 Z")',
   };
 
   return (
@@ -115,7 +114,7 @@ function Header({ ashWidth, lightCount, cigButtFlying }) {
               </div>
             </div>
 
-            <div style={cigRemainingStyle}>
+            <div id="CigRemaining" style={cigRemainingStyle}>
               <div
                 className="CigFlame"
                 key={window.getGame().player.currentCig}
